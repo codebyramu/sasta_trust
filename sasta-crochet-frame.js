@@ -3,7 +3,7 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'sasta-frame-fx-v4';
+  var STORAGE_KEY = 'sasta-frame-fx-v5';
 
   var PRESETS = {
     trust_gold: {
@@ -50,9 +50,9 @@
     autoplay: true,
     autoplayDelay: 4.5,        // 2..10 s
     sketchEnabled: true,
-    sketchColor: '#9c8b70',
+    sketchColor: '#8B5A2B',
     sketchAccent: '#c59b49',
-    sketchOpacity: 0.25,       // 0.08..0.65
+    sketchOpacity: 0.28,       // 0.08..0.65
     sketchSpinOnHover: true,
   };
 
