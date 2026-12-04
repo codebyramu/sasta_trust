@@ -1,5 +1,439 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "buildCommand": "true",
-  "outputDirectory": "."
+  "outputDirectory": ".",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/about-us/awards-and-recognition/index.html",
+      "destination": "/about-us/heritage-and-lineage/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/awards-and-recognition/",
+      "destination": "/about-us/heritage-and-lineage/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/awards-and-recognition",
+      "destination": "/about-us/heritage-and-lineage/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/gallery/index.html",
+      "destination": "/gallery/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/gallery/",
+      "destination": "/gallery/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/gallery",
+      "destination": "/gallery/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/our-reports/index.html",
+      "destination": "/about-us/camp-schedules/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/our-reports/",
+      "destination": "/about-us/camp-schedules/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/our-reports",
+      "destination": "/about-us/camp-schedules/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/samerth-governing-body/index.html",
+      "destination": "/about-us/board-of-trustees/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/samerth-governing-body/",
+      "destination": "/about-us/board-of-trustees/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/samerth-governing-body",
+      "destination": "/about-us/board-of-trustees/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/testimonials/index.html",
+      "destination": "/about-us/devotee-reflections/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/testimonials/",
+      "destination": "/about-us/devotee-reflections/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/testimonials",
+      "destination": "/about-us/devotee-reflections/",
+      "permanent": true
+    },
+    {
+      "source": "/activity-report/index.html",
+      "destination": "/seva-reports/",
+      "permanent": true
+    },
+    {
+      "source": "/activity-report/",
+      "destination": "/seva-reports/",
+      "permanent": true
+    },
+    {
+      "source": "/activity-report",
+      "destination": "/seva-reports/",
+      "permanent": true
+    },
+    {
+      "source": "/careers/index.html",
+      "destination": "/become-volunteer/",
+      "permanent": true
+    },
+    {
+      "source": "/careers/",
+      "destination": "/become-volunteer/",
+      "permanent": true
+    },
+    {
+      "source": "/careers",
+      "destination": "/become-volunteer/",
+      "permanent": true
+    },
+    {
+      "source": "/communication-materials/index.html",
+      "destination": "/trust-credentials/",
+      "permanent": true
+    },
+    {
+      "source": "/communication-materials/",
+      "destination": "/trust-credentials/",
+      "permanent": true
+    },
+    {
+      "source": "/communication-materials",
+      "destination": "/trust-credentials/",
+      "permanent": true
+    },
+    {
+      "source": "/in-the-media/index.html",
+      "destination": "/media-updates/",
+      "permanent": true
+    },
+    {
+      "source": "/in-the-media/",
+      "destination": "/media-updates/",
+      "permanent": true
+    },
+    {
+      "source": "/in-the-media",
+      "destination": "/media-updates/",
+      "permanent": true
+    },
+    {
+      "source": "/news-happenings/index.html",
+      "destination": "/camp-calendar/",
+      "permanent": true
+    },
+    {
+      "source": "/news-happenings/",
+      "destination": "/camp-calendar/",
+      "permanent": true
+    },
+    {
+      "source": "/news-happenings",
+      "destination": "/camp-calendar/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/disability/index.html",
+      "destination": "/our-initiatives/azhudha-river-camp/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/disability/",
+      "destination": "/our-initiatives/azhudha-river-camp/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/disability",
+      "destination": "/our-initiatives/azhudha-river-camp/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/education/index.html",
+      "destination": "/our-initiatives/anna-prasadam/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/education/",
+      "destination": "/our-initiatives/anna-prasadam/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/education",
+      "destination": "/our-initiatives/anna-prasadam/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/livelihood/index.html",
+      "destination": "/our-initiatives/pilgrim-assistance/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/livelihood/",
+      "destination": "/our-initiatives/pilgrim-assistance/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/livelihood",
+      "destination": "/our-initiatives/pilgrim-assistance/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/water-management/index.html",
+      "destination": "/our-initiatives/drinking-water-seva/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/water-management/",
+      "destination": "/our-initiatives/drinking-water-seva/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/water-management",
+      "destination": "/our-initiatives/drinking-water-seva/",
+      "permanent": true
+    },
+    {
+      "source": "/protecting-life-through-accessing-water/index.html",
+      "destination": "/our-initiatives/drinking-water-seva/",
+      "permanent": true
+    },
+    {
+      "source": "/protecting-life-through-accessing-water/",
+      "destination": "/our-initiatives/drinking-water-seva/",
+      "permanent": true
+    },
+    {
+      "source": "/protecting-life-through-accessing-water",
+      "destination": "/our-initiatives/drinking-water-seva/",
+      "permanent": true
+    },
+    {
+      "source": "/results-based-management-training-strengthens-program-clarity-and-outcome-orientation/index.html",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/results-based-management-training-strengthens-program-clarity-and-outcome-orientation/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/results-based-management-training-strengthens-program-clarity-and-outcome-orientation",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/samerth-charitable-trust-celebrates-30-years/index.html",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/samerth-charitable-trust-celebrates-30-years/",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/samerth-charitable-trust-celebrates-30-years",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/samerth-governing-body/index.html",
+      "destination": "/about-us/board-of-trustees/",
+      "permanent": true
+    },
+    {
+      "source": "/samerth-governing-body/",
+      "destination": "/about-us/board-of-trustees/",
+      "permanent": true
+    },
+    {
+      "source": "/samerth-governing-body",
+      "destination": "/about-us/board-of-trustees/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/gallery.html",
+      "destination": "/gallery/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/board-of-trustees/index.html",
+      "destination": "/about-us/board-of-trustees/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/camp-schedules/index.html",
+      "destination": "/about-us/camp-schedules/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/devotee-reflections/index.html",
+      "destination": "/about-us/devotee-reflections/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/heritage-and-lineage/index.html",
+      "destination": "/about-us/heritage-and-lineage/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us/index.html",
+      "destination": "/about-us/",
+      "permanent": true
+    },
+    {
+      "source": "/become-volunteer/index.html",
+      "destination": "/become-volunteer/",
+      "permanent": true
+    },
+    {
+      "source": "/camp-calendar/index.html",
+      "destination": "/camp-calendar/",
+      "permanent": true
+    },
+    {
+      "source": "/contact/index.html",
+      "destination": "/contact/",
+      "permanent": true
+    },
+    {
+      "source": "/donate/index.html",
+      "destination": "/donate/",
+      "permanent": true
+    },
+    {
+      "source": "/events/index.html",
+      "destination": "/events/",
+      "permanent": true
+    },
+    {
+      "source": "/gallery/index.html",
+      "destination": "/gallery/",
+      "permanent": true
+    },
+    {
+      "source": "/media-updates/index.html",
+      "destination": "/media-updates/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/anna-prasadam/index.html",
+      "destination": "/our-initiatives/anna-prasadam/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/azhudha-river-camp/index.html",
+      "destination": "/our-initiatives/azhudha-river-camp/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/drinking-water-seva/index.html",
+      "destination": "/our-initiatives/drinking-water-seva/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/index.html",
+      "destination": "/our-initiatives/",
+      "permanent": true
+    },
+    {
+      "source": "/our-initiatives/pilgrim-assistance/index.html",
+      "destination": "/our-initiatives/pilgrim-assistance/",
+      "permanent": true
+    },
+    {
+      "source": "/partner-with-us/index.html",
+      "destination": "/partner-with-us/",
+      "permanent": true
+    },
+    {
+      "source": "/receipts/index.html",
+      "destination": "/receipts/",
+      "permanent": true
+    },
+    {
+      "source": "/seva-reports/index.html",
+      "destination": "/seva-reports/",
+      "permanent": true
+    },
+    {
+      "source": "/stories/index.html",
+      "destination": "/stories/",
+      "permanent": true
+    },
+    {
+      "source": "/trust-credentials/index.html",
+      "destination": "/trust-credentials/",
+      "permanent": true
+    },
+    {
+      "source": "/admin/index.html",
+      "destination": "/admin/",
+      "permanent": true
+    },
+    {
+      "source": "/sasta-customizer.css",
+      "destination": "/assets/css/theme.css",
+      "permanent": true
+    },
+    {
+      "source": "/sastafinal-mix.css",
+      "destination": "/assets/css/main.css",
+      "permanent": true
+    },
+    {
+      "source": "/sasta-customizer.js",
+      "destination": "/assets/js/theme.js",
+      "permanent": true
+    },
+    {
+      "source": "/sasta-crochet-frame.js",
+      "destination": "/assets/js/site.js",
+      "permanent": true
+    },
+    {
+      "source": "/sasta-supabase.js",
+      "destination": "/assets/js/portal.js",
+      "permanent": true
+    },
+    {
+      "source": "/sasta-fonts/:path*",
+      "destination": "/assets/fonts/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/public/images/:path*",
+      "destination": "/assets/media/:path*",
+      "permanent": true
+    }
+  ]
 }

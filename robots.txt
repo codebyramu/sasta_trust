@@ -1,8 +1,5 @@
-# START YOAST BLOCK
-# ---------------------------
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /admin/
 
-Sitemap: https://www.samerth.org/sitemap_index.xml
-# ---------------------------
-# END YOAST BLOCK
+Sitemap: https://sasta-trust.vercel.app/sitemap.xml

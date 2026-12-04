@@ -1,0 +1,931 @@
+/* Sasta Trust Editorial Gallery Frames, Centerpiece Carousel & Interactive Floral Sketch
+   Tuned cleanly for a real live Charitable Trust UI — fully customizable via Theme Panel. */
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'sasta-frame-fx-v6';
+
+  var PRESETS = {
+    trust_gold: {
+      name: 'Creamy Ivory & Saddle Brown',
+      matColor: '#fcf9f2',
+      borderColor: '#8B5A2B',
+      filigreeColor: '#c59b49',
+      captionBg: 'rgba(250, 246, 238, 0.96)',
+    },
+    saddle_cream: {
+      name: 'Sandalwood & Deep Bronze',
+      matColor: '#faf6ee',
+      borderColor: '#633e1b',
+      filigreeColor: '#8B5A2B',
+      captionBg: 'rgba(250, 246, 238, 0.96)',
+    },
+    espresso_bronze: {
+      name: 'Espresso & Sacred Bronze',
+      matColor: '#fffdf9',
+      borderColor: '#180203',
+      filigreeColor: '#8B5A2B',
+      captionBg: 'rgba(255, 253, 249, 0.96)',
+    },
+    minimal_white: {
+      name: 'Classic Gallery White',
+      matColor: '#ffffff',
+      borderColor: '#e4dcc8',
+      filigreeColor: '#8B5A2B',
+      captionBg: 'rgba(255, 255, 255, 0.96)',
+    },
+  };
+
+  var DEFAULT_CONFIG = {
+    preset: 'trust_gold',
+    frameStyle: 'gallery_mat', // 'gallery_mat' | 'sacred_arch' | 'teal_trim' | 'none'
+    scope: 'all',              // 'all' | 'carousels'
+    matColor: PRESETS.trust_gold.matColor,
+    borderColor: PRESETS.trust_gold.borderColor,
+    filigreeColor: PRESETS.trust_gold.filigreeColor,
+    matPadding: 12,            // 4..24 px
+    frameRadius: 18,           // 0..32 px
+    shadowDepth: 1,            // 0..1.6
+    shimmer: false,
+    autoplay: true,
+    autoplayDelay: 4.5,        // 2..10 s
+    sketchEnabled: true,
+    sketchColor: '#8B5A2B',
+    sketchAccent: '#c59b49',
+    sketchOpacity: 0.28,       // 0.08..0.65
+    sketchSpinOnHover: true,
+  };
+
+  function loadConfig() {
+    var out = Object.assign({}, DEFAULT_CONFIG);
+    try {
+      var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        Object.keys(DEFAULT_CONFIG).forEach(function (k) {
+          if (raw[k] !== undefined && raw[k] !== null) out[k] = raw[k];
+        });
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function saveConfig(cfg) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  function mulberry(seed) {
+    var a = seed | 0;
+    return function () {
+      a = (a + 0x6d2b79f5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
+
+  function parseColor(c, fb) {
+    if (!c) return fb;
+    var s = String(c).trim();
+    var m = /^#([0-9a-f]{3,8})$/i.exec(s);
+    if (m) {
+      var h = m[1];
+      if (h.length === 3 || h.length === 4) h = h.split('').map(function (ch) { return ch + ch; }).join('');
+      var n = parseInt(h.slice(0, 6), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+    if ((m = /^rgba?\(([^)]+)\)$/i.exec(s))) {
+      var p = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat);
+      if (p.length >= 3) return [p[0], p[1], p[2]];
+    }
+    return fb;
+  }
+  function css(c, a) {
+    if (a === undefined || a >= 1) return 'rgb(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ')';
+    return 'rgba(' + (c[0] | 0) + ',' + (c[1] | 0) + ',' + (c[2] | 0) + ',' + a + ')';
+  }
+
+  // ─── Sync CSS Custom Properties Across Page Frames ─────────────────────────
+  function applyCssVars(cfg) {
+    var root = document.documentElement;
+    root.style.setProperty('--sfui-frame-mat', cfg.matColor || '#fcfaf4');
+    root.style.setProperty('--sfui-frame-border', cfg.borderColor || '#8B5A2B');
+    root.style.setProperty('--sfui-frame-filigree', cfg.filigreeColor || '#c59b49');
+    root.style.setProperty('--sfui-frame-pad', clamp(Number(cfg.matPadding) || 12, 4, 24) + 'px');
+    root.style.setProperty('--sfui-frame-radius', clamp(Number(cfg.frameRadius) || 18, 0, 32) + 'px');
+    root.style.setProperty('--sfui-frame-shadow-op', String(clamp(Number(cfg.shadowDepth) || 1, 0, 1.6) * 0.16));
+  }
+
+  // ─── Framed Gallery Styling on #ANNADHANAMSEVA & Subpages ─────────────────
+  var FRAME_CLASSES = ['sfui-frame-gallery_mat', 'sfui-frame-sacred_arch', 'sfui-frame-teal_trim', 'sfui-frame-none'];
+  function applyImageFrames(cfg) {
+    var cls = 'sfui-frame-' + (cfg.frameStyle || 'gallery_mat');
+    document.querySelectorAll('.sfui-anna-card').forEach(function (card) {
+      FRAME_CLASSES.forEach(function (c) { card.classList.remove(c); });
+      card.classList.add(cls);
+      card.classList.toggle('sfui-has-shimmer', !!cfg.shimmer && cfg.frameStyle !== 'none');
+    });
+
+    // Subpages: About portrait + Gallery grid + Initiative photos
+    document.querySelectorAll('.sasta-sub-wrap img').forEach(function (img) {
+      if (/qr\.png/i.test(img.getAttribute('src') || '')) return;
+      var wrap = img.closest('.sfui-sub-frame-wrap');
+      if (cfg.scope !== 'all' || cfg.frameStyle === 'none') {
+        if (wrap) {
+          FRAME_CLASSES.forEach(function (c) { wrap.classList.remove(c); });
+          wrap.classList.remove('sfui-sub-active', 'sfui-has-shimmer');
+        }
+        return;
+      }
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.className = 'sfui-sub-frame-wrap';
+        img.parentNode.insertBefore(wrap, img);
+        wrap.appendChild(img);
+      }
+      FRAME_CLASSES.forEach(function (c) { wrap.classList.remove(c); });
+      wrap.classList.add('sfui-sub-active', cls);
+      wrap.classList.toggle('sfui-has-shimmer', !!cfg.shimmer);
+    });
+  }
+
+  // ─── Glassmorphism Photo Lightbox (ONLY for #ANNADHANAMSEVA & Glimpse Sliders) ──
+  var PHOTO_META = {
+    'camp1.jpg': {
+      tag: 'Azhudha River Camp · Kerala',
+      desc: 'Hot, freshly cooked satvik Anna Prasadam served freely to Sabarimala walking yatris resting along the banks of the Azhudha River.',
+      meta: ['24/7 Peak Season Kitchen', 'Free Pilgrim Meals Since 2012', 'Anakkallu, Koruthodu'],
+    },
+    'camp2.jpg': {
+      tag: 'Morning Kanji & Seva',
+      desc: 'Nourishing early-morning rice kanji, sambar, and warm traditional hospitality prepared by volunteer cooks before dawn for forest trekkers.',
+      meta: ['Starts 05:00 AM Daily', 'Mandala & Makaravilakku', 'Satvik Preparation'],
+    },
+    'camp3.jpg': {
+      tag: 'Sacred Annadhanam Kitchen',
+      desc: 'Started in 2012 under Late Guru Swamy\'s sankalpam, Sasta Trust now prepares large-scale meals nourishing over 1,25,000 devotees.',
+      meta: ['1,25,000+ Meals Served', 'Founded 2012 · Regd. 2024', 'PAN: ABTKS3009C'],
+    },
+    'pilgrims.jpg': {
+      tag: 'Sabarimala Forest Trek Care',
+      desc: 'Barefoot Ayyappa devotees traversing the steep Azhudha mountain corridor receive water, hot food, shade, and compassionate on-trail care.',
+      meta: ['Traditional Trek Route', 'First-Aid & Hydration', 'All Yatris Welcome'],
+    },
+    'azhudha.jpg': {
+      tag: 'Azhudha River Sanctuary & Water Seva',
+      desc: 'Continuous boiled herbal and filtered drinking water counters along the sacred river path to keep pilgrims hydrated and energized.',
+      meta: ['Boiled & Filtered Water', 'Zero Cost Seva', 'Day & Night Counters'],
+    },
+    'serving.jpg': {
+      tag: 'Volunteer & Disciple Seva',
+      desc: 'Dedicated trustees, disciples, and Hyderabad-Kerala volunteers serving walking pilgrims hand-in-hand with humility and joy.',
+      meta: ['Community Volunteer Team', 'Hyderabad HQ & Kerala Camp', 'Helpline: +91 93916 72398'],
+    },
+    'temple.jpg': {
+      tag: 'Heritage Shrine & Pooja Care',
+      desc: 'Supporting deepam lighting, daily aradhana, evening Ayyappa bhajans, and upkeep of traditional shrines along the pilgrimage route.',
+      meta: ['Mandala Pooja Seva', 'Evening Bhajans & Harathi', 'Heritage Preservation'],
+    },
+    'hero2.jpg': {
+      tag: 'Devotee Meal Lines · Annadhanam',
+      desc: 'Calm, organized seating accommodating hundreds of tired yatris per batch on banana leaves with freshly cooked prasadam.',
+      meta: ['Batch Capacity 250+ Yatris', '100% Hygienic Seva', 'Open To Every Pilgrim'],
+    },
+    'hero3.jpg': {
+      tag: 'Yatri Arrival & Resting Shelter',
+      desc: 'Sheltered resting pavilions along Anakkallu protecting pilgrims from forest rains and chilly mountain nights.',
+      meta: ['24/7 Open Shelter', 'First-Aid Support', 'Azhudha Valley Camp'],
+    },
+    'wa1.jpg': {
+      tag: 'Pre-Dawn Kitchen Preparation',
+      desc: 'Early-hours sorting of fresh vegetables, provisions, and grains carried and sponsored by generous devotees and trust families.',
+      meta: ['Volunteer Prep Brigade', 'Fresh Ingredients Daily', 'Sasta Trust Kitchen'],
+    },
+    'wa2.jpg': {
+      tag: 'Azhudha Seva Brigade',
+      desc: 'Committed devotees coordinating firewood cooking, clean drinking water supply, and seamless camp operations round the clock.',
+      meta: ['Founded by Smt. S Jayalakshmi', 'Led by Guru Swamy\'s Disciples', 'Regd. No. 205/IV/2024'],
+    },
+    'wa3.jpg': {
+      tag: 'Trek Route Care Stations',
+      desc: 'Provision distribution and essential care stations assisting elderly and first-time Swami Ayyappa pilgrims across the trek.',
+      meta: ['62-Day Continuous Camp', 'Nov 15 – Jan 15 Peak Care', 'Direct UPI Supported'],
+    },
+  };
+
+  function resolvePhotoMeta(src, fallbackTitle, fallbackTag) {
+    var key = (src || '').split('/').pop().split('?')[0];
+    var found = PHOTO_META[key];
+    if (!found) {
+      if (/morning-kitchen|community-kitchen|camp2/i.test(key)) found = PHOTO_META['camp2.jpg'];
+      else if (/anna-prasadam-hall|annadhanam-hall|camp1/i.test(key)) found = PHOTO_META['camp1.jpg'];
+      else if (/pilgrim-food-service|kitchen-care|wa1/i.test(key)) found = PHOTO_META['wa1.jpg'];
+      else if (/sacred-river-trail|sabarimala-trail|pilgrims/i.test(key)) found = PHOTO_META['pilgrims.jpg'];
+      else if (/azhudha-river-view|azhudha-sanctuary|azhudha/i.test(key)) found = PHOTO_META['azhudha.jpg'];
+      else if (/hot-prasadam-serving|serving/i.test(key)) found = PHOTO_META['serving.jpg'];
+      else if (/devotee-meal|devotee-fellowship|hero2/i.test(key)) found = PHOTO_META['hero2.jpg'];
+      else if (/yatri-arrival|yatri-relief|hero3/i.test(key)) found = PHOTO_META['hero3.jpg'];
+      else if (/heritage-temple|temple/i.test(key)) found = PHOTO_META['temple.jpg'];
+      else if (/volunteer-cadre/i.test(key)) found = PHOTO_META['wa2.jpg'];
+      else if (/camp-preparation/i.test(key)) found = PHOTO_META['wa3.jpg'];
+      else found = {};
+    }
+    var inferredTitle = fallbackTitle;
+    if (!inferredTitle && key) {
+      inferredTitle = key.replace(/^\d+[-_]?/, '').replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+    }
+    return {
+      title: inferredTitle || 'Azhudha River Pilgrim Seva',
+      tag: fallbackTag || found.tag || 'Sasta Trust (HYD) · Azhudha Seva',
+      desc: found.desc || 'Dedicated to serving walking Sabarimala devotees with free Anna Prasadam, pure boiled mountain water, and safe resting shelter since 2012.',
+      meta: found.meta || ['100% Free Pilgrim Care', 'Regd. No. 205/IV/2024', 'Hyderabad & Kerala'],
+    };
+  }
+
+  var glassModal = null;
+  function ensureGlassModal() {
+    if (glassModal) return glassModal;
+    var ov = document.createElement('div');
+    ov.id = 'sfui-glass-modal';
+    ov.className = 'sfui-glass-modal';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.setAttribute('aria-hidden', 'true');
+    ov.innerHTML =
+      '<div class="sfui-gm-card">' +
+      '  <button type="button" class="sfui-gm-close" aria-label="Close photo details">&times;</button>' +
+      '  <div class="sfui-gm-media">' +
+      '    <img class="sfui-gm-img" alt="" />' +
+      '    <button type="button" class="sfui-gm-nav prev" aria-label="Previous image">&#10094;</button>' +
+      '    <button type="button" class="sfui-gm-nav next" aria-label="Next image">&#10095;</button>' +
+      '  </div>' +
+      '  <div class="sfui-gm-info">' +
+      '    <span class="sfui-gm-kicker"></span>' +
+      '    <h3 class="sfui-gm-title"></h3>' +
+      '    <p class="sfui-gm-desc"></p>' +
+      '    <div class="sfui-gm-pills"></div>' +
+      '    <div class="sfui-gm-actions">' +
+      '      <a class="sfui-gm-btn-primary" href="/donate/">Support This Seva</a>' +
+      '      <a class="sfui-gm-btn-secondary" href="/gallery/">Full Gallery</a>' +
+      '    </div>' +
+      '  </div>' +
+      '</div>';
+    document.body.appendChild(ov);
+
+    var state = { list: [], idx: 0 };
+    var imgEl = ov.querySelector('.sfui-gm-img');
+    var kickEl = ov.querySelector('.sfui-gm-kicker');
+    var titleEl = ov.querySelector('.sfui-gm-title');
+    var descEl = ov.querySelector('.sfui-gm-desc');
+    var pillsEl = ov.querySelector('.sfui-gm-pills');
+
+    function renderModal() {
+      if (!state.list.length) return;
+      state.idx = ((state.idx % state.list.length) + state.list.length) % state.list.length;
+      var item = state.list[state.idx];
+      var info = resolvePhotoMeta(item.src, item.title, item.tag);
+      imgEl.src = item.src;
+      imgEl.alt = info.title;
+      kickEl.textContent = info.tag;
+      titleEl.textContent = info.title;
+      descEl.textContent = info.desc;
+      pillsEl.innerHTML = info.meta.map(function (m) {
+        return '<span>' + m + '</span>';
+      }).join('');
+    }
+    function closeModal() {
+      ov.classList.remove('is-open');
+      ov.setAttribute('aria-hidden', 'true');
+      document.documentElement.classList.remove('sfui-gm-lock');
+    }
+    function openWith(list, idx) {
+      if (document.documentElement.hasAttribute('data-editor')) return;
+      state.list = list;
+      state.idx = idx || 0;
+      renderModal();
+      ov.classList.add('is-open');
+      ov.setAttribute('aria-hidden', 'false');
+      document.documentElement.classList.add('sfui-gm-lock');
+    }
+
+    ov.querySelector('.sfui-gm-close').addEventListener('click', closeModal);
+    ov.querySelector('.sfui-gm-nav.prev').addEventListener('click', function () {
+      state.idx--; renderModal();
+    });
+    ov.querySelector('.sfui-gm-nav.next').addEventListener('click', function () {
+      state.idx++; renderModal();
+    });
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov) closeModal();
+    });
+    window.addEventListener('keydown', function (e) {
+      if (!ov.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeModal();
+      else if (e.key === 'ArrowLeft') { state.idx--; renderModal(); }
+      else if (e.key === 'ArrowRight') { state.idx++; renderModal(); }
+    });
+
+    glassModal = { open: openWith, close: closeModal };
+    return glassModal;
+  }
+
+  function bindAnnaLightbox() {
+    var strip = document.querySelector('.sfui-anna-strip');
+    if (!strip || strip.dataset.sfuiModalBound) return;
+    strip.dataset.sfuiModalBound = '1';
+    var uniqueItems = [];
+    strip.querySelectorAll('.sfui-anna-card').forEach(function (card) {
+      if (card.getAttribute('aria-hidden') === 'true') return;
+      var im = card.querySelector('img');
+      if (!im) return;
+      var idx = uniqueItems.length;
+      uniqueItems.push({
+        src: im.getAttribute('src'),
+        title: card.getAttribute('data-caption') || im.getAttribute('alt') || 'Annadhanam Seva',
+        tag: '#ANNADHANAMSEVA · AZHUDHA RIVER',
+      });
+      card.dataset.lbIdx = String(idx);
+    });
+    strip.querySelectorAll('.sfui-anna-card').forEach(function (card) {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', function () {
+        var idx = Number(card.dataset.lbIdx);
+        if (!Number.isFinite(idx)) {
+          var src = card.querySelector('img')?.getAttribute('src');
+          idx = Math.max(0, uniqueItems.findIndex(function (x) { return x.src === src; }));
+        }
+        ensureGlassModal().open(uniqueItems, idx);
+      });
+    });
+  }
+
+  // ─── Professional Interactive Gallery Carousel for GLIMPSE OF OUR WORK ─────
+  var glimpseCtrl = null;
+  function mountGlimpseGallery(cfg) {
+    var host = document.querySelector('.elementor-element-e1b237e .sfui-glimpse-viewport');
+    if (!host) return;
+
+    if (!host.__sfuiItems) {
+      var list = [];
+      host.querySelectorAll('.sfui-glimpse-slide').forEach(function (sl) {
+        if (sl.getAttribute('aria-hidden') === 'true') return;
+        var im = sl.querySelector('img');
+        var a = sl.querySelector('a');
+        if (!im) return;
+        list.push({
+          src: im.getAttribute('src'),
+          caption: sl.getAttribute('data-caption') || 'Sasta Trust Seva',
+          title: sl.getAttribute('data-caption') || 'Sasta Trust Seva',
+          tag: 'GLIMPSE OF OUR WORK · SASTA TRUST',
+          href: a ? a.getAttribute('href') : '/gallery/',
+        });
+      });
+      host.__sfuiItems = list;
+    }
+
+    if (glimpseCtrl) {
+      glimpseCtrl.updateCfg(cfg);
+      return;
+    }
+
+    var items = host.__sfuiItems;
+    if (!items || !items.length) return;
+
+    var cur = 0;
+    var autoTimer = 0;
+    var hoverPaused = false;
+    var activeCfg = cfg;
+
+    host.classList.add('sfui-trust-gallery-host');
+    host.innerHTML =
+      '<div class="sfui-tg-stage" tabindex="0" aria-label="Trust Work Photo Gallery">' +
+      '  <div class="sfui-tg-track"></div>' +
+      '  <button type="button" class="sfui-fc-arrow prev" aria-label="Previous photo">&#10094;</button>' +
+      '  <button type="button" class="sfui-fc-arrow next" aria-label="Next photo">&#10095;</button>' +
+      '  <div class="sfui-tg-dots"></div>' +
+      '</div>';
+
+    var stage = host.querySelector('.sfui-tg-stage');
+    var track = host.querySelector('.sfui-tg-track');
+    var dotsEl = host.querySelector('.sfui-tg-dots');
+
+    items.forEach(function (it, idx) {
+      var card = document.createElement('div');
+      card.className = 'sfui-tg-card';
+      card.dataset.index = String(idx);
+      card.innerHTML =
+        '<div class="sfui-tg-frame">' +
+        '  <div class="sfui-tg-img-box"><img src="' + it.src + '" alt="' + it.caption.replace(/"/g, '&quot;') + '" loading="lazy" /></div>' +
+        '  <div class="sfui-tg-cap"><span>' + it.caption + '</span></div>' +
+        '</div>';
+      card.addEventListener('click', function () {
+        if (idx === cur) {
+          ensureGlassModal().open(items, idx);
+        } else {
+          goTo(idx);
+        }
+      });
+      card.addEventListener('pointermove', function (e) {
+        if (idx !== cur) return;
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / (r.width || 1);
+        var py = (e.clientY - r.top) / (r.height || 1);
+        card.style.setProperty('--rx', ((0.5 - py) * 7).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', ((px - 0.5) * 7).toFixed(2) + 'deg');
+      });
+      card.addEventListener('pointerleave', function () {
+        card.style.removeProperty('--rx');
+        card.style.removeProperty('--ry');
+      });
+      track.appendChild(card);
+
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.setAttribute('aria-label', 'View photo ' + (idx + 1));
+      dot.addEventListener('click', function () { goTo(idx); });
+      dotsEl.appendChild(dot);
+    });
+
+    function layoutCards() {
+      var cards = track.querySelectorAll('.sfui-tg-card');
+      var dots = dotsEl.querySelectorAll('button');
+      var n = items.length;
+      var cls = 'sfui-frame-' + (activeCfg.frameStyle || 'gallery_mat');
+      var w = stage.clientWidth || window.innerWidth || 1200;
+      var s1 = w <= 640 ? Math.max(255, w * 0.78) : Math.min(375, Math.max(210, w * 0.34));
+      var s2 = w <= 640 ? w * 1.48 : Math.min(685, Math.max(380, w * 0.64));
+
+      cards.forEach(function (card, i) {
+        var diff = ((i - cur + n + Math.floor(n / 2)) % n) - Math.floor(n / 2);
+        var abs = Math.abs(diff);
+        FRAME_CLASSES.forEach(function (c) { card.classList.remove(c); });
+        card.classList.add(cls);
+        card.classList.toggle('sfui-has-shimmer', !!activeCfg.shimmer && activeCfg.frameStyle !== 'none');
+        card.classList.toggle('is-center', diff === 0);
+        card.classList.toggle('is-side', abs === 1 || abs === 2);
+
+        if (abs > 2) {
+          card.style.opacity = '0';
+          card.style.pointerEvents = 'none';
+          card.style.transform = 'translateX(' + (diff * 260) + 'px) scale(0.65)';
+          card.style.zIndex = '1';
+        } else {
+          var spacing = abs === 1 ? s1 : (abs === 2 ? s2 : 0);
+          var tx = diff === 0 ? 0 : (diff > 0 ? spacing : -spacing);
+          var sc = diff === 0 ? 1 : (abs === 1 ? 0.84 : 0.7);
+          var op = diff === 0 ? 1 : (abs === 1 ? 0.9 : 0.62);
+          card.style.opacity = String(op);
+          card.style.pointerEvents = 'auto';
+          card.style.zIndex = String(10 - abs);
+          card.style.setProperty('--tx', tx + 'px');
+          card.style.setProperty('--sc', String(sc));
+          card.style.transform = 'translateX(' + tx + 'px) scale(' + sc + ')';
+        }
+      });
+
+      dots.forEach(function (d, i) { d.classList.toggle('is-active', i === cur); });
+    }
+
+    function goTo(idx) {
+      cur = ((idx % items.length) + items.length) % items.length;
+      layoutCards();
+      scheduleAuto();
+    }
+
+    function scheduleAuto() {
+      clearTimeout(autoTimer);
+      if (!activeCfg.autoplay) return;
+      autoTimer = setTimeout(function () {
+        if (!hoverPaused) goTo(cur + 1);
+        else scheduleAuto();
+      }, clamp(Number(activeCfg.autoplayDelay) || 4.5, 2, 12) * 1000);
+    }
+
+    stage.querySelector('.sfui-fc-arrow.prev').addEventListener('click', function () { goTo(cur - 1); });
+    stage.querySelector('.sfui-fc-arrow.next').addEventListener('click', function () { goTo(cur + 1); });
+    stage.addEventListener('mouseenter', function () { hoverPaused = true; });
+    stage.addEventListener('mouseleave', function () { hoverPaused = false; });
+    stage.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(cur - 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(cur + 1); }
+    });
+
+    // Drag / Swipe horizontally
+    var dragX = null;
+    stage.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('button')) return;
+      dragX = e.clientX;
+    });
+    stage.addEventListener('pointerup', function (e) {
+      if (dragX === null) return;
+      var dx = e.clientX - dragX;
+      dragX = null;
+      if (Math.abs(dx) > 45) goTo(cur + (dx < 0 ? 1 : -1));
+    });
+
+    layoutCards();
+    scheduleAuto();
+
+    glimpseCtrl = {
+      updateCfg: function (nextCfg) {
+        activeCfg = nextCfg;
+        layoutCards();
+        scheduleAuto();
+      },
+    };
+  }
+
+  // ─── Pure Code Botanical Dahlia Line-Art Sketch (Spins on Cursor Hover!) ──
+  function drawDahliaBloom(ctx, cx, cy, R, seed, inkColor, accentColor, rotation) {
+    var rnd = mulberry(seed);
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(rotation || 0);
+    var rings = [
+      { count: 16, rIn: R * 0.15, rOut: R * 1.00, w: 0.24, spin: 0.1 },
+      { count: 15, rIn: R * 0.12, rOut: R * 0.84, w: 0.22, spin: 0.3 },
+      { count: 14, rIn: R * 0.10, rOut: R * 0.68, w: 0.21, spin: 0.5 },
+      { count: 12, rIn: R * 0.08, rOut: R * 0.52, w: 0.20, spin: 0.7 },
+      { count: 10, rIn: R * 0.06, rOut: R * 0.36, w: 0.19, spin: 0.2 },
+      { count: 8,  rIn: R * 0.03, rOut: R * 0.22, w: 0.18, spin: 0.6 },
+    ];
+    rings.forEach(function (ring, ri) {
+      for (var i = 0; i < ring.count; i++) {
+        var ang = ring.spin + (i / ring.count) * Math.PI * 2 + (rnd() - 0.5) * 0.07;
+        var len = (ring.rOut - ring.rIn) * (0.94 + rnd() * 0.12);
+        var pw = ring.rOut * ring.w;
+        var ca = Math.cos(ang), sa = Math.sin(ang), px = -sa, py = ca;
+        var bx = ca * ring.rIn, by = sa * ring.rIn;
+        var tipX = bx + ca * len, tipY = by + sa * len;
+        var midX = bx + ca * len * 0.52, midY = by + sa * len * 0.52;
+
+        ctx.beginPath();
+        ctx.moveTo(bx, by);
+        ctx.quadraticCurveTo(midX + px * pw, midY + py * pw, tipX, tipY);
+        ctx.quadraticCurveTo(midX - px * pw, midY - py * pw, bx, by);
+        ctx.strokeStyle = css(inkColor, 0.72 - ri * 0.05);
+        ctx.lineWidth = Math.max(0.8, 1.45 - ri * 0.1);
+        ctx.stroke();
+
+        for (var v = -2; v <= 2; v++) {
+          if (v === 0 && ri > 2) continue;
+          var frac = v * 0.32;
+          ctx.beginPath();
+          ctx.moveTo(bx + px * pw * frac * 0.22, by + py * pw * frac * 0.22);
+          ctx.quadraticCurveTo(
+            midX + px * pw * frac * 0.85,
+            midY + py * pw * frac * 0.85,
+            bx + ca * len * (0.68 + (2 - Math.abs(v)) * 0.12),
+            by + sa * len * (0.68 + (2 - Math.abs(v)) * 0.12)
+          );
+          ctx.strokeStyle = css(inkColor, v === 0 ? 0.52 : 0.28);
+          ctx.lineWidth = v === 0 ? 0.9 : 0.55;
+          ctx.stroke();
+        }
+      }
+    });
+    for (var s = 0; s < 18; s++) {
+      var sa2 = (s / 18) * Math.PI * 2;
+      var sr = R * (0.04 + rnd() * 0.09);
+      ctx.beginPath();
+      ctx.arc(Math.cos(sa2) * sr, Math.sin(sa2) * sr, 1.4, 0, Math.PI * 2);
+      ctx.fillStyle = css(accentColor, 0.72);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawDahliaLeaves(ctx, bx, by, ang, len, wid, inkColor) {
+    var ca = Math.cos(ang), sa = Math.sin(ang), px = -sa, py = ca;
+    var tx = bx + ca * len, ty = by + sa * len;
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    ctx.bezierCurveTo(bx + ca * len * 0.35 + px * wid, by + sa * len * 0.35 + py * wid, bx + ca * len * 0.72 + px * wid * 0.6, by + sa * len * 0.72 + py * wid * 0.6, tx, ty);
+    ctx.bezierCurveTo(bx + ca * len * 0.72 - px * wid * 0.6, by + sa * len * 0.72 - py * wid * 0.6, bx + ca * len * 0.35 - px * wid, by + sa * len * 0.35 - py * wid, bx, by);
+    ctx.strokeStyle = css(inkColor, 0.52);
+    ctx.lineWidth = 1.25;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(bx, by); ctx.lineTo(tx, ty);
+    for (var i = 1; i <= 6; i++) {
+      var t = i / 7;
+      var mx = bx + ca * len * t, my = by + sa * len * t;
+      var vw = wid * Math.sin(t * Math.PI) * 0.78;
+      ctx.moveTo(mx, my); ctx.lineTo(mx + ca * len * 0.1 + px * vw, my + sa * len * 0.1 + py * vw);
+      ctx.moveTo(mx, my); ctx.lineTo(mx + ca * len * 0.1 - px * vw, my + sa * len * 0.1 - py * vw);
+    }
+    ctx.strokeStyle = css(inkColor, 0.32);
+    ctx.lineWidth = 0.75;
+    ctx.stroke();
+  }
+
+  var sketchState = {
+    hovered: false,
+    cursorX: -9999,
+    cursorY: -9999,
+    spinSpeed: 0,
+    angles: [0, 0.4, 0.9, 1.3, 0.2, 0.7],
+    raf: 0,
+    lastTs: 0,
+    cfg: DEFAULT_CONFIG,
+  };
+
+  function paintSketchFrame() {
+    var cfg = sketchState.cfg;
+    var sec = document.querySelector('.elementor-element-fcc4bce');
+    if (!sec) return;
+    var cvs = document.getElementById('sfui-sketch-canvas');
+    if (!cfg.sketchEnabled) {
+      if (cvs) cvs.remove();
+      return;
+    }
+    if (!cvs) {
+      cvs = document.createElement('canvas');
+      cvs.id = 'sfui-sketch-canvas';
+      cvs.className = 'sfui-sketch-canvas';
+      cvs.setAttribute('aria-hidden', 'true');
+      sec.insertBefore(cvs, sec.firstChild);
+    }
+    var W = sec.clientWidth || window.innerWidth || 1440;
+    var H = sec.clientHeight || 820;
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var needW = Math.round(W * dpr), needH = Math.round(H * dpr);
+    if (cvs.width !== needW || cvs.height !== needH) {
+      cvs.width = needW;
+      cvs.height = needH;
+    }
+    var ctx = cvs.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    ctx.globalAlpha = clamp(Number(cfg.sketchOpacity) || 0.28, 0.06, 0.75);
+
+    var ink = parseColor(cfg.sketchColor, [9, 130, 116]);
+    var acc = parseColor(cfg.sketchAccent, [181, 93, 53]);
+    var s = Math.max(0.75, Math.min(1.25, W / 1600));
+
+    // Botanical leaves with gentle subtle sway matching hover speed
+    drawDahliaLeaves(ctx, W * 0.08, H * 0.72, -2.5, 220 * s, 54 * s, ink);
+    drawDahliaLeaves(ctx, W * 0.18, H * 0.25, -2.2, 200 * s, 48 * s, ink);
+    drawDahliaLeaves(ctx, W * 0.90, H * 0.26, -0.5, 210 * s, 50 * s, ink);
+    drawDahliaLeaves(ctx, W * 0.86, H * 0.78, 0.6, 230 * s, 56 * s, ink);
+    drawDahliaLeaves(ctx, W * 0.48, H * 0.18, -1.55, 165 * s, 42 * s, ink);
+
+    var blooms = [
+      [W * 0.07, H * 0.42, 260 * s, 11, 1],
+      [W * 0.17, H * 0.86, 220 * s, 23, -1],
+      [W * 0.92, H * 0.56, 275 * s, 37, -1],
+      [W * 0.81, H * 0.12, 210 * s, 49, 1],
+      [W * 0.23, H * 0.08, 175 * s, 61, 1],
+      [W * 0.50, H * 0.92, 185 * s, 73, -1],
+    ];
+    blooms.forEach(function (b, idx) {
+      drawDahliaBloom(ctx, b[0], b[1], b[2], b[3], ink, acc, sketchState.angles[idx]);
+    });
+  }
+
+  function stepSketchSpin(now) {
+    sketchState.raf = 0;
+    var dt = sketchState.lastTs ? Math.max(0.004, Math.min(0.05, (now - sketchState.lastTs) / 1000)) : 1 / 60;
+    sketchState.lastTs = now;
+
+    var wantSpin = !!(sketchState.hovered && sketchState.cfg.sketchSpinOnHover && sketchState.cfg.sketchEnabled);
+    var target = wantSpin ? 1 : 0;
+    sketchState.spinSpeed += (target - sketchState.spinSpeed) * Math.min(1, dt * 5);
+
+    if (wantSpin || sketchState.spinSpeed > 0.004) {
+      var dirs = [1, -1, -1, 1, 1, -1];
+      for (var i = 0; i < sketchState.angles.length; i++) {
+        // Gentle meditative botanical rotation (~0.26 rad/s) while cursor is on section
+        sketchState.angles[i] += dirs[i] * 0.26 * sketchState.spinSpeed * dt;
+      }
+      paintSketchFrame();
+      sketchState.raf = requestAnimationFrame(stepSketchSpin);
+    } else {
+      sketchState.spinSpeed = 0;
+      sketchState.lastTs = 0;
+    }
+  }
+
+  function wakeSketchSpin() {
+    if (!sketchState.raf) {
+      sketchState.lastTs = 0;
+      sketchState.raf = requestAnimationFrame(stepSketchSpin);
+    }
+  }
+
+  function bindWeNeedYouSketchHover() {
+    var sec = document.querySelector('.elementor-element-fcc4bce');
+    if (!sec || sec.dataset.sfuiSketchBound) return;
+    sec.dataset.sfuiSketchBound = '1';
+    var onEnter = function (e) {
+      sketchState.hovered = true;
+      if (e && e.clientX != null) {
+        sketchState.cursorX = e.clientX;
+        sketchState.cursorY = e.clientY;
+      }
+      wakeSketchSpin();
+    };
+    var onLeave = function () {
+      sketchState.hovered = false;
+    };
+    sec.addEventListener('pointerenter', onEnter);
+    sec.addEventListener('pointermove', onEnter);
+    sec.addEventListener('mouseenter', onEnter);
+    sec.addEventListener('mousemove', onEnter);
+    sec.addEventListener('pointerleave', onLeave);
+    sec.addEventListener('mouseleave', onLeave);
+    window.addEventListener('pointermove', function (e) {
+      var r = sec.getBoundingClientRect();
+      var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (inside) {
+        sketchState.hovered = true;
+        sketchState.cursorX = e.clientX;
+        sketchState.cursorY = e.clientY;
+        wakeSketchSpin();
+      } else if (sketchState.hovered) {
+        sketchState.hovered = false;
+      }
+    }, { passive: true });
+  }
+
+  var currentCfg = loadConfig();
+
+  function applyAll(nextCfg) {
+    currentCfg = Object.assign({}, DEFAULT_CONFIG, nextCfg || currentCfg);
+    saveConfig(currentCfg);
+    sketchState.cfg = currentCfg;
+    applyCssVars(currentCfg);
+    applyImageFrames(currentCfg);
+    bindAnnaLightbox();
+    mountGlimpseGallery(currentCfg);
+    paintSketchFrame();
+    bindWeNeedYouSketchHover();
+  }
+
+  window.__SASTA_FRAME_API__ = {
+    PRESETS: PRESETS,
+    DEFAULTS: DEFAULT_CONFIG,
+    getConfig: function () { return Object.assign({}, currentCfg); },
+    setConfig: function (patch) { applyAll(Object.assign({}, currentCfg, patch)); },
+    applyPreset: function (id) {
+      var p = PRESETS[id];
+      if (!p) return;
+      applyAll(Object.assign({}, currentCfg, {
+        preset: id,
+        matColor: p.matColor,
+        borderColor: p.borderColor,
+        filigreeColor: p.filigreeColor,
+      }));
+    },
+    reset: function () { applyAll(Object.assign({}, DEFAULT_CONFIG)); },
+  };
+
+  window.addEventListener('sasta:frame-config', function (e) {
+    if (e && e.detail) applyAll(e.detail);
+  });
+
+  function titleFromUrl(url) {
+    var fname = (url || '').split('/').pop().split('?')[0];
+    return fname.replace(/^\d+[-_]?/, '').replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) || 'Azhudha River Seva';
+  }
+
+  function fetchFolderImages(folderName) {
+    return fetch('/assets/media/' + folderName + '/manifest.json')
+      .then(function (r) { if (!r.ok) throw new Error('manifest'); return r.json(); })
+      .then(function (d) { return (d && Array.isArray(d.files)) ? d.files : []; })
+      .catch(function () { return []; });
+  }
+
+  function refreshDynamicFolders() {
+    var strip = document.querySelector('.sfui-anna-strip');
+    var track = strip ? strip.querySelector('.sfui-anna-marquee') : null;
+    if (track) {
+      fetchFolderImages('annadhanam/slider').then(function (files) {
+        if (!files || !files.length) return;
+        var html = '';
+        for (var pass = 0; pass < 2; pass++) {
+          files.forEach(function (src) {
+            var cap = titleFromUrl(src);
+            var hiddenAttr = pass === 1 ? ' aria-hidden="true"' : '';
+            html += '<div class="sfui-anna-card" data-caption="' + cap.replace(/"/g, '&quot;') + '"' + hiddenAttr + '><img src="' + src + '" alt="' + (pass === 0 ? cap.replace(/"/g, '&quot;') : '') + '" /></div>';
+          });
+        }
+        track.innerHTML = html;
+        delete strip.dataset.sfuiModalBound;
+        applyImageFrames(currentCfg);
+        bindAnnaLightbox();
+      });
+    }
+
+    var glimpseHost = document.querySelector('.elementor-element-e1b237e .sfui-glimpse-viewport');
+    if (glimpseHost) {
+      fetchFolderImages('glimpse').then(function (files) {
+        if (!files || !files.length) return;
+        glimpseHost.__sfuiItems = files.map(function (src) {
+          var cap = titleFromUrl(src);
+          return {
+            src: src,
+            caption: cap,
+            title: cap,
+            tag: 'GLIMPSE OF OUR WORK · SASTA TRUST',
+            href: '/gallery/',
+          };
+        });
+        if (glimpseCtrl) {
+          var prevStage = glimpseHost.querySelector('.sfui-tg-stage');
+          if (prevStage && prevStage.parentNode === glimpseHost) glimpseHost.innerHTML = '';
+          glimpseCtrl = null;
+        }
+        mountGlimpseGallery(currentCfg);
+      });
+    }
+  }
+
+  function initStickyPeekHeader() {
+    var hdr = document.querySelector('.elementor-element-fbfb579');
+    if (!hdr || hdr.dataset.sfuiPeekInit) return;
+    hdr.dataset.sfuiPeekInit = '1';
+    var spacer = document.createElement('div');
+    spacer.id = 'sfui-header-spacer';
+    spacer.style.display = 'none';
+    spacer.style.width = '100%';
+    hdr.parentNode.insertBefore(spacer, hdr);
+
+    function syncPeek() {
+      var desktop = window.innerWidth >= 1025;
+      var scrolled = window.scrollY > 360;
+      if (desktop && scrolled) {
+        if (!document.body.classList.contains('sfui-has-nav-peek')) {
+          spacer.style.height = (hdr.offsetHeight || 108) + 'px';
+          spacer.style.display = 'block';
+          document.body.classList.add('sfui-has-nav-peek');
+        }
+      } else {
+        document.body.classList.remove('sfui-has-nav-peek');
+        spacer.style.display = 'none';
+      }
+    }
+    window.addEventListener('scroll', syncPeek, { passive: true });
+    window.addEventListener('resize', syncPeek, { passive: true });
+    syncPeek();
+  }
+
+  function boot() {
+    applyAll(currentCfg);
+    initStickyPeekHeader();
+    refreshDynamicFolders();
+    var t = 0;
+    window.addEventListener('resize', function () {
+      clearTimeout(t);
+      t = setTimeout(paintSketchFrame, 160);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+/* Gentle, one-time entrance motion across public pages. Content stays visible
+   before animation, and visitors who prefer reduced motion see no effect. */
+(function () {
+  function initTrustMotion() {
+    if (!window.IntersectionObserver || !Element.prototype.animate ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var selectors = [
+      '.visitor-services__head', '.visitor-services__facts',
+      '.visitor-services__card', '.visitor-services__lower',
+      '.elementor-element-df22e05 .elementor-column',
+      '.elementor-element-c7e80b5 .elementor-element-5495055 .elementor-column',
+      '.sfui-anna-header', '.sfui-circle-item',
+      '.sfui-up-card', '.sfui-unit-box', '.sfui-trustee-box',
+      '.sasta-band-head', '.sasta-sub-wrap > *'
+    ];
+    var targets = document.querySelectorAll(selectors.join(','));
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        entry.target.animate([
+          { opacity: 0.82, transform: 'translateY(14px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], {
+          duration: 620,
+          delay: Number(entry.target.dataset.trustMotionDelay || 0),
+          easing: 'cubic-bezier(.22, 1, .36, 1)'
+        });
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+
+    targets.forEach(function (target, index) {
+      target.dataset.trustMotionDelay = (index % 4) * 65;
+      observer.observe(target);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTrustMotion);
+  } else {
+    initTrustMotion();
+  }
+})();
