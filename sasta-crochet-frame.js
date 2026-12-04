@@ -3,36 +3,36 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'sasta-frame-fx-v3';
+  var STORAGE_KEY = 'sasta-frame-fx-v4';
 
   var PRESETS = {
     trust_gold: {
-      name: 'Trust Ivory & Temple Gold',
-      matColor: '#fcfaf4',
-      borderColor: '#0ca190',
+      name: 'Creamy Ivory & Temple Gold',
+      matColor: '#fcf9f2',
+      borderColor: '#d9ceb6',
       filigreeColor: '#c59b49',
-      captionBg: 'rgba(255, 255, 255, 0.94)',
+      captionBg: 'rgba(250, 246, 238, 0.96)',
     },
     mint_teal: {
-      name: 'Mint & Deep Teal',
-      matColor: '#f2fffd',
-      borderColor: '#098274',
-      filigreeColor: '#0ca190',
-      captionBg: 'rgba(242, 255, 253, 0.95)',
+      name: 'Cream & Sacred Bronze',
+      matColor: '#faf6ee',
+      borderColor: '#b55d35',
+      filigreeColor: '#c59b49',
+      captionBg: 'rgba(250, 246, 238, 0.96)',
     },
     espresso_bronze: {
-      name: 'Espresso & Sacred Bronze',
-      matColor: '#fffdf9',
+      name: 'Espresso & Creamy Gold',
+      matColor: '#fcf9f2',
       borderColor: '#180203',
-      filigreeColor: '#b55d35',
-      captionBg: 'rgba(255, 253, 249, 0.95)',
+      filigreeColor: '#c59b49',
+      captionBg: 'rgba(255, 253, 249, 0.96)',
     },
     minimal_white: {
-      name: 'Classic Gallery White',
+      name: 'Bright White & Warm Border',
       matColor: '#ffffff',
-      borderColor: '#d1fae5',
-      filigreeColor: '#0ca190',
-      captionBg: 'rgba(255, 255, 255, 0.95)',
+      borderColor: '#e4dcc8',
+      filigreeColor: '#b58b3c',
+      captionBg: 'rgba(255, 255, 255, 0.96)',
     },
   };
 
@@ -50,9 +50,9 @@
     autoplay: true,
     autoplayDelay: 4.5,        // 2..10 s
     sketchEnabled: true,
-    sketchColor: '#098274',
-    sketchAccent: '#b55d35',
-    sketchOpacity: 0.28,       // 0.08..0.65
+    sketchColor: '#9c8b70',
+    sketchAccent: '#c59b49',
+    sketchOpacity: 0.25,       // 0.08..0.65
     sketchSpinOnHover: true,
   };
 
