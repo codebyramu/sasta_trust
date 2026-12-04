@@ -1,24 +1,25 @@
 /* Default Sasta Trust Final Layout & UI Stylesheet
    Mint/Teal/Amber Default + 1920px/1366px Full-Screen Responsive Scaling + Alive Cursor & Motion Effects */
 :root {
-  --sfui-mint: #c2fff8;
-  --sfui-teal: #0ca190;
-  --sfui-teal-deep: #098274;
+  --sfui-mint: #ffffff;
+  --sfui-cream: #faf6ee;
+  --sfui-cream-soft: #fcf9f2;
+  --sfui-cream-border: rgba(139, 90, 43, 0.3);
+  --sfui-teal: #8B5A2B;
+  --sfui-teal-deep: #633e1b;
   --sfui-dark-btn: #180203;
-  --sfui-dim-blue: #2b4757;
-  --sfui-dim-border: #8c969c;
-  --sfui-amber: #b55d35;
+  --sfui-dim-blue: #2d1d11;
+  --sfui-dim-border: #c59b49;
+  --sfui-amber: #8B5A2B;
 }
 
-/* Light mint canvas for sections BELOW WE NEED YOU; Bright White canvas for Top through WE NEED YOU */
+/* Global Bright White canvas across entire site */
 body,
 .elementor-400,
 .sfui-updates-sec,
 .sfui-units-sec,
 .elementor-element-7da4b82,
-.elementor-element-abab935 {
-  background-color: var(--sfui-mint) !important;
-}
+.elementor-element-abab935,
 .elementor-element-df22e05,
 .elementor-element-c7e80b5,
 .sfui-anna-sec,
@@ -402,8 +403,8 @@ body,
 }
 .elementor-element-3856d59 .elementor-widget-container > div > div:hover {
   transform: translateY(-6px);
-  border-color: var(--sfui-teal) !important;
-  box-shadow: 0 18px 36px rgba(12, 161, 144, 0.16) !important;
+  border-color: #8B5A2B !important;
+  box-shadow: 0 18px 36px rgba(139, 90, 43, 0.18) !important;
 }
 .elementor-element-3856d59 .elementor-widget-container > div > div h3 {
   font-size: clamp(22px, 1.65vw, 28px) !important;
@@ -536,7 +537,7 @@ body,
   transition: background 0.2s ease, transform 0.2s ease;
 }
 .sfui-hero-arrow:hover {
-  background: rgba(12, 161, 144, 0.9) !important;
+  background: rgba(139, 90, 43, 0.92) !important;
   color: #ffffff !important;
   transform: translateY(-50%) scale(1.08);
 }
@@ -891,19 +892,19 @@ body,
   box-shadow: 0 12px 24px rgba(15, 23, 42, 0.2);
 }
 
-/* Floating Cursor Info Tooltip for Guru Swamy & Milestones — Light Mint/Ivory Trust Theme */
+/* Floating Cursor Info Tooltip for Guru Swamy & Milestones — Warm Cream & Saddle Brown Trust Theme */
 .sfui-cursor-tooltip {
   position: fixed;
   z-index: 2147480000;
   max-width: 315px;
   padding: 14px 16px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.97);
+  background: rgba(252, 249, 242, 0.98);
   backdrop-filter: blur(12px);
   color: #180203;
-  border: 1.5px solid rgba(12, 161, 144, 0.45);
-  border-left: 4px solid #0ca190;
-  box-shadow: 0 18px 40px rgba(9, 130, 116, 0.18), 0 4px 12px rgba(24, 2, 3, 0.08);
+  border: 1.5px solid rgba(139, 90, 43, 0.42);
+  border-left: 4px solid #8B5A2B;
+  box-shadow: 0 18px 40px rgba(99, 62, 27, 0.18), 0 4px 12px rgba(24, 2, 3, 0.08);
   pointer-events: none;
   opacity: 0;
   transform: translateY(6px) scale(0.96);
@@ -919,7 +920,7 @@ body,
   display: block;
   font-size: 13.5px;
   font-weight: 800;
-  color: #098274;
+  color: #8B5A2B;
   margin-bottom: 5px;
 }
 .sfui-tip-body {
@@ -1210,8 +1211,8 @@ body,
 }
 .sfui-up-card {
   flex: 1 1 auto;
-  background: #ffffff;
-  border: 1.5px solid #d4e3e0;
+  background: #faf6ee;
+  border: 1.5px solid rgba(139, 90, 43, 0.28);
   border-radius: 16px;
   padding: clamp(14px, 1.3vw, 20px) clamp(18px, 1.6vw, 26px);
   gap: clamp(16px, 1.4vw, 22px);
@@ -1219,13 +1220,13 @@ body,
   display: flex;
   align-items: center;
   margin-bottom: clamp(12px, 1.2vh, 16px);
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 6px 18px rgba(94, 58, 24, 0.06);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .sfui-up-card:hover {
   transform: translateY(-3px);
-  border-color: var(--sfui-teal);
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.11);
+  border-color: #8B5A2B;
+  box-shadow: 0 12px 24px rgba(94, 58, 24, 0.14);
 }
 .sfui-updates-grid > div:last-child .sfui-up-card:last-child,
 .sfui-updates-grid > div:first-child .sfui-up-card:last-child {
@@ -1254,7 +1255,7 @@ body,
 .sfui-up-card a {
   font-size: clamp(14px, 1.02vw, 16.5px) !important;
   font-weight: 700;
-  color: #098274;
+  color: #8B5A2B;
   text-decoration: none;
 }
 .sfui-up-card a:hover {
@@ -1281,7 +1282,7 @@ body,
 
 .sfui-units-sec {
   background: var(--sfui-mint);
-  border-top: 1px solid rgba(12, 161, 144, 0.18);
+  border-top: 1px solid rgba(139, 90, 43, 0.22);
   padding: clamp(34px, 4vh, 52px) 0 clamp(44px, 5vh, 64px);
   display: flex;
   flex-direction: column;
@@ -1302,19 +1303,19 @@ body,
   width: 100%;
 }
 .sfui-unit-box {
-  background: #ffffff;
-  border: 1.5px solid #d4e3e0;
-  border-top: 4px solid var(--sfui-teal);
+  background: #faf6ee;
+  border: 1.5px solid rgba(139, 90, 43, 0.28);
+  border-top: 4px solid #8B5A2B;
   border-radius: 14px;
   padding: clamp(20px, 1.7vw, 26px) clamp(14px, 1.3vw, 22px);
   text-align: center;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 6px 18px rgba(94, 58, 24, 0.06);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .sfui-unit-box:hover {
   transform: translateY(-4px);
-  border-color: var(--sfui-teal);
-  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+  border-color: #8B5A2B;
+  box-shadow: 0 12px 24px rgba(94, 58, 24, 0.14);
 }
 .sfui-unit-tag {
   display: inline-block;
@@ -1322,8 +1323,8 @@ body,
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #098274;
-  background: rgba(12, 161, 144, 0.11);
+  color: #633e1b;
+  background: rgba(139, 90, 43, 0.12);
   padding: 3px 10px;
   border-radius: 999px;
   margin-bottom: 10px;
@@ -1429,7 +1430,7 @@ body,
 }
 .sfui-trustees-banner p {
   font-size: clamp(15.5px, 1.15vw, 19px) !important;
-  color: #e6fffa;
+  color: #f5ecdc;
   margin: 0;
 }
 .sfui-trustees-body {
@@ -1476,16 +1477,16 @@ body,
   gap: 22px;
 }
 .sfui-trustee-box {
-  background: #ffffff;
-  border: 1px solid #e7e5e4;
+  background: #faf6ee;
+  border: 1.5px solid rgba(139, 90, 43, 0.28);
   border-radius: 12px;
   padding: 26px;
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 .sfui-trustee-box:hover {
   transform: translateY(-5px);
-  border-color: var(--sfui-teal);
-  box-shadow: 0 14px 28px rgba(12, 161, 144, 0.14);
+  border-color: #8B5A2B;
+  box-shadow: 0 14px 28px rgba(139, 90, 43, 0.16);
 }
 .sfui-trustee-box small {
   display: block;
@@ -1574,7 +1575,7 @@ body,
 
 /* Subpages uniform theme */
 .sasta-band-head {
-  background: linear-gradient(135deg, #076b60 0%, #0ca190 100%) !important;
+  background: linear-gradient(135deg, #5e3a18 0%, #8B5A2B 100%) !important;
   color: #ffffff !important;
   padding: clamp(38px, 4vw, 56px) 20px !important;
   border-bottom: 3px solid rgba(255, 255, 255, 0.22);
@@ -1583,7 +1584,7 @@ body,
   color: #ffffff !important;
 }
 .sasta-band-head p {
-  color: #c2fff8 !important;
+  color: #f5ecdc !important;
 }
 .sasta-sub-wrap {
   background: transparent !important;
@@ -1611,8 +1612,8 @@ body,
 
 /* Images 2 & 5: #ANNADHANAMSEVA, Subpages & Gallery — Dignified Editorial Museum Mat & Temple Arch Frames */
 :root {
-  --sfui-frame-mat: #fcfaf4;
-  --sfui-frame-border: #0ca190;
+  --sfui-frame-mat: #fcf9f2;
+  --sfui-frame-border: #8B5A2B;
   --sfui-frame-filigree: #c59b49;
   --sfui-frame-pad: 12px;
   --sfui-frame-radius: 18px;
@@ -1634,7 +1635,7 @@ body,
   box-shadow:
     inset 0 0 0 3px var(--sfui-frame-mat),
     inset 0 0 0 4.5px var(--sfui-frame-filigree),
-    0 18px 38px rgba(7, 44, 39, var(--sfui-frame-shadow-op)) !important;
+    0 18px 38px rgba(94, 58, 24, var(--sfui-frame-shadow-op)) !important;
 }
 .sfui-anna-card.sfui-frame-gallery_mat img,
 .sfui-sub-frame-wrap.sfui-sub-active.sfui-frame-gallery_mat > img {
@@ -1651,7 +1652,7 @@ body,
   box-shadow:
     inset 0 0 0 4px var(--sfui-frame-mat),
     inset 0 0 0 5.5px var(--sfui-frame-border),
-    0 18px 38px rgba(7, 44, 39, var(--sfui-frame-shadow-op)) !important;
+    0 18px 38px rgba(94, 58, 24, var(--sfui-frame-shadow-op)) !important;
 }
 .sfui-anna-card.sfui-frame-sacred_arch img,
 .sfui-sub-frame-wrap.sfui-sub-active.sfui-frame-sacred_arch > img {
@@ -1664,7 +1665,7 @@ body,
   padding: calc(var(--sfui-frame-pad) * 0.65) !important;
   border-radius: var(--sfui-frame-radius) !important;
   border: 2.5px solid var(--sfui-frame-border) !important;
-  box-shadow: 0 14px 32px rgba(7, 44, 39, var(--sfui-frame-shadow-op)) !important;
+  box-shadow: 0 14px 32px rgba(94, 58, 24, var(--sfui-frame-shadow-op)) !important;
 }
 
 .sfui-anna-card.sfui-frame-none {
@@ -1732,7 +1733,7 @@ body,
   box-shadow:
     inset 0 0 0 3px var(--sfui-frame-mat),
     inset 0 0 0 4.5px var(--sfui-frame-filigree),
-    0 22px 48px rgba(7, 44, 39, var(--sfui-frame-shadow-op));
+    0 22px 48px rgba(94, 58, 24, var(--sfui-frame-shadow-op));
 }
 .sfui-tg-card.sfui-frame-sacred_arch {
   background: var(--sfui-frame-mat);
@@ -1742,14 +1743,14 @@ body,
   box-shadow:
     inset 0 0 0 4px var(--sfui-frame-mat),
     inset 0 0 0 5.5px var(--sfui-frame-border),
-    0 22px 48px rgba(7, 44, 39, var(--sfui-frame-shadow-op));
+    0 22px 48px rgba(94, 58, 24, var(--sfui-frame-shadow-op));
 }
 .sfui-tg-card.sfui-frame-teal_trim {
   background: #ffffff;
   padding: calc(var(--sfui-frame-pad) * 0.65);
   border-radius: var(--sfui-frame-radius);
   border: 2.5px solid var(--sfui-frame-border);
-  box-shadow: 0 18px 38px rgba(7, 44, 39, var(--sfui-frame-shadow-op));
+  box-shadow: 0 18px 38px rgba(94, 58, 24, var(--sfui-frame-shadow-op));
 }
 .sfui-tg-card.sfui-frame-none {
   background: transparent;
@@ -1801,7 +1802,7 @@ body,
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(12, 161, 144, 0.3);
+  border: 1px solid rgba(139, 90, 43, 0.3);
   color: #180203;
   font-size: 13.5px;
   font-weight: 800;
@@ -1847,7 +1848,7 @@ body,
   height: 46px;
   padding: 0 !important;
   border-radius: 50% !important;
-  border: 1.5px solid rgba(12, 161, 144, 0.45) !important;
+  border: 1.5px solid rgba(139, 90, 43, 0.45) !important;
   background: rgba(255, 255, 255, 0.94) !important;
   color: #180203 !important;
   font-size: 20px !important;
@@ -1898,7 +1899,7 @@ html.sfui-gm-lock body {
   grid-template-columns: 1.18fr 0.92fr;
   overflow: hidden;
   border-radius: 26px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.84) 0%, rgba(242, 255, 252, 0.74) 100%);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(250, 246, 238, 0.88) 100%);
   backdrop-filter: blur(28px) saturate(160%);
   -webkit-backdrop-filter: blur(28px) saturate(160%);
   border: 1.5px solid rgba(255, 255, 255, 0.75);
@@ -1993,9 +1994,9 @@ html.sfui-gm-lock body {
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #098274;
-  background: rgba(12, 161, 144, 0.14);
-  border: 1px solid rgba(12, 161, 144, 0.32);
+  color: #8B5A2B;
+  background: rgba(139, 90, 43, 0.14);
+  border: 1px solid rgba(139, 90, 43, 0.32);
   padding: 5px 12px;
   border-radius: 999px;
   margin-bottom: 12px;
@@ -2022,7 +2023,7 @@ html.sfui-gm-lock body {
 }
 .sfui-gm-pills span {
   background: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(12, 161, 144, 0.28);
+  border: 1px solid rgba(139, 90, 43, 0.28);
   color: #180203;
   font-size: 12.5px;
   font-weight: 700;
@@ -2050,8 +2051,8 @@ html.sfui-gm-lock body {
 }
 .sfui-gm-btn-secondary {
   background: rgba(255, 255, 255, 0.7) !important;
-  color: #098274 !important;
-  border: 1.5px solid rgba(12, 161, 144, 0.42);
+  color: #8B5A2B !important;
+  border: 1.5px solid rgba(139, 90, 43, 0.42);
   font-size: 14px;
   font-weight: 700;
   padding: 10px 18px;
@@ -2303,7 +2304,7 @@ html.sfui-gm-lock body {
 .sfui-sb-textarea {
   background: #ffffff !important;
   color: #18181b !important;
-  border: 1.5px solid rgba(12, 161, 144, 0.32) !important;
+  border: 1.5px solid rgba(139, 90, 43, 0.32) !important;
   border-radius: 10px !important;
   padding: 11px 14px !important;
   font-size: 14.5px !important;
@@ -2316,11 +2317,11 @@ html.sfui-gm-lock body {
   width: 100% !important;
 }
 .sfui-sb-card {
-  background: #ffffff;
-  border: 1.5px solid rgba(12, 161, 144, 0.24);
+  background: #faf6ee;
+  border: 1.5px solid rgba(139, 90, 43, 0.26);
   border-radius: 16px;
   padding: 24px;
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 22px rgba(94, 58, 24, 0.06);
 }
 .sfui-sb-btn {
   display: inline-flex;
@@ -2354,8 +2355,8 @@ html.sfui-gm-lock body {
   gap: 20px;
 }
 .sfui-sb-status {
-  background: rgba(255, 255, 255, 0.9);
-  border: 1.5px solid rgba(12, 161, 144, 0.24);
+  background: rgba(250, 246, 238, 0.96);
+  border: 1.5px solid rgba(139, 90, 43, 0.26);
   border-left: 4px solid var(--sfui-teal);
   border-radius: 12px;
   padding: 16px 20px;
@@ -2366,10 +2367,10 @@ html.sfui-gm-lock body {
 .sfui-sb-table {
   width: 100%;
   border-collapse: collapse;
-  background: #ffffff;
+  background: #faf6ee;
   border-radius: 14px;
   overflow: hidden;
-  border: 1.5px solid rgba(12, 161, 144, 0.24);
+  border: 1.5px solid rgba(139, 90, 43, 0.26);
 }
 .sfui-sb-table th,
 .sfui-sb-table td {
@@ -2379,7 +2380,7 @@ html.sfui-gm-lock body {
   font-size: 14px;
 }
 .sfui-sb-table th {
-  background: #098274;
+  background: #8B5A2B;
   color: #ffffff;
   font-weight: 700;
 }

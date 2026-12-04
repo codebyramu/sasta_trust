@@ -3,36 +3,36 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'sasta-frame-fx-v5';
+  var STORAGE_KEY = 'sasta-frame-fx-v6';
 
   var PRESETS = {
     trust_gold: {
-      name: 'Trust Ivory & Temple Gold',
-      matColor: '#fcfaf4',
-      borderColor: '#0ca190',
+      name: 'Creamy Ivory & Saddle Brown',
+      matColor: '#fcf9f2',
+      borderColor: '#8B5A2B',
       filigreeColor: '#c59b49',
-      captionBg: 'rgba(255, 255, 255, 0.94)',
+      captionBg: 'rgba(250, 246, 238, 0.96)',
     },
-    mint_teal: {
-      name: 'Mint & Deep Teal',
-      matColor: '#f2fffd',
-      borderColor: '#098274',
-      filigreeColor: '#0ca190',
-      captionBg: 'rgba(242, 255, 253, 0.95)',
+    saddle_cream: {
+      name: 'Sandalwood & Deep Bronze',
+      matColor: '#faf6ee',
+      borderColor: '#633e1b',
+      filigreeColor: '#8B5A2B',
+      captionBg: 'rgba(250, 246, 238, 0.96)',
     },
     espresso_bronze: {
       name: 'Espresso & Sacred Bronze',
       matColor: '#fffdf9',
       borderColor: '#180203',
-      filigreeColor: '#b55d35',
-      captionBg: 'rgba(255, 253, 249, 0.95)',
+      filigreeColor: '#8B5A2B',
+      captionBg: 'rgba(255, 253, 249, 0.96)',
     },
     minimal_white: {
       name: 'Classic Gallery White',
       matColor: '#ffffff',
-      borderColor: '#d1fae5',
-      filigreeColor: '#0ca190',
-      captionBg: 'rgba(255, 255, 255, 0.95)',
+      borderColor: '#e4dcc8',
+      filigreeColor: '#8B5A2B',
+      captionBg: 'rgba(255, 255, 255, 0.96)',
     },
   };
 
@@ -109,7 +109,7 @@
   function applyCssVars(cfg) {
     var root = document.documentElement;
     root.style.setProperty('--sfui-frame-mat', cfg.matColor || '#fcfaf4');
-    root.style.setProperty('--sfui-frame-border', cfg.borderColor || '#0ca190');
+    root.style.setProperty('--sfui-frame-border', cfg.borderColor || '#8B5A2B');
     root.style.setProperty('--sfui-frame-filigree', cfg.filigreeColor || '#c59b49');
     root.style.setProperty('--sfui-frame-pad', clamp(Number(cfg.matPadding) || 12, 4, 24) + 'px');
     root.style.setProperty('--sfui-frame-radius', clamp(Number(cfg.frameRadius) || 18, 0, 32) + 'px');
