@@ -161,7 +161,7 @@
 
       if (!rows.length) {
         listEl.className = 'sfui-sb-status';
-        listEl.innerHTML = 'No events are listed for this period. <a href="/admin/index.html" style="color:#7c4d24;font-weight:700;">Publish an event in Admin</a> or switch to <strong>All events</strong>.';
+        listEl.innerHTML = 'No events are listed for this period. <a href="/admin/index.html" style="color:#098274;font-weight:700;">Publish an event in Admin</a> or switch to <strong>All events</strong>.';
         return;
       }
 
@@ -172,14 +172,14 @@
           ? '<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">' + pics.map(function (m) {
               var vid = m.youtube_link ? youtubeId(m.youtube_link) : null;
               if (vid) return '<a href="' + esc(m.youtube_link) + '" target="_blank" class="sfui-sb-btn" style="padding:7px 14px;font-size:12.5px;">Watch Seva Video</a>';
-              if (m.url) return '<a href="' + esc(m.url) + '" target="_blank"><img src="' + esc(m.url) + '" alt="' + esc(row.name) + '" style="width:120px;height:86px;object-fit:cover;border-radius:10px;border:1.5px solid #c59b49;" /></a>';
+              if (m.url) return '<a href="' + esc(m.url) + '" target="_blank"><img src="' + esc(m.url) + '" alt="' + esc(row.name) + '" style="width:120px;height:86px;object-fit:cover;border-radius:10px;border:1.5px solid #0ca190;" /></a>';
               return '';
             }).join('') + '</div>'
           : '';
-        return '<article class="sfui-sb-card" style="margin-bottom:16px;border-left:5px solid #c59b49;">' +
+        return '<article class="sfui-sb-card" style="margin-bottom:16px;border-left:5px solid #0ca190;">' +
           '  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px;">' +
-          '    <span style="background:#261b14;color:#faf6ee;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;">' + esc(displayDate(row.date)) + '</span>' +
-          (row.category ? '<span style="font-size:12px;font-weight:700;color:#7c4d24;">' + esc(row.category) + '</span>' : '') +
+          '    <span style="background:#2b4757;color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;">' + esc(displayDate(row.date)) + '</span>' +
+          (row.category ? '<span style="font-size:12px;font-weight:700;color:#098274;">' + esc(row.category) + '</span>' : '') +
           '  </div>' +
           '  <h3 style="margin:6px 0 8px;color:#180203;font-family:Georgia,serif;">' + esc(row.name) + '</h3>' +
           '  <p style="margin:0;color:#3f4b4d;line-height:1.6;">' + esc(row.description) + '</p>' +
@@ -246,7 +246,7 @@
           '  </a>' +
           '  <div style="padding:10px 4px 2px;">' +
           '    <strong style="display:block;color:#180203;font-size:15px;">' + esc(it.title) + '</strong>' +
-          (it.sub ? '<span style="font-size:12.5px;color:#7c4d24;font-weight:600;">' + esc(it.sub) + '</span>' : '') +
+          (it.sub ? '<span style="font-size:12.5px;color:#098274;font-weight:600;">' + esc(it.sub) + '</span>' : '') +
           '  </div>' +
           '</div>';
       }).join('');
@@ -464,7 +464,7 @@
           '  <strong>Role Check: Standard Account (Not yet marked as Trust Owner)</strong><br/>' +
           '  To grant <strong>' + esc(user.email) + '</strong> full admin upload permissions, open your Supabase SQL Editor and run:<br/>' +
           '  <pre style="background:#0f172a;color:#e2e8f0;padding:12px;border-radius:8px;overflow:auto;margin:10px 0 0;">update auth.users\nset raw_app_meta_data = coalesce(raw_app_meta_data, \'{}\'::jsonb) || \'{"role":"owner"}\'::jsonb\nwhere id = \'' + esc(user.id) + '\'::uuid;</pre>' +
-          '  Then sign out and sign back in. Alternatively, <a href="/receipts/index.html" style="color:#7c4d24;font-weight:700;">open My Receipts</a>.' +
+          '  Then sign out and sign back in. Alternatively, <a href="/receipts/index.html" style="color:#098274;font-weight:700;">open My Receipts</a>.' +
           '</div>';
         return;
       }
@@ -480,7 +480,7 @@
         '    <label style="display:block;margin-bottom:10px;font-size:13px;font-weight:700;">Upload Photos to Camp Gallery (Multi-select)<br/><input style="margin-top:6px;" type="file" name="photos" accept="image/*" multiple /></label>' +
         '    <label style="display:block;margin-bottom:14px;font-size:13px;font-weight:700;">Optional YouTube Video URL<br/><input class="sfui-sb-input" style="width:100%;margin-top:4px;" name="youtube" placeholder="https://www.youtube.com/watch?v=..." /></label>' +
         '    <button type="submit" class="sfui-sb-btn" style="width:100%;">Publish Event &amp; Photos</button>' +
-        '    <p id="sfui-adm-ev-msg" style="margin:12px 0 0;font-size:13.5px;color:#7c4d24;font-weight:600;"></p>' +
+        '    <p id="sfui-adm-ev-msg" style="margin:12px 0 0;font-size:13.5px;color:#098274;font-weight:600;"></p>' +
         '  </form>' +
         '  <form class="sfui-sb-card" id="sfui-adm-rec-form">' +
         '    <h3 style="margin:0 0 14px;font-family:Georgia,serif;color:#180203;">2. Issue Official Donation Receipt</h3>' +
@@ -493,7 +493,7 @@
         '    <label style="display:block;margin-bottom:10px;font-size:13px;font-weight:700;">Purpose / Seva<br/><input class="sfui-sb-input" style="width:100%;margin-top:4px;" name="purpose" value="Annadhanam & Pilgrim Welfare" required /></label>' +
         '    <label style="display:block;margin-bottom:14px;font-size:13px;font-weight:700;">Date<br/><input class="sfui-sb-input" style="width:100%;margin-top:4px;" type="date" name="date" value="' + localDate() + '" required /></label>' +
         '    <button type="submit" class="sfui-sb-btn sfui-sb-btn-dark" style="width:100%;">Issue &amp; Prepare PNG Receipt</button>' +
-        '    <p id="sfui-adm-rec-msg" style="margin:12px 0 0;font-size:13.5px;color:#7c4d24;font-weight:600;"></p>' +
+        '    <p id="sfui-adm-rec-msg" style="margin:12px 0 0;font-size:13.5px;color:#098274;font-weight:600;"></p>' +
         '  </form>' +
         '</div>';
 
