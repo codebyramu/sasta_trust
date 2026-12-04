@@ -889,3 +889,48 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* Gentle, one-time entrance motion across public pages. Content stays visible
+   before animation, and visitors who prefer reduced motion see no effect. */
+(function () {
+  function initTrustMotion() {
+    if (!window.IntersectionObserver || !Element.prototype.animate ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    var selectors = [
+      '.visitor-services__head', '.visitor-services__facts',
+      '.visitor-services__card', '.visitor-services__lower',
+      '.elementor-element-df22e05 .elementor-column',
+      '.elementor-element-c7e80b5 .elementor-element-5495055 .elementor-column',
+      '.sfui-anna-header', '.sfui-circle-item',
+      '.sfui-up-card', '.sfui-unit-box', '.sfui-trustee-box',
+      '.sasta-band-head', '.sasta-sub-wrap > *'
+    ];
+    var targets = document.querySelectorAll(selectors.join(','));
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        entry.target.animate([
+          { opacity: 0.82, transform: 'translateY(14px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], {
+          duration: 620,
+          delay: Number(entry.target.dataset.trustMotionDelay || 0),
+          easing: 'cubic-bezier(.22, 1, .36, 1)'
+        });
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+
+    targets.forEach(function (target, index) {
+      target.dataset.trustMotionDelay = (index % 4) * 65;
+      observer.observe(target);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTrustMotion);
+  } else {
+    initTrustMotion();
+  }
+})();
