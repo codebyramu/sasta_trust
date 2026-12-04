@@ -3235,3 +3235,115 @@ html, body { overflow-x: clip; }
   height: auto;
   filter: brightness(0) saturate(100%) invert(34%) sepia(25%) saturate(1210%) hue-rotate(348deg) brightness(92%) contrast(91%);
 }
+
+/* Wider, more readable programme presentation on large screens. */
+@media (min-width: 901px) {
+  .sfui-circles-sec { padding-block: clamp(88px, 8vw, 124px) !important; }
+  .sfui-circles-sec .sfui-wrap {
+    width: 100%;
+    max-width: min(1580px, calc(100vw - 32px)) !important;
+    padding-inline: clamp(16px, 2vw, 32px);
+  }
+  .sfui-circles-sec .sfui-section-title-bar,
+  .sfui-circles-grid,
+  .sfui-circles-cta { width: min(1450px, 100%); }
+  .sfui-circles-grid { gap: clamp(18px, 1.6vw, 26px); }
+  .sfui-circle-img-ring { aspect-ratio: 4 / 3; }
+  .sfui-circles-sec h2 { font-size: clamp(42px, 3.8vw, 54px) !important; }
+  .sfui-circles-sec .sfui-subtitle { font-size: clamp(16px, 1.2vw, 18px) !important; }
+  .sfui-circle-item strong { font-size: clamp(21px, 1.65vw, 25px) !important; }
+  .sfui-circle-desc { font-size: clamp(14.5px, 1.05vw, 16px); }
+  .sfui-init-body { padding: 22px 23px 20px; }
+}
+
+/* Shared information blocks for the trust's inner pages. */
+.sasta-context { max-width: 1160px; margin: clamp(44px, 5vw, 68px) auto 0; color: #403329; }
+.sasta-sub-wrap > .sasta-context:first-child,
+.sasta-sub-wrap > [data-sasta-page] + .sasta-context { margin-top: 0; }
+.sasta-context__eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #8b5a2b;
+  font: 700 11px/1.4 Montserrat, Arial, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.sasta-context h2 {
+  color: #2b211b !important;
+  font-family: Georgia, 'Libre Baskerville', serif !important;
+  font-size: clamp(30px, 2.8vw, 40px) !important;
+  line-height: 1.16 !important;
+  margin: 0 0 12px !important;
+}
+.sasta-context__lead {
+  max-width: 780px;
+  color: #5f5449;
+  font: 400 clamp(15px, 1.2vw, 17px)/1.65 Niramit, Arial, sans-serif;
+  margin: 0 0 25px;
+}
+.sasta-context__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sasta-context__grid--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sasta-context__card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  background: #fffdf9;
+  border: 1px solid #e3d7c9;
+  border-radius: 10px;
+}
+.sasta-context__card h3 {
+  color: #30241b !important;
+  font: 700 clamp(20px, 1.5vw, 23px)/1.2 Georgia, 'Libre Baskerville', serif !important;
+  margin: 0 0 10px !important;
+}
+.sasta-context__card p {
+  color: #5a5148;
+  font: 400 15px/1.55 Niramit, Arial, sans-serif;
+  margin: 0 0 14px;
+}
+.sasta-context__card a {
+  width: fit-content;
+  margin-top: auto;
+  color: #794819 !important;
+  font: 700 13px/1.4 Montserrat, Arial, sans-serif;
+  text-decoration: none !important;
+  border-bottom: 1px solid #c9a77f;
+  padding-bottom: 3px;
+}
+.sasta-context__card a:hover { color: #4f2f13 !important; border-color: #4f2f13; }
+.sasta-context__places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.sasta-context__grid + .sasta-context__places { margin-top: 24px; }
+.sasta-context__place {
+  border-top: 2px solid #8b5a2b;
+  background: #f8f4ed;
+  padding: 21px 24px 23px;
+}
+.sasta-context__place strong { display: block; color: #30241b; font: 700 21px/1.3 Georgia, serif; margin-bottom: 5px; }
+.sasta-context__place p { color: #584b3e; font: 400 15px/1.55 Niramit, Arial, sans-serif; margin: 0; }
+.sasta-context__place a { color: #794819 !important; text-decoration: underline; text-underline-offset: 3px; }
+.sasta-context__note {
+  margin: 24px 0 0;
+  padding: 17px 20px;
+  color: #584b3e;
+  background: #f8f4ed;
+  border-left: 3px solid #8b5a2b;
+  font: 400 15px/1.55 Niramit, Arial, sans-serif;
+}
+.sasta-context__note a { color: #794819 !important; font-weight: 700; }
+@media (max-width: 900px) {
+  .sasta-context__grid,
+  .sasta-context__grid--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 650px) {
+  .sasta-context { margin-top: 38px; }
+  .sasta-context h2 { font-size: 30px !important; }
+  .sasta-context__lead { font-size: 15px; }
+  .sasta-context__grid,
+  .sasta-context__grid--four,
+  .sasta-context__places { grid-template-columns: 1fr; gap: 12px; }
+  .sasta-context__card { padding: 20px; }
+  .sasta-context__card p,
+  .sasta-context__place p { font-size: 14.5px; }
+  .sasta-context__place { padding: 18px 20px; }
+}
