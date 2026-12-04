@@ -894,12 +894,12 @@ body,
   color: #3f4b4d;
 }
 
-/* 4. IMAGE 2 UPDATE: 8-CARD SEVA INITIATIVES — CLEAN TEAL CARDS + CRISP WHITE/GOLD TEXT */
+/* 4. OUR SEVA INITIATIVES — ARCHITECTURAL FULL-BLEED PHOTO EDITORIAL CARDS (NO CIRCLES) */
 .sfui-circles-sec {
   position: relative;
   overflow: hidden;
   background: var(--sfui-mint);
-  padding: clamp(64px, 7vh, 92px) 0 clamp(48px, 5vh, 72px);
+  padding: clamp(82px, 9vh, 112px) 0 clamp(54px, 6vh, 80px);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -911,77 +911,107 @@ body,
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(18px, 1.8vw, 28px);
   max-width: min(1560px, 92vw);
-  margin: 0 auto clamp(28px, 3vh, 40px);
+  margin: 0 auto clamp(30px, 3.2vh, 44px);
 }
 .sfui-circle-item {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
+  text-align: left;
   text-decoration: none !important;
-  padding: clamp(22px, 1.9vw, 30px) clamp(16px, 1.4vw, 22px);
+  padding: 0;
+  overflow: hidden;
   border-radius: 18px;
-  background: #0ca190;
-  border: 1.5px solid #098274;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  background: #ffffff;
+  border: 1.5px solid rgba(12, 161, 144, 0.24);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
   cursor: pointer;
 }
 .sfui-circle-item:hover {
   transform: translateY(-6px) !important;
-  background: #098274;
-  border-color: #065a50;
-  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.18);
+  border-color: #0ca190;
+  box-shadow: 0 18px 36px rgba(15, 23, 42, 0.14);
 }
 .sfui-circle-img-ring {
-  display: inline-flex;
-  padding: 5px;
-  border-radius: 50%;
-  background: #fcfaf4;
-  border: 2.5px solid #e7cf98;
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.16);
-  margin: 0 auto 14px;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
-}
-.sfui-circle-item:hover .sfui-circle-img-ring {
-  transform: scale(1.05);
-  border-color: #ffffff;
+  display: block;
+  width: 100%;
+  height: clamp(162px, 12.2vw, 205px);
+  padding: 0;
+  border-radius: 0;
+  background: #098274;
+  border: none;
+  border-bottom: 3px solid #0ca190;
+  box-shadow: none;
+  margin: 0;
+  overflow: hidden;
 }
 .sfui-circle-item img {
-  width: clamp(134px, 9.6vw, 172px);
-  height: clamp(134px, 9.6vw, 172px);
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
   object-fit: cover;
   display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sfui-circle-item:hover img {
+  transform: scale(1.06);
+}
+.sfui-init-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(16px, 1.5vw, 22px) clamp(16px, 1.5vw, 22px) 18px;
 }
 .sfui-circle-tag {
   display: inline-block;
   font-size: 10.5px;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  padding: 4px 11px;
+  color: #098274;
+  background: rgba(12, 161, 144, 0.12);
+  border: 1px solid rgba(12, 161, 144, 0.26);
+  padding: 4px 10px;
   border-radius: 999px;
-  margin-bottom: 8px;
+  margin-bottom: 9px;
 }
 .sfui-circle-item strong {
   font-family: Georgia, 'Libre Baskerville', serif;
-  font-size: clamp(17px, 1.28vw, 21px) !important;
+  font-size: clamp(17.5px, 1.28vw, 21px) !important;
   font-weight: 800;
-  color: #ffffff !important;
+  color: #180203 !important;
   margin-bottom: 7px;
+  line-height: 1.25;
   transition: color 0.2s ease;
 }
 .sfui-circle-item:hover strong {
-  color: #fef3c7 !important;
+  color: #098274 !important;
 }
 .sfui-circle-desc {
   font-size: clamp(13px, 0.94vw, 14.8px);
-  line-height: 1.5;
-  color: #e6fffb !important;
+  line-height: 1.52;
+  color: #4b5563 !important;
   font-weight: 500;
+  margin-bottom: 14px;
+}
+.sfui-init-link {
+  margin-top: auto;
+  width: 100%;
+  padding-top: 11px;
+  border-top: 1px solid #e5efed;
+  font-size: 13px;
+  font-weight: 800;
+  color: #098274;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: color 0.2s ease;
+}
+.sfui-circle-item:hover .sfui-init-link {
+  color: #180203;
 }
 .sfui-circles-cta {
   text-align: center;
@@ -2125,7 +2155,7 @@ html.sfui-gm-lock body {
     padding: 0 !important;
   }
   .sfui-circle-item {
-    padding: 20px 16px 18px !important;
+    padding: 0 !important;
   }
   .sfui-col-head {
     gap: 10px !important;
