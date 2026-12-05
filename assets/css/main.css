@@ -3459,3 +3459,85 @@ html, body { overflow-x: clip; }
   .sfui-orbit-item { grid-template-columns: 50px minmax(0, 1fr); justify-items: stretch; }
   .sfui-orbit-item img { width: 48px; height: 48px; }
 }
+
+/* Founder story: restore the diagonal palette and fit the viewport below the header. */
+.sfui-orbit-sec {
+  position: relative;
+  min-height: calc(100svh - 60px) !important;
+  padding: clamp(22px, 3.4vh, 34px) 24px !important;
+  overflow: hidden;
+  background: #8b5a2b !important;
+  justify-content: center;
+}
+.sfui-orbit-sec::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  clip-path: polygon(0 0, 100% 0, 25% 100%, 0 100%);
+  pointer-events: none;
+}
+.sfui-orbit-sec > .sfui-wrap { position: relative; z-index: 1; }
+.sfui-orbit-sec .sfui-section-title-bar { margin-bottom: clamp(14px, 2vh, 22px); }
+.sfui-orbit-sec .sfui-red-rule { background: #8b5a2b; }
+.sfui-orbit-sec h2 { color: #2b211b !important; font-size: clamp(30px, 3vw, 44px) !important; }
+.sfui-orbit-sec .sfui-subtitle { color: #3c2d22; }
+.sfui-orbit-grid {
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 330px) minmax(0, 1fr);
+  max-width: 1080px;
+  gap: clamp(18px, 3vw, 38px);
+  margin-bottom: clamp(14px, 2vh, 22px);
+}
+.sfui-orbit-col { gap: clamp(10px, 1.7vh, 16px); }
+.sfui-orbit-item { min-height: clamp(112px, 16vh, 134px); padding: 14px; }
+.sfui-orbit-item {
+  background: #fff;
+  border: 1px solid rgba(70,43,23,.18);
+  box-shadow: 0 10px 24px rgba(48,29,15,.13);
+}
+.sfui-orbit-item:hover { background: #fff; border-color: #8b5a2b; box-shadow: 0 14px 28px rgba(48,29,15,.2); }
+.sfui-orbit-item img { width: 64px; height: 64px; }
+.sfui-orbit-item p { color: #38291f; font-size: clamp(12.5px, 1vw, 14px) !important; line-height: 1.45 !important; }
+.sfui-orbit-center { position: relative; padding: 10px; }
+.sfui-orbit-center::before { inset: -8px; border-color: rgba(248,244,237,.48); }
+.sfui-orbit-center img {
+  width: auto;
+  height: min(40vh, 326px);
+  aspect-ratio: 4 / 5;
+  border-radius: 15px;
+}
+.sfui-orbit-sec > .sfui-wrap > .sfui-red-sq-btn { padding: 11px 25px; font-size: 12px; }
+.sfui-orbit-sec > .sfui-wrap > .sfui-red-sq-btn {
+  background: #f8f4ed !important;
+  color: #633e1b !important;
+  border: 1px solid #e3c49e;
+  box-shadow: 0 5px 14px rgba(42,25,11,.12) !important;
+}
+@media (max-width: 1000px) and (min-width: 761px) {
+  .sfui-orbit-grid { grid-template-columns: minmax(0,1fr) minmax(220px,280px) minmax(0,1fr); gap: 14px; }
+  .sfui-orbit-item { grid-template-columns: 48px minmax(0,1fr); gap: 9px; padding: 11px; }
+  .sfui-orbit-item img { width: 46px; height: 46px; }
+  .sfui-orbit-item p { font-size: 12px !important; }
+}
+@media (max-width: 760px) {
+  .sfui-orbit-sec { min-height: calc(100svh - 60px) !important; padding: 14px 14px !important; }
+  .sfui-orbit-sec::before { clip-path: polygon(0 0, 100% 0, 100% 28%, 0 58%); }
+  .sfui-orbit-sec .sfui-section-title-bar { margin-bottom: 8px; }
+  .sfui-orbit-sec h2 { font-size: clamp(22px, 5.6vw, 30px) !important; line-height: 1.08 !important; margin-bottom: 4px !important; }
+  .sfui-orbit-sec .sfui-subtitle { font-size: 11.5px !important; line-height: 1.3 !important; }
+  .sfui-orbit-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; margin-bottom: 8px; }
+  .sfui-orbit-center { grid-column: 1 / -1; grid-row: 1; }
+  .sfui-orbit-center img { height: min(17svh, 120px) !important; width: auto !important; }
+  .sfui-orbit-center::before { inset: 0 30%; }
+  .sfui-orbit-col { gap: 7px; }
+  .sfui-orbit-item { min-height: 0; grid-template-columns: 1fr; justify-items: center; gap: 5px; padding: 8px; border-radius: 9px; text-align: center; }
+  .sfui-orbit-item img { width: 30px; height: 30px; }
+  .sfui-orbit-item p { font-size: 11px !important; line-height: 1.25 !important; }
+  .sfui-orbit-sec > .sfui-wrap > .sfui-red-sq-btn { padding: 8px 18px; font-size: 11px; }
+}
+@media (max-width: 360px) {
+  .sfui-orbit-sec { padding-inline: 12px !important; }
+  .sfui-orbit-grid { gap: 8px; }
+  .sfui-orbit-item { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .sfui-orbit-item p { font-size: 11.5px !important; }
+}
