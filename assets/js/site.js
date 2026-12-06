@@ -3,35 +3,35 @@
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'sasta-frame-fx-v6';
+  var STORAGE_KEY = 'sasta-frame-fx-v4';
 
   var PRESETS = {
     trust_gold: {
-      name: 'Creamy Ivory & Saddle Brown',
+      name: 'Creamy Ivory & Temple Gold',
       matColor: '#fcf9f2',
-      borderColor: '#8B5A2B',
+      borderColor: '#d9ceb6',
       filigreeColor: '#c59b49',
       captionBg: 'rgba(250, 246, 238, 0.96)',
     },
-    saddle_cream: {
-      name: 'Sandalwood & Deep Bronze',
+    mint_teal: {
+      name: 'Cream & Sacred Bronze',
       matColor: '#faf6ee',
-      borderColor: '#633e1b',
-      filigreeColor: '#8B5A2B',
+      borderColor: '#b55d35',
+      filigreeColor: '#c59b49',
       captionBg: 'rgba(250, 246, 238, 0.96)',
     },
     espresso_bronze: {
-      name: 'Espresso & Sacred Bronze',
-      matColor: '#fffdf9',
+      name: 'Espresso & Creamy Gold',
+      matColor: '#fcf9f2',
       borderColor: '#180203',
-      filigreeColor: '#8B5A2B',
+      filigreeColor: '#c59b49',
       captionBg: 'rgba(255, 253, 249, 0.96)',
     },
     minimal_white: {
-      name: 'Classic Gallery White',
+      name: 'Bright White & Warm Border',
       matColor: '#ffffff',
       borderColor: '#e4dcc8',
-      filigreeColor: '#8B5A2B',
+      filigreeColor: '#b58b3c',
       captionBg: 'rgba(255, 255, 255, 0.96)',
     },
   };
@@ -50,9 +50,9 @@
     autoplay: true,
     autoplayDelay: 4.5,        // 2..10 s
     sketchEnabled: true,
-    sketchColor: '#8B5A2B',
+    sketchColor: '#9c8b70',
     sketchAccent: '#c59b49',
-    sketchOpacity: 0.28,       // 0.08..0.65
+    sketchOpacity: 0.25,       // 0.08..0.65
     sketchSpinOnHover: true,
   };
 
@@ -109,7 +109,7 @@
   function applyCssVars(cfg) {
     var root = document.documentElement;
     root.style.setProperty('--sfui-frame-mat', cfg.matColor || '#fcfaf4');
-    root.style.setProperty('--sfui-frame-border', cfg.borderColor || '#8B5A2B');
+    root.style.setProperty('--sfui-frame-border', cfg.borderColor || '#0ca190');
     root.style.setProperty('--sfui-frame-filigree', cfg.filigreeColor || '#c59b49');
     root.style.setProperty('--sfui-frame-pad', clamp(Number(cfg.matPadding) || 12, 4, 24) + 'px');
     root.style.setProperty('--sfui-frame-radius', clamp(Number(cfg.frameRadius) || 18, 0, 32) + 'px');
@@ -154,7 +154,7 @@
     'camp1.jpg': {
       tag: 'Azhudha River Camp · Kerala',
       desc: 'Hot, freshly cooked satvik Anna Prasadam served freely to Sabarimala walking yatris resting along the banks of the Azhudha River.',
-      meta: ['24/7 Peak Season Kitchen', 'Free Pilgrim Meals Since 2012', 'Anakkallu, Koruthodu'],
+      meta: ['Peak Season Kitchen', 'Free Pilgrim Meals Since 2012', 'Anakkallu, Koruthodu'],
     },
     'camp2.jpg': {
       tag: 'Morning Kanji & Seva',
@@ -173,8 +173,8 @@
     },
     'azhudha.jpg': {
       tag: 'Azhudha River Sanctuary & Water Seva',
-      desc: 'Continuous boiled herbal and filtered drinking water counters along the sacred river path to keep pilgrims hydrated and energized.',
-      meta: ['Boiled & Filtered Water', 'Zero Cost Seva', 'Day & Night Counters'],
+      desc: 'Clean drinking water counters along the sacred river path to keep pilgrims hydrated and energized.',
+      meta: ['Clean Drinking Water', 'Zero Cost Seva', 'Azhudha Trail Counters'],
     },
     'serving.jpg': {
       tag: 'Volunteer & Disciple Seva',
@@ -194,7 +194,7 @@
     'hero3.jpg': {
       tag: 'Yatri Arrival & Resting Shelter',
       desc: 'Sheltered resting pavilions along Anakkallu protecting pilgrims from forest rains and chilly mountain nights.',
-      meta: ['24/7 Open Shelter', 'First-Aid Support', 'Azhudha Valley Camp'],
+      meta: ['Pilgrim Resting Shelter', 'First-Aid Support', 'Azhudha Valley Camp'],
     },
     'wa1.jpg': {
       tag: 'Pre-Dawn Kitchen Preparation',
@@ -203,13 +203,13 @@
     },
     'wa2.jpg': {
       tag: 'Azhudha Seva Brigade',
-      desc: 'Committed devotees coordinating firewood cooking, clean drinking water supply, and seamless camp operations round the clock.',
+      desc: 'Committed devotees coordinating firewood cooking, clean drinking water supply, and dedicated camp operations during the pilgrimage season.',
       meta: ['Founded by Smt. S Jayalakshmi', 'Led by Guru Swamy\'s Disciples', 'Regd. No. 205/IV/2024'],
     },
     'wa3.jpg': {
       tag: 'Trek Route Care Stations',
       desc: 'Provision distribution and essential care stations assisting elderly and first-time Swami Ayyappa pilgrims across the trek.',
-      meta: ['62-Day Continuous Camp', 'Nov 15 – Jan 15 Peak Care', 'Direct UPI Supported'],
+      meta: ['62-Day Annual Camp', 'Nov 15 – Jan 15 Peak Care', 'Direct UPI Supported'],
     },
   };
 
@@ -237,7 +237,7 @@
     return {
       title: inferredTitle || 'Azhudha River Pilgrim Seva',
       tag: fallbackTag || found.tag || 'Sasta Trust (HYD) · Azhudha Seva',
-      desc: found.desc || 'Dedicated to serving walking Sabarimala devotees with free Anna Prasadam, pure boiled mountain water, and safe resting shelter since 2012.',
+      desc: found.desc || 'Dedicated to serving walking Sabarimala devotees with free Anna Prasadam, clean drinking water, and safe resting shelter since 2012.',
       meta: found.meta || ['100% Free Pilgrim Care', 'Regd. No. 205/IV/2024', 'Hyderabad & Kerala'],
     };
   }
@@ -851,28 +851,122 @@
     spacer.style.width = '100%';
     hdr.parentNode.insertBefore(spacer, hdr);
 
+    function measureHeaderMetrics() {
+      var hdrRect = hdr.getBoundingClientRect();
+      var fullH = Math.round(hdrRect.height || hdr.offsetHeight || 66);
+      var contactLink = hdr.querySelector('.elementskit-navbar-nav > li:last-child > a') ||
+        hdr.querySelector('.elementor-element-b6aeccd');
+      var peekH = 38;
+      if (contactLink) {
+        var cRect = contactLink.getBoundingClientRect();
+        if (cRect.height > 10 && hdrRect.bottom > cRect.top) {
+          peekH = Math.max(36, Math.min(46, Math.ceil(hdrRect.bottom - cRect.top) + 2));
+        }
+      }
+      hdr.dataset.sfuiFullH = String(fullH);
+      document.documentElement.style.setProperty('--sfui-nav-peek-h', peekH + 'px');
+    }
+
     function syncPeek() {
       var desktop = window.innerWidth >= 1025;
-      var scrolled = window.scrollY > 360;
+      var hero = document.querySelector('[data-sfui-block="hero-banner"]');
+      var scrolled = false;
+      if (hero) {
+        var heroRect = hero.getBoundingClientRect();
+        scrolled = heroRect.bottom <= 90;
+      } else {
+        scrolled = window.scrollY > 180;
+      }
       if (desktop && scrolled) {
         if (!document.body.classList.contains('sfui-has-nav-peek')) {
-          spacer.style.height = (hdr.offsetHeight || 108) + 'px';
+          measureHeaderMetrics();
+          spacer.style.height = (Number(hdr.dataset.sfuiFullH) || hdr.offsetHeight || 66) + 'px';
           spacer.style.display = 'block';
           document.body.classList.add('sfui-has-nav-peek');
         }
       } else {
         document.body.classList.remove('sfui-has-nav-peek');
         spacer.style.display = 'none';
+        if (desktop) measureHeaderMetrics();
       }
     }
     window.addEventListener('scroll', syncPeek, { passive: true });
-    window.addEventListener('resize', syncPeek, { passive: true });
+    window.addEventListener('resize', function () {
+      if (!document.body.classList.contains('sfui-has-nav-peek')) measureHeaderMetrics();
+      syncPeek();
+    }, { passive: true });
+    window.addEventListener('load', syncPeek);
     syncPeek();
+  }
+
+  function initInitiativesModal() {
+    var openBtn = document.getElementById('sfui-open-initiatives-btn');
+    var modal = document.getElementById('sfui-initiatives-modal');
+    if (!openBtn || !modal || modal.dataset.sfuiBound) return;
+    modal.dataset.sfuiBound = '1';
+    var closeBtn = document.getElementById('sfui-close-initiatives-btn');
+    var closeTimer = 0;
+
+    function openModal() {
+      clearTimeout(closeTimer);
+      modal.hidden = false;
+      document.documentElement.classList.add('sfui-gm-lock');
+      requestAnimationFrame(function () {
+        modal.classList.add('is-open');
+      });
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      if (modal.hidden) return;
+      modal.classList.remove('is-open');
+      document.documentElement.classList.remove('sfui-gm-lock');
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      closeTimer = setTimeout(function () {
+        modal.hidden = true;
+      }, reduced ? 0 : 240);
+      openBtn.focus();
+    }
+
+    openBtn.addEventListener('click', openModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.querySelectorAll('[data-close-init-modal]').forEach(function (el) {
+      el.addEventListener('click', closeModal);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
+  }
+
+  function initHeroEventsPill() {
+    var box = document.querySelector('.sfui-hero-events');
+    var toggle = box ? box.querySelector('.sfui-hero-events__toggle') : null;
+    if (!box || !toggle || box.dataset.sfuiBound) return;
+    box.dataset.sfuiBound = '1';
+
+    function setOpen(open) {
+      box.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(!box.classList.contains('is-open'));
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!box.contains(e.target)) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
   }
 
   function boot() {
     applyAll(currentCfg);
     initStickyPeekHeader();
+    initHeroEventsPill();
+    initInitiativesModal();
     refreshDynamicFolders();
     var t = 0;
     window.addEventListener('resize', function () {
@@ -894,11 +988,11 @@
 
     var selectors = [
       '.visitor-services__head', '.visitor-services__facts',
-      '.visitor-services__card', '.visitor-services__lower',
+      '.visitor-services__card', '.visitor-services__unit',
       '.elementor-element-df22e05 .elementor-column',
       '.elementor-element-c7e80b5 .elementor-element-5495055 .elementor-column',
       '.sfui-anna-header', '.sfui-circle-item',
-      '.sfui-up-card', '.sfui-unit-box', '.sfui-trustee-box',
+      '.sfui-trustee-box',
       '.sasta-band-head', '.sasta-sub-wrap > *'
     ];
     var targets = document.querySelectorAll(selectors.join(','));
