@@ -29,22 +29,104 @@ try {
 <script>
 (function() {
   var idx = 0;
+  var timer = null;
+  function slides() { return document.querySelectorAll('.sfui-hero-slide'); }
+  function dots() { return document.querySelectorAll('.sfui-hero-dots button'); }
   function show(n) {
-    var slides = document.querySelectorAll('.sfui-hero-slide');
-    var dots = document.querySelectorAll('.sfui-hero-dots button');
-    if (!slides.length) return;
-    idx = (n + slides.length) % slides.length;
-    slides.forEach(function(s, i){ s.classList.toggle('is-active', i === idx); });
-    dots.forEach(function(d, i){ d.classList.toggle('is-active', i === idx); });
+    var s = slides();
+    var d = dots();
+    if (!s.length) return;
+    idx = (n + s.length) % s.length;
+    for (var i = 0; i < s.length; i++) { s[i].classList.toggle('is-active', i === idx); }
+    for (var j = 0; j < d.length; j++) { d[j].classList.toggle('is-active', j === idx); }
   }
   window.__sfuiHeroStep = function(d) { show(idx + d); };
   window.__sfuiHeroGo = function(n) { show(n); };
-  window.addEventListener('load', function(){
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setInterval(function(){
+  function startTimer() {
+    if (timer) clearInterval(timer);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var s = slides();
+    if (s.length < 2) return;
+    timer = setInterval(function(){
       if (!document.hidden && !document.querySelector('.sfui-hero-stage:hover')) show(idx + 1);
     }, 12000);
-  });
+  }
+  function titleFromUrl(url) {
+    var fname = (url || '').split('/').pop().split('?')[0];
+    return fname.replace(/^\d+[-_]?/, '').replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) || 'Sasta Trust Seva';
+  }
+  function sameList(a, b) {
+    if (!a || !b || a.length !== b.length) return false;
+    for (var i = 0; i < a.length; i++) { if (a[i] !== b[i]) return false; }
+    return true;
+  }
+  function buildHero(files) {
+    var carousel = document.querySelector('.sfui-hero-carousel');
+    if (!carousel || !files || !files.length) return;
+    // normalize to absolute-ish paths as stored
+    files = files.slice();
+    var existing = Array.prototype.slice.call(carousel.querySelectorAll('.sfui-hero-slide img')).map(function(img){ return img.getAttribute('src') || ''; });
+    if (sameList(existing, files)) { startTimer(); return; }
+    var content = carousel.querySelector('.sfui-hero-content');
+    var prev = carousel.querySelector('.sfui-hero-arrow.prev');
+    var next = carousel.querySelector('.sfui-hero-arrow.next');
+    var dotsWrap = carousel.querySelector('.sfui-hero-dots');
+    Array.prototype.slice.call(carousel.querySelectorAll('.sfui-hero-slide')).forEach(function(n){ n.parentNode.removeChild(n); });
+    files.forEach(function(src, i){
+      var slide = document.createElement('div');
+      slide.className = 'sfui-hero-slide' + (i === 0 ? ' is-active' : '');
+      slide.setAttribute('data-sfui-slide', String(i));
+      var img = document.createElement('img');
+      img.src = src;
+      img.alt = titleFromUrl(src);
+      img.loading = i === 0 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      var scrim = document.createElement('div');
+      scrim.className = 'sfui-hero-scrim';
+      slide.appendChild(img);
+      slide.appendChild(scrim);
+      if (content) { carousel.insertBefore(slide, content); } else { carousel.appendChild(slide); }
+    });
+    if (dotsWrap) {
+      dotsWrap.innerHTML = '';
+      files.forEach(function(_, i){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = i === 0 ? 'is-active' : '';
+        b.setAttribute('aria-label', 'Slide ' + (i + 1));
+        b.addEventListener('click', function(){ window.__sfuiHeroGo(i); });
+        dotsWrap.appendChild(b);
+      });
+    }
+    var many = files.length > 1;
+    if (prev) prev.style.display = many ? '' : 'none';
+    if (next) next.style.display = many ? '' : 'none';
+    if (dotsWrap) dotsWrap.style.display = many ? '' : 'none';
+    idx = 0;
+    show(0);
+    startTimer();
+  }
+  window.__sfuiHeroBuild = buildHero;
+  function loadHero() {
+    var candidates = ['/assets/media/hero/manifest.json', 'assets/media/hero/manifest.json'];
+    function tryNext(i) {
+      if (i >= candidates.length) { startTimer(); return; }
+      fetch(candidates[i], { cache: 'no-store' })
+        .then(function(r){ if (!r.ok) throw new Error('no manifest'); return r.json(); })
+        .then(function(d){
+          var files = (d && Array.isArray(d.files)) ? d.files.filter(Boolean) : [];
+          if (files.length) buildHero(files);
+          else startTimer();
+        })
+        .catch(function(){ tryNext(i + 1); });
+    }
+    tryNext(0);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', loadHero);
+  } else {
+    loadHero();
+  }
 })();
 </script>
 <link rel="canonical" href="https://sasta-trust.vercel.app/"/>
@@ -53,7 +135,7 @@ try {
   <div class="sfui-hero-stage">
     <section class="sfui-hero-carousel" aria-label="Pilgrim Care Hero Carousel">
       <div class="sfui-hero-slide is-active" data-sfui-slide="0">
-        <img src="/assets/media/hero/hero-slide-1.jpg" alt="Sasta Trust Pilgrim Care at Azhudha River" />
+        <img src="/assets/media/hero/header-logo.png" alt="Sasta Trust Hero" />
         <div class="sfui-hero-scrim"></div>
       </div>
       <div class="sfui-hero-slide" data-sfui-slide="1">
@@ -62,6 +144,10 @@ try {
       </div>
       <div class="sfui-hero-slide" data-sfui-slide="2">
         <img src="/assets/media/hero/hero-slide-3.jpg" alt="Sasta Trust Volunteers Along Forest Path" />
+        <div class="sfui-hero-scrim"></div>
+      </div>
+      <div class="sfui-hero-slide" data-sfui-slide="3">
+        <img src="/assets/media/hero/hero-slide-4.jpg" alt="Sasta Trust Pilgrim Care at Azhudha River" />
         <div class="sfui-hero-scrim"></div>
       </div>
       <div class="sfui-hero-content">
@@ -75,6 +161,7 @@ try {
         <button type="button" class="is-active" onclick="window.__sfuiHeroGo(0)" aria-label="Slide 1"></button>
         <button type="button" onclick="window.__sfuiHeroGo(1)" aria-label="Slide 2"></button>
         <button type="button" onclick="window.__sfuiHeroGo(2)" aria-label="Slide 3"></button>
+        <button type="button" onclick="window.__sfuiHeroGo(3)" aria-label="Slide 4"></button>
       </div>
     </section>
     <aside class="sfui-hero-events" aria-label="Upcoming events">
@@ -188,11 +275,11 @@ try {
         <p>Sustained by families, devotees, and committed disciples carrying forward Guru Swamy&rsquo;s vision</p>
       </div>
       <div class="visitor-services__units-grid">
-        <div class="visitor-services__unit"><span class="sfui-unit-tag">HEADQUARTERS</span><strong>Hyderabad Regd. Office</strong><span>RK Puram, Telangana</span></div>
-        <div class="visitor-services__unit"><span class="sfui-unit-tag">KERALA BASE CAMP</span><strong>Azhudha Seva Camp</strong><span>Anakkallu, Kerala</span></div>
-        <div class="visitor-services__unit"><span class="sfui-unit-tag">SEVA WING</span><strong>Venu Swamy Unit</strong><span>Disciple Coordination</span></div>
-        <div class="visitor-services__unit"><span class="sfui-unit-tag">ANNADHANAM</span><strong>Raja Swamy Unit</strong><span>Camp Kitchen</span></div>
-        <div class="visitor-services__unit"><span class="sfui-unit-tag">YATRI SUPPORT</span><strong>CKS Swamy Unit</strong><span>Pilgrim Welfare</span></div>
+        <div class="visitor-services__unit"><span class="sfui-unit-tag">Regd. Office</span><strong>Hyderabad</strong><span>RK Puram, Telangana</span></div>
+        <div class="visitor-services__unit"><span class="sfui-unit-tag">Seva Camp</span><strong>Azhudha River Front</strong><span>Anekal Sasta Temple<br/>Anakkallu, Kerala</span></div>
+        <div class="visitor-services__unit"><span class="sfui-unit-tag">SEVA WING</span><strong>Disciple Coordination</strong></div>
+        <div class="visitor-services__unit"><span class="sfui-unit-tag">ANNADHANAM</span><strong>Camp Kitchen</strong></div>
+        <div class="visitor-services__unit"><span class="sfui-unit-tag">YATRI SUPPORT</span><strong>Pilgrim Welfare</strong></div>
       </div>
     </div>
   </div>
@@ -202,6 +289,9 @@ try {
   <div class="sfui-anna-bg-right" aria-hidden="true"></div>
   <div class="sfui-anna-inner">
     <div class="sfui-anna-header">
+      <div style="display:flex;justify-content:flex-end;margin-bottom:8px;">
+        <a href="https://goo.gl/maps/KjEZqQ8poekfNKnH7?g_st=aw" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:#fff;color:#0b5ed7;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,0.12);line-height:1;">📍 Location</a>
+      </div>
       <span class="sfui-anna-kicker">Sacred Pilgrim Kitchen &middot; Azhudha River, Kerala</span>
       <h2 class="sfui-anna-heading">Annadhanam Seva</h2>
       <p class="sfui-anna-desc">Hot, freshly cooked Anna Prasadam, clean drinking water &amp; resting shelter served free to walking Sabarimala devotees since 2012.</p>
@@ -305,7 +395,8 @@ try {
 <span style="background:#0ca190;color:#fff;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;">SEVA CAMP · KERALA</span>
 <h3 style="margin:14px 0 8px;color:#180203;font-weight:700;">Azhudha River Pilgrim Camp</h3>
 <p style="color:#3f4b4d;line-height:1.7;margin-bottom:8px;">Azhudha River, Anakkallu, Koruthodu, Kerala — along the traditional forest trekking path to Sabarimala.</p>
-<p style="color:#098274;font-weight:700;margin:0;">Serving Hot Anna Prasadam, Drinking Water &amp; Shelter Since 2012 (Mandala Pooja &amp; Makaravilakku Seasons)</p>
+<p style="color:#098274;font-weight:700;margin:0 0 8px;">Serving Hot Anna Prasadam, Drinking Water &amp; Shelter Since 2012 (Mandala Pooja &amp; Makaravilakku Seasons)</p>
+<p style="margin:0;"><a href="https://goo.gl/maps/KjEZqQ8poekfNKnH7?g_st=aw" target="_blank" rel="noopener" style="color:#0b5ed7;font-weight:700;text-decoration:underline;">View Annadhanam Location (Google Maps)</a></p>
 </div>
 </div></div></div></div></div></div></div>
 <section class="sfui-band sfui-trustees-sec" data-sfui-block="trustees-board">
