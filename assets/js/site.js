@@ -16,7 +16,7 @@
     mint_teal: {
       name: 'Cream & Sacred Bronze',
       matColor: '#faf6ee',
-      borderColor: '#b55d35',
+      borderColor: '#323e62',
       filigreeColor: '#c59b49',
       captionBg: 'rgba(250, 246, 238, 0.96)',
     },
