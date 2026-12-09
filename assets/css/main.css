@@ -4578,4 +4578,789 @@ html, body { overflow-x: clip; }
     margin-top: 44px !important;
     padding: 48px 0 !important;
   }
+
+  /* Mobile off-canvas navigation drawer polish (keeps hero bar untouched) */
+  .elementor-element-fbfb579 .elementskit-menu-offcanvas-elements {
+    background: #fbf9f5 !important;
+    transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    box-shadow: 12px 0 36px rgba(24, 15, 10, 0.24) !important;
+  }
+  .elementor-element-fbfb579 .elementskit-nav-identity-panel {
+    padding: 12px 16px !important;
+    border-bottom: 1px solid #e5d9c8 !important;
+  }
+  .elementor-element-fbfb579 .elementskit-menu-close {
+    background: #323e62 !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    width: 38px !important;
+    height: 38px !important;
+    font-weight: 700 !important;
+  }
+  .elementor-element-fbfb579 .elementskit-navbar-nav {
+    padding: 6px 14px 24px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .elementor-element-fbfb579 .elementskit-navbar-nav > li > a {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 11px 10px !important;
+    border-bottom: 1px solid #ece3d5 !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+  }
+  .elementor-element-fbfb579 .elementskit-navbar-nav > li:last-child > a {
+    justify-content: center !important;
+    margin: 14px 0 0 !important;
+    border-bottom: 0 !important;
+    border-radius: 8px !important;
+    padding: 12px 16px !important;
+  }
+}
+
+/* Mobile Layout & Length Optimization (keeps desktop & hero section untouched) */
+@media (max-width: 767px) {
+  /* Move floating Theme pill to bottom-left so it does not collide with scroll-to-top button */
+  .theme-picker {
+    left: 12px !important;
+    right: auto !important;
+    bottom: 12px !important;
+    transform: none !important;
+  }
+  .theme-picker > summary {
+    padding: 6px 11px !important;
+    font-size: 11.5px !important;
+    opacity: 0.92;
+  }
+  .theme-panel {
+    left: 12px !important;
+    right: auto !important;
+    bottom: 52px !important;
+  }
+
+  /* Global Footer compact 2-column grid on mobile (cuts ~1958px down to ~900px) */
+  .elementor-element-635a342 {
+    padding: 22px 16px 20px !important;
+  }
+  .elementor-element-635a342 .elementor-widget-wrap {
+    padding: 0 !important;
+  }
+  .elementor-element-635a342 .elementor-widget {
+    margin-bottom: 4px !important;
+  }
+  .elementor-element-635a342 .elementor-element-0a10720 > .elementor-container {
+    gap: 6px !important;
+    text-align: center !important;
+  }
+  .elementor-element-635a342 .elementor-element-94e99ce img {
+    max-height: 52px !important;
+  }
+  .elementor-element-635a342 .elementor-element-fecebfd p {
+    font-size: 12.5px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 4px !important;
+  }
+  .elementor-element-635a342 .elementor-element-c10c9b7 .elementor-button {
+    padding: 9px 20px !important;
+    font-size: 13px !important;
+  }
+  .elementor-element-635a342 .elementor-element-2add0bb > .elementor-container {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px 16px !important;
+    text-align: left !important;
+    margin-top: 10px !important;
+  }
+  .elementor-element-635a342 .elementor-element-c5c289c,
+  .elementor-element-635a342 .elementor-element-ab5b5d6 {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+  }
+  .elementor-element-635a342 .elementor-element-e4066be,
+  .elementor-element-635a342 .elementor-element-a03bc4c {
+    width: 100% !important;
+  }
+  .elementor-element-635a342 .elementor-element-2add0bb h2.elementor-heading-title {
+    font-size: 13.5px !important;
+    margin-bottom: 6px !important;
+    text-align: left !important;
+  }
+  .elementor-element-635a342 .elementor-element-8448988 p {
+    font-size: 12px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 6px !important;
+    text-align: left !important;
+  }
+  .elementor-element-635a342 .elementor-element-2add0bb .elementor-icon-list-itemsfg,
+  .elementor-element-635a342 .elementor-element-2add0bb .elementor-icon-list-item,
+  .elementor-element-635a342 .elementor-element-2add0bb .ekit_page_list_content {
+    text-align: left !important;
+    justify-content: flex-start !important;
+  }
+  .elementor-element-635a342 .elementor-element-2add0bb .elementor-icon-list-item a {
+    font-size: 12.5px !important;
+    line-height: 1.4 !important;
+    padding: 3px 0 !important;
+    display: inline-flex !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+  .elementor-element-635a342 .elementor-element-41b876c .elementor-icon-list-itemsfg {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 2px 16px !important;
+  }
+  .elementor-element-635a342 .elementor-element-9a723c7 {
+    margin-top: 8px !important;
+    padding-top: 8px !important;
+  }
+  .elementor-element-635a342 .elementor-element-041a10a .elementor-inline-items {
+    gap: 4px 10px !important;
+    justify-content: center !important;
+  }
+  .elementor-element-635a342 .elementor-element-565d9f3 p {
+    font-size: 11.5px !important;
+    line-height: 1.4 !important;
+    margin: 2px 0 !important;
+  }
+}
+
+@media (max-width: 650px) {
+  /* Remove blank white divider band between Visitor Services and Core Seva Pillars on mobile */
+  .elementor-element-20cfd6c {
+    display: none !important;
+  }
+
+  /* Section 2: About Sasta Trust + Video */
+  .elementor-element-df22e05 {
+    min-height: 0 !important;
+    padding: 26px 16px 28px !important;
+  }
+  .elementor-element-d335184 .sfui-about-script-title {
+    margin-bottom: 8px !important;
+  }
+  .sfui-about-script-title img {
+    max-width: 260px;
+  }
+  .elementor-element-959bb56 .elementor-heading-title {
+    font-size: 14.5px !important;
+    line-height: 1.4 !important;
+  }
+  .elementor-element-8eaa7fc p {
+    font-size: 13.5px !important;
+    line-height: 1.52 !important;
+    margin-bottom: 8px !important;
+  }
+  .elementor-element-0b1c342 .elementor-button {
+    padding: 10px 20px !important;
+    font-size: 13.5px !important;
+  }
+  .elementor-element-c842269 > .elementor-widget-wrap {
+    padding: 12px 6px 6px !important;
+  }
+  .elementor-element-df3a1f2 .elementor-heading-title {
+    font-size: 14.5px !important;
+    margin-top: 6px !important;
+  }
+
+  /* Section 3: Visitor Services (compact split cards + 2-column Seva Units grid) */
+  .visitor-services {
+    padding: 26px 14px 28px !important;
+  }
+  .visitor-services__eyebrow {
+    font-size: 10px !important;
+    margin-bottom: 4px !important;
+  }
+  .visitor-services h2 {
+    font-size: 25px !important;
+  }
+  .visitor-services__actions {
+    gap: 8px !important;
+    width: 100%;
+  }
+  .visitor-services__all {
+    padding: 7px 12px !important;
+    font-size: 11.5px !important;
+  }
+  .visitor-services__facts {
+    margin: 12px 0 14px !important;
+    padding: 7px 10px !important;
+    gap: 4px 8px !important;
+  }
+  .visitor-services__facts > * {
+    min-height: 22px !important;
+    font-size: 10.5px !important;
+    padding: 2px 6px !important;
+  }
+  .visitor-services__fact-schedule {
+    width: 100%;
+    justify-content: center;
+    margin-top: 2px;
+    padding: 5px 10px !important;
+  }
+  .visitor-services__cards {
+    gap: 10px !important;
+  }
+  .visitor-services__card {
+    display: grid !important;
+    grid-template-columns: 92px minmax(0, 1fr) !important;
+    align-items: stretch !important;
+    border-radius: 12px !important;
+  }
+  .visitor-services__card-top {
+    height: auto !important;
+    min-height: 114px !important;
+    border-bottom: 0 !important;
+    border-right: 1px solid #e6dac8 !important;
+  }
+  .visitor-services__card-top--qr {
+    padding: 8px !important;
+  }
+  .visitor-services__qr-box {
+    width: 72px !important;
+    height: 86px !important;
+    padding: 4px !important;
+  }
+  .visitor-services__badge {
+    top: 6px !important;
+    left: 6px !important;
+    right: auto !important;
+    padding: 2px 6px !important;
+    font-size: 8px !important;
+    letter-spacing: 0.05em !important;
+  }
+  .visitor-services__card-body {
+    padding: 11px 12px !important;
+  }
+  .visitor-services__card h3 {
+    font-size: 16px !important;
+    margin-bottom: 4px !important;
+  }
+  .visitor-services__card p {
+    font-size: 12px !important;
+    line-height: 1.42 !important;
+    margin-bottom: 9px !important;
+  }
+  .visitor-services__card-foot {
+    padding-top: 8px !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+  }
+  .visitor-services__card-link {
+    padding: 6px 10px !important;
+    font-size: 11.5px !important;
+  }
+  .visitor-services__card-sub {
+    padding: 6px 9px !important;
+    font-size: 11px !important;
+  }
+  .visitor-services__units {
+    margin-top: 16px !important;
+    padding-top: 14px !important;
+  }
+  .visitor-services__units-head {
+    margin-bottom: 10px !important;
+  }
+  .visitor-services__units-head h3 {
+    font-size: 18px !important;
+  }
+  .visitor-services__units-head p {
+    font-size: 12px !important;
+  }
+  .visitor-services__units-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+  }
+  .visitor-services__unit {
+    padding: 10px 11px !important;
+  }
+  .visitor-services__unit:last-child {
+    grid-column: 1 / -1 !important;
+  }
+  .visitor-services__unit .sfui-unit-tag {
+    margin-bottom: 5px !important;
+    font-size: 8.5px !important;
+    padding: 2px 7px !important;
+  }
+  .visitor-services__unit strong {
+    font-size: 13px !important;
+  }
+  .visitor-services__unit span:not(.sfui-unit-tag) {
+    font-size: 11px !important;
+    line-height: 1.35 !important;
+  }
+
+  /* Section 4: Core Seva Pillars */
+  .elementor-element-c7e80b5 {
+    padding: 26px 14px 28px !important;
+    min-height: 0 !important;
+  }
+  .elementor-element-c7e80b5::before {
+    height: 185px !important;
+    border-radius: 0 0 36% 36% / 0 0 34px 34px !important;
+  }
+  .elementor-element-c7e80b5 > .elementor-container > .elementor-column > .elementor-widget-wrap {
+    padding-bottom: 0 !important;
+  }
+  .elementor-element-c7e80b5 .elementor-element-60adb4b .elementor-heading-title {
+    font-size: 19px !important;
+    line-height: 1.28 !important;
+    margin-bottom: 6px !important;
+  }
+  .elementor-element-c7e80b5 .elementor-element-1c29680 {
+    margin-bottom: 0 !important;
+  }
+  .elementor-element-5495055 > .elementor-container {
+    gap: 9px !important;
+    margin-top: 10px !important;
+  }
+  .elementor-element-5495055 .elementor-column > .elementor-widget-wrap {
+    padding: 8px !important;
+    border-radius: 12px !important;
+  }
+  .elementor-element-5495055 .elementor-image-box-wrapper {
+    gap: 10px !important;
+  }
+  .elementor-element-5495055 .elementor-image-box-img {
+    flex: 0 0 90px !important;
+    width: 90px !important;
+    min-height: 108px !important;
+  }
+  .elementor-element-5495055 .elementor-image-box-img img {
+    min-height: 108px !important;
+  }
+  .elementor-element-5495055 .elementor-image-box-content {
+    padding: 2px 2px 2px 0 !important;
+  }
+  .elementor-element-5495055 .elementor-image-box-title {
+    font-size: 15.5px !important;
+    margin-bottom: 3px !important;
+  }
+  .elementor-element-5495055 .elementor-image-box-description {
+    font-size: 12px !important;
+    line-height: 1.38 !important;
+    margin-bottom: 8px !important;
+  }
+  .elementor-element-5495055 .sfui-card-btn {
+    min-height: 36px !important;
+    padding: 7px 10px !important;
+    font-size: 11.5px !important;
+  }
+
+  /* Section 5: Annadhanam Seva */
+  .sfui-anna-sec {
+    padding: 26px 0 28px !important;
+    min-height: 0 !important;
+  }
+  .sfui-anna-header {
+    margin: 0 0 10px !important;
+    padding: 0 14px !important;
+  }
+  .sfui-anna-kicker {
+    font-size: 9.5px !important;
+    padding: 4px 10px !important;
+    margin-bottom: 8px !important;
+  }
+  .sfui-anna-heading {
+    font-size: 25px !important;
+    margin-bottom: 6px !important;
+  }
+  .sfui-anna-desc {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+    margin-bottom: 10px !important;
+  }
+  .sfui-anna-chips {
+    gap: 6px !important;
+  }
+  .sfui-anna-chips span {
+    font-size: 10.5px !important;
+    padding: 4px 10px !important;
+  }
+  .sfui-anna-strip {
+    padding: 8px 0 4px !important;
+  }
+  .sfui-anna-card {
+    flex: 0 0 164px !important;
+    width: 164px !important;
+    height: 196px !important;
+    padding: 6px !important;
+  }
+
+  /* Section 6: Guru Swamy Orbit (portrait + 2x2 milestone grid) */
+  .sfui-orbit-sec {
+    min-height: 0 !important;
+    padding: 28px 14px 32px !important;
+  }
+  .sfui-orbit-sec::before {
+    clip-path: polygon(0 0, 100% 0, 100% 22%, 0 44%);
+  }
+  .sfui-orbit-sec .sfui-section-title-bar {
+    margin-bottom: 14px !important;
+  }
+  .sfui-orbit-sec .sfui-red-rule {
+    margin-bottom: 10px !important;
+  }
+  .sfui-orbit-sec h2 {
+    font-size: 23px !important;
+    line-height: 1.18 !important;
+  }
+  .sfui-orbit-sec .sfui-subtitle {
+    font-size: 12.5px !important;
+    line-height: 1.38 !important;
+  }
+  .sfui-orbit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-bottom: 16px !important;
+  }
+  .sfui-orbit-center {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    padding: 2px !important;
+  }
+  .sfui-orbit-center::before {
+    display: none !important;
+  }
+  .sfui-orbit-center img {
+    width: 158px !important;
+    height: 190px !important;
+    border-width: 3px !important;
+    border-radius: 12px !important;
+  }
+  .sfui-orbit-col {
+    display: contents !important;
+  }
+  .sfui-orbit-item {
+    min-height: 112px !important;
+    padding: 10px 10px !important;
+    border-width: 3px !important;
+    border-radius: 10px !important;
+  }
+  .sfui-orbit-item p {
+    font-size: 11.5px !important;
+    line-height: 1.38 !important;
+  }
+  .sfui-orbit-sec > .sfui-wrap > .sfui-red-sq-btn {
+    padding: 10px 22px !important;
+    font-size: 12px !important;
+  }
+
+  /* Section 7: We Need You */
+  .elementor-element-fcc4bce {
+    padding: 28px 14px 32px !important;
+    min-height: 0 !important;
+  }
+  .elementor-element-d528db4 .elementor-heading-title {
+    font-size: 28px !important;
+    margin-bottom: 4px !important;
+  }
+  .elementor-element-33d9894 svg {
+    width: 82px !important;
+    margin-bottom: 10px !important;
+  }
+  .elementor-element-3bfba98 {
+    margin-top: 8px !important;
+  }
+  .elementor-element-3bfba98 > .elementor-container {
+    gap: 12px !important;
+  }
+  .elementor-element-fcc4bce .elementor-inner-column {
+    padding: 18px 14px !important;
+    border-radius: 14px !important;
+  }
+  .elementor-element-b5c03b3 h2,
+  .elementor-element-5398fe7 h2 {
+    font-size: 20px !important;
+    margin-bottom: 5px !important;
+  }
+  .elementor-element-b5c03b3 p,
+  .elementor-element-5398fe7 p {
+    font-size: 13.5px !important;
+    margin-bottom: 14px !important;
+  }
+  .elementor-element-4fb35c9 .elementor-button,
+  .elementor-element-71c1954 .elementor-button {
+    font-size: 13.5px !important;
+    padding: 11px 22px !important;
+  }
+
+  /* Section 8: Our Impact + Forest CTA */
+  .sfui-impact-sec {
+    padding: 28px 14px !important;
+    min-height: 0 !important;
+  }
+  .sfui-impact-inner h2 {
+    font-size: 25px !important;
+    margin-bottom: 5px !important;
+  }
+  .sfui-impact-inner > p {
+    font-size: 12.5px !important;
+    margin-bottom: 12px !important;
+  }
+  .sfui-impact-grid {
+    gap: 8px !important;
+  }
+  .sfui-impact-grid > div {
+    padding: 9px 6px !important;
+    background: rgba(10, 14, 18, 0.36);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+  }
+  .sfui-stat-num {
+    font-size: 23px !important;
+  }
+  .sfui-stat-lbl {
+    font-size: 10.5px !important;
+  }
+  .sfui-stat-sub {
+    font-size: 10.5px !important;
+    line-height: 1.28 !important;
+  }
+  .sfui-forest-cta {
+    min-height: 210px !important;
+    padding: 28px 16px !important;
+  }
+  .sfui-forest-cta .sfui-impact-scrim {
+    background: rgba(12, 16, 18, 0.72) !important;
+  }
+  .sfui-forest-cta h3 {
+    font-size: 19px !important;
+    line-height: 1.3 !important;
+    margin-bottom: 14px !important;
+  }
+  .sfui-forest-cta .sfui-red-pill {
+    font-size: 13px !important;
+    padding: 10px 22px !important;
+  }
+
+  /* Section 9: Glimpse of Our Work */
+  .elementor-element-7da4b82 {
+    margin-top: 0 !important;
+    min-height: 0 !important;
+    padding: 26px 0 24px !important;
+  }
+  .elementor-element-a0a8889 .elementor-heading-title {
+    font-size: 25px !important;
+    line-height: 1.18 !important;
+  }
+  .sfui-glimpse-viewport.sfui-trust-gallery-host {
+    padding: 8px 0 4px !important;
+  }
+  .sfui-tg-stage {
+    height: 244px !important;
+  }
+  .sfui-tg-card {
+    width: min(260px, 74vw) !important;
+    height: 202px !important;
+  }
+  .elementor-element-1c9479c .elementor-button {
+    padding: 10px 22px !important;
+    font-size: 13.5px !important;
+  }
+
+  /* Section 10: Our Reach */
+  .elementor-element-abab935 {
+    min-height: 0 !important;
+    padding: 20px 14px 28px !important;
+  }
+  .elementor-element-ee5035e .elementor-heading-title {
+    font-size: 25px !important;
+  }
+  .elementor-element-3856d59 .elementor-widget-container > div {
+    max-width: 100% !important;
+    margin: 10px auto 0 !important;
+    padding: 0 !important;
+    gap: 10px !important;
+    grid-template-columns: 1fr !important;
+  }
+  .elementor-element-3856d59 .elementor-widget-container > div > div {
+    padding: 16px 15px !important;
+    border-radius: 12px !important;
+  }
+  .elementor-element-3856d59 .elementor-widget-container > div > div h3 {
+    font-size: 18px !important;
+    margin: 8px 0 5px !important;
+  }
+  .elementor-element-3856d59 .elementor-widget-container > div > div p {
+    font-size: 13px !important;
+    line-height: 1.48 !important;
+  }
+
+  /* Section 11: Board of Trustees */
+  .sfui-trustees-banner {
+    padding: 22px 14px 18px !important;
+  }
+  .sfui-trustees-banner h2 {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+  }
+  .sfui-trustees-banner p {
+    font-size: 12.5px !important;
+  }
+  .sfui-trustees-body {
+    padding: 18px 14px 24px !important;
+    max-width: 100% !important;
+  }
+  .sfui-founder-banner-box {
+    padding: 14px 14px !important;
+    margin-bottom: 14px !important;
+    border-radius: 10px !important;
+  }
+  .sfui-founder-banner-box small {
+    font-size: 10.5px !important;
+  }
+  .sfui-founder-banner-box strong {
+    font-size: 20px !important;
+  }
+  .sfui-founder-banner-box span {
+    font-size: 12px !important;
+    line-height: 1.4;
+    display: block;
+  }
+  .sfui-trustees-subhead {
+    font-size: 15px !important;
+    margin-bottom: 10px !important;
+  }
+  .sfui-trustee-4grid {
+    gap: 8px !important;
+  }
+  .sfui-trustee-box {
+    padding: 12px 14px !important;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2px 10px;
+    text-align: left;
+  }
+  .sfui-trustee-box small {
+    width: 100%;
+    font-size: 10px !important;
+    margin-bottom: 2px !important;
+  }
+  .sfui-trustee-box strong {
+    font-size: 16.5px !important;
+    margin-bottom: 0 !important;
+  }
+  .sfui-trustee-box span {
+    font-size: 12.5px !important;
+  }
+
+  /* Subpages & Initiatives Showcase compact mobile polish */
+  .sasta-band-head {
+    padding: 22px 16px !important;
+  }
+  .sasta-band-head h1 {
+    font-size: clamp(23px, 6.8vw, 30px) !important;
+    margin-bottom: 4px !important;
+  }
+  .sasta-band-head p,
+  .sasta-band-head p[style] {
+    font-size: 13px !important;
+  }
+  .sasta-sub-wrap {
+    padding: 22px 14px 28px !important;
+  }
+  .sasta-sub-wrap [style*="grid-template-columns:repeat(auto-fit"] {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+  .sasta-sub-wrap img[style*="max-height:420px"],
+  .sasta-sub-wrap img[style*="max-height:360px"] {
+    max-height: 220px !important;
+  }
+  .sasta-sub-wrap h2 {
+    font-size: 21px !important;
+    line-height: 1.25 !important;
+  }
+  .sasta-context {
+    margin-top: 22px !important;
+  }
+  .sasta-context h2 {
+    font-size: 22px !important;
+  }
+  .sasta-context__lead {
+    font-size: 13.5px !important;
+    margin-bottom: 12px !important;
+  }
+  .sasta-context__card {
+    padding: 14px 15px !important;
+  }
+  .sasta-context__card h3 {
+    font-size: 17px !important;
+    margin-bottom: 4px !important;
+  }
+  .sasta-context__card p,
+  .sasta-context__place p {
+    font-size: 13px !important;
+    margin-bottom: 8px !important;
+  }
+  .sasta-context__place {
+    padding: 14px 15px !important;
+  }
+  .sasta-context__note {
+    margin-top: 14px !important;
+    padding: 12px 14px !important;
+    font-size: 13px !important;
+  }
+  .sfui-initiatives-showcase {
+    padding: 24px 14px 28px !important;
+  }
+  .sfui-initiatives-showcase::before {
+    height: 190px !important;
+  }
+  .sfui-initiatives-showcase__head {
+    margin-bottom: 16px !important;
+  }
+  .sfui-initiatives-showcase__head h1 {
+    font-size: 25px !important;
+    margin-bottom: 8px !important;
+  }
+  .sfui-initiatives-showcase__head p {
+    font-size: 13px !important;
+    margin-bottom: 10px !important;
+  }
+  .sfui-circle-item {
+    grid-template-columns: 88px minmax(0, 1fr) !important;
+    min-height: 106px !important;
+  }
+  .sfui-circle-img-ring {
+    width: 88px !important;
+    min-height: 106px !important;
+  }
+  .sfui-init-body {
+    padding: 10px 11px !important;
+  }
+  .sfui-circle-item strong {
+    font-size: 15.5px !important;
+  }
+  .sfui-circle-desc {
+    font-size: 12px !important;
+    margin-bottom: 5px !important;
+  }
+  .sfui-init-link {
+    padding-top: 5px !important;
+    font-size: 11px !important;
+  }
+  .sfui-sb-wrap {
+    padding: 18px 14px 28px !important;
+  }
+  .sfui-sb-toolbar {
+    gap: 8px !important;
+    margin-bottom: 14px !important;
+  }
+  .sfui-sb-toolbar > * {
+    width: 100% !important;
+  }
+  .sfui-sb-card {
+    padding: 15px !important;
+  }
+  .sfui-sb-table {
+    display: block;
+    overflow-x: auto;
+  }
 }
