@@ -9,7 +9,7 @@ This is a static site. Each public route has its own folder with an `index.html`
 - `assets/css/` — site layout (`main.css`) and theme picker (`theme.css`).
 - `assets/js/` — site interactions (`site.js`), theme picker (`theme.js`), and event/gallery/receipt portal (`portal.js`).
 - `assets/fonts/` — fonts used by the custom site styles.
-- `assets/media/` — categorized photographs, logos, video, and banners.
+- `public/` — folder-wise organized photographs, logos, video, and banners (`hero_images/`, `annadhanam_slider/`, `glimpse_gallery/`, `seva_pillars/`, `initiatives/`, `guru_lineage/`, `about_media/`, `banners/`, `brand/`, `pages/`, `receipts/`, `updates/`). Adding images to `public/hero_images/`, `public/annadhanam_slider/`, or `public/glimpse_gallery/` automatically includes them locally (via directory listing) and on Vercel (via `node scripts/sync-media-manifests.js` during build).
 - `vendor/`, `fonts/`, `wp-content/`, and `wp-includes/` — dependencies retained from the original WordPress export. The pages still load files from these folders.
 - `vercel.json` — static hosting settings and permanent redirects from older addresses.
 - `sitemap.xml` and `robots.txt` — public route discovery.

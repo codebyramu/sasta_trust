@@ -108,7 +108,7 @@
         resolve(canvas.toDataURL('image/png'));
       };
       img.onerror = function () { reject(new Error('Receipt template image could not be loaded.')); };
-      img.src = '/assets/media/receipts/modalrecipt.png';
+      img.src = '/public/receipts/modalrecipt.png';
     });
   }
 
@@ -242,7 +242,7 @@
       gridEl.innerHTML = items.map(function (it) {
         return '<div class="sfui-sb-card" style="padding:12px;">' +
           '  <a href="' + esc(it.url) + '" target="_blank" style="display:block;overflow:hidden;border-radius:10px;">' +
-          '    <img src="' + esc(it.url) + '" alt="' + esc(it.title) + '" style="width:100%;height:230px;object-fit:cover;display:block;" loading="lazy" />' +
+          '    <img src="' + esc(it.url) + '" alt="' + esc(it.title) + '" style="width:100%;height:230px;object-fit:cover;display:block;" decoding="async" />' +
           '  </a>' +
           '  <div style="padding:10px 4px 2px;">' +
           '    <strong style="display:block;color:#180203;font-size:15px;">' + esc(it.title) + '</strong>' +
@@ -253,17 +253,17 @@
     }
 
     function loadArchiveFallback(note) {
-      fetch('/assets/media/glimpse/manifest.json')
+      fetch('/public/glimpse_gallery/manifest.json')
         .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
         .catch(function () { return { files: null }; })
         .then(function (d) {
           var files = (d && d.files) || [
-            '/assets/media/pages/gallery-01.jpg',
-            '/assets/media/pages/gallery-02.jpg',
-            '/assets/media/pages/gallery-03.jpg',
-            '/assets/media/pages/gallery-04.jpg',
-            '/assets/media/pages/gallery-05.jpg',
-            '/assets/media/pages/gallery-06.jpg',
+            '/public/pages/gallery-01.jpg',
+            '/public/pages/gallery-02.jpg',
+            '/public/pages/gallery-03.jpg',
+            '/public/pages/gallery-04.jpg',
+            '/public/pages/gallery-05.jpg',
+            '/public/pages/gallery-06.jpg',
           ];
           renderItems(files.map(function (u) {
             var name = u.split('/').pop().replace(/^\d+[-_]?/, '').replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ');

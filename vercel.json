@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "true",
+  "buildCommand": "node scripts/sync-media-manifests.js",
   "outputDirectory": ".",
   "trailingSlash": true,
   "redirects": [
@@ -431,8 +431,38 @@
       "permanent": true
     },
     {
-      "source": "/public/images/:path*",
-      "destination": "/assets/media/:path*",
+      "source": "/assets/media/hero/:path*",
+      "destination": "/public/hero_images/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/assets/media/annadhanam/slider/:path*",
+      "destination": "/public/annadhanam_slider/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/assets/media/glimpse/:path*",
+      "destination": "/public/glimpse_gallery/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/assets/media/pillars/:path*",
+      "destination": "/public/seva_pillars/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/assets/media/guru-lineage/:path*",
+      "destination": "/public/guru_lineage/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/assets/media/about/:path*",
+      "destination": "/public/about_media/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/assets/media/:path*",
+      "destination": "/public/:path*",
       "permanent": true
     }
   ]

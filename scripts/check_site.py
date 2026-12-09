@@ -20,7 +20,7 @@ class References(HTMLParser):
 errors = []
 checked = 0
 for page in sorted(ROOT.rglob('index.html')):
-    if any(part in {'.git', 'wp-content', 'wp-includes', 'vendor', 'assets'} for part in page.relative_to(ROOT).parts):
+    if any(part in {'.git', 'wp-content', 'wp-includes', 'vendor', 'assets', 'public'} for part in page.relative_to(ROOT).parts):
         continue
     parser = References()
     parser.feed(page.read_text(errors='replace'))
@@ -61,7 +61,7 @@ for loc in ET.parse(ROOT / 'sitemap.xml').iter('{http://www.sitemaps.org/schemas
     route = urlsplit(loc.text).path
     if not (ROOT / route.lstrip('/') / 'index.html').is_file():
         errors.append(f'sitemap route missing: {route}')
-for old in ('sastafinal-mix.css', 'sasta-customizer.css', 'sasta-crochet-frame.js', 'sasta-supabase.js', 'sasta-customizer.js', 'sasta-fonts', 'public'):
+for old in ('sastafinal-mix.css', 'sasta-customizer.css', 'sasta-crochet-frame.js', 'sasta-supabase.js', 'sasta-customizer.js', 'sasta-fonts'):
     if (ROOT / old).exists():
         errors.append(f'old root asset remains: {old}')
 

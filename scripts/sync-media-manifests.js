@@ -1,24 +1,25 @@
 #!/usr/bin/env node
 /**
  * Regenerates manifest.json files for media folders used by the site.
- * Run: node scripts/sync-media-manifests.js
+ * Run: node scripts/sync-media-manifests.js (also runs automatically via Vercel buildCommand).
  *
- * Add/remove images in a folder, then run this script so the website picks them up.
- * It auto-discovers folders under assets/media that already contain a manifest.json,
- * and also ensures the hero folder is included.
+ * Add/remove images in public/hero_images, public/annadhanam_slider, or public/glimpse_gallery
+ * and deploy or run this script so the website picks them up automatically.
  */
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
-const MEDIA = path.join(ROOT, 'assets', 'media');
+const MEDIA = path.join(ROOT, 'public');
 const IMAGE_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
+const MANAGED_FOLDERS = ['hero_images', 'annadhanam_slider', 'glimpse_gallery'];
 
 function natSort(a, b) {
   return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
 }
 
 function walk(dir, out) {
+  if (!fs.existsSync(dir)) return;
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, ent.name);
     if (ent.isDirectory()) walk(full, out);
@@ -35,7 +36,7 @@ function syncFolder(dir) {
   const onDisk = fs.readdirSync(dir)
     .filter((name) => IMAGE_RE.test(name))
     .sort(natSort)
-    .map((name) => '/assets/media/' + rel + '/' + name);
+    .map((name) => '/public/' + rel + '/' + name);
 
   const out = path.join(dir, 'manifest.json');
   let files = onDisk;
@@ -64,6 +65,6 @@ function syncFolder(dir) {
 
 const dirs = new Set();
 walk(MEDIA, dirs);
-dirs.add(path.join(MEDIA, 'hero')); // ensure hero is managed even if manifest missing
+MANAGED_FOLDERS.forEach((folder) => dirs.add(path.join(MEDIA, folder)));
 
 Array.from(dirs).sort().forEach(syncFolder);

@@ -610,7 +610,7 @@ body,
   right: 0;
   bottom: 0;
   width: 56%;
-  background: url('/assets/media/annadhanam/annadhanam-backdrop.jpg') center/cover no-repeat;
+  background: url('/public/banners/annadhanam-backdrop.jpg') center/cover no-repeat;
   clip-path: ellipse(92% 110% at 96% 50%);
   z-index: 1;
 }
@@ -1038,7 +1038,7 @@ body,
 /* 5. OUR IMPACT + FOREST BANNER */
 .sfui-impact-sec {
   position: relative;
-  background: url('/assets/media/banners/impact-banner-bg.jpg') center/cover no-repeat;
+  background: url('/public/banners/impact-banner-bg.jpg') center/cover no-repeat;
   padding: 28px 24px;
   min-height: 58vh;
   display: flex;
@@ -1104,7 +1104,7 @@ body,
 
 .sfui-forest-cta {
   position: relative;
-  background: url('/assets/media/banners/forest-cta-bg.jpg') center/cover no-repeat;
+  background: url('/public/banners/forest-cta-bg.jpg') center/cover no-repeat;
   padding: 28px 24px;
   min-height: 42vh;
   display: flex;
@@ -4590,6 +4590,11 @@ html, body { overflow-x: clip; }
     border-bottom: 1px solid #e5d9c8 !important;
   }
   .elementor-element-fbfb579 .elementskit-menu-close {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    line-height: 1 !important;
     background: #323e62 !important;
     color: #ffffff !important;
     border: 0 !important;
@@ -4599,7 +4604,7 @@ html, body { overflow-x: clip; }
     font-weight: 700 !important;
   }
   .elementor-element-fbfb579 .elementskit-navbar-nav {
-    padding: 6px 14px 24px !important;
+    padding: 6px 14px 68px !important;
     flex-direction: column !important;
     align-items: stretch !important;
   }
@@ -5362,5 +5367,494 @@ html, body { overflow-x: clip; }
   .sfui-sb-table {
     display: block;
     overflow-x: auto;
+  }
+}
+
+/* Hero Curtain Reveal: Page 2 slides cleanly up over the pinned Hero page */
+.ekit-template-content-header {
+  position: relative;
+  z-index: 1200;
+}
+.elementor-400 > [data-sfui-block="hero-banner"] {
+  position: sticky;
+  top: var(--sfui-hero-sticky-top, 0px);
+  z-index: 1;
+}
+.elementor-400 > [data-sfui-block="hero-banner"] .sfui-hero-stage,
+.elementor-400 > [data-sfui-block="hero-banner"] .sfui-ticker {
+  transform: scale(calc(1 - var(--sfui-hero-reveal, 0) * 0.032));
+  transform-origin: center top;
+  filter: brightness(calc(1 - var(--sfui-hero-reveal, 0) * 0.2));
+  will-change: transform, filter;
+}
+.elementor-400 > :not([data-sfui-block="hero-banner"]) {
+  position: relative;
+  z-index: 3;
+}
+.ekit-template-content-footer {
+  position: relative;
+  z-index: 4;
+}
+.elementor-400 > [data-sfui-block="hero-banner"] + * {
+  border-top-left-radius: calc((1 - var(--sfui-hero-reveal, 0)) * 24px);
+  border-top-right-radius: calc((1 - var(--sfui-hero-reveal, 0)) * 24px);
+  box-shadow: 0 -20px 52px rgba(24, 15, 10, 0.22);
+}
+@media (max-width: 650px) {
+  .elementor-400 > [data-sfui-block="hero-banner"] + * {
+    border-top-left-radius: calc((1 - var(--sfui-hero-reveal, 0)) * 16px);
+    border-top-right-radius: calc((1 - var(--sfui-hero-reveal, 0)) * 16px);
+    box-shadow: 0 -14px 36px rgba(24, 15, 10, 0.2);
+  }
+}
+
+/* Remove visible skip-to-content artifact */
+.skip-link {
+  display: none !important;
+}
+
+/* Fix Desktop scrolled header so circular logo & nav items are never cut in half */
+@media (min-width: 1025px) {
+  body.sfui-has-nav-peek .elementor-element-fbfb579 {
+    transform: translateY(0) !important;
+    background: rgba(255, 255, 255, 0.98) !important;
+    backdrop-filter: blur(8px);
+    padding: 4px 0 !important;
+  }
+  body.sfui-has-nav-peek .elementor-element-298b891 {
+    display: none !important;
+  }
+  body.sfui-has-nav-peek .elementor-element-89bce92 img {
+    max-height: 50px !important;
+    width: auto !important;
+  }
+  body.sfui-has-nav-peek .elementor-element-f61ce4c > .elementor-widget-wrap {
+    justify-content: center !important;
+  }
+}
+
+/* Video section in About Sasta Trust: site navy-blue brush backdrop + refined double mat frame */
+.elementor-400 .elementor-element-c842269:not(.elementor-motion-effects-element-type-background) > .elementor-widget-wrap,
+.elementor-400 .elementor-element-c842269 > .elementor-widget-wrap {
+  background-image: none !important;
+  position: relative;
+  isolation: isolate;
+}
+.elementor-400 .elementor-element-c842269 > .elementor-widget-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+  background: linear-gradient(135deg, #212a46 0%, #323e62 62%, #445380 100%);
+  -webkit-mask-image: url("/wp-content/uploads/2020/05/samerth-color-bg.png");
+  mask-image: url("/wp-content/uploads/2020/05/samerth-color-bg.png");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  z-index: 0;
+  pointer-events: none;
+}
+.elementor-400 .elementor-element-c842269 > .elementor-widget-wrap > * {
+  position: relative;
+  z-index: 1;
+}
+.elementor-element-a1e9792 .elementor-widget-container {
+  background: #fcf9f2;
+  padding: 10px;
+  border-radius: 16px;
+  border: 1.5px solid #c59b49;
+  box-shadow:
+    inset 0 0 0 2px #fcf9f2,
+    inset 0 0 0 3.5px #323e62,
+    0 18px 40px rgba(26, 35, 62, 0.24);
+}
+.elementor-element-a1e9792 video {
+  display: block !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(197, 155, 73, 0.42) !important;
+  box-shadow: none !important;
+}
+.elementor-400 .elementor-element-df3a1f2 {
+  text-align: center !important;
+}
+.elementor-400 .elementor-element-df3a1f2 > .elementor-widget-container {
+  padding: 14px 0 6px !important;
+}
+.elementor-400 .elementor-element-df3a1f2 .elementor-heading-title {
+  display: inline-block;
+  background: #26304d;
+  color: #fffdf9 !important;
+  border: 1px solid rgba(197, 155, 73, 0.65);
+  border-radius: 999px;
+  padding: 6px 18px;
+  font-size: clamp(13.5px, 1.05vw, 15.5px) !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0.01em;
+  box-shadow: 0 8px 20px rgba(24, 32, 56, 0.22);
+}
+
+/* Fix subpage image gold mat frame blank bottom margin */
+.sfui-sub-frame-wrap {
+  margin-bottom: 18px !important;
+}
+.sfui-sub-frame-wrap > img {
+  margin-bottom: 0 !important;
+}
+
+/* Page 2 (Visitor services) polish matching reference image + upgraded card frames */
+.visitor-services {
+  background: #ffffff !important;
+  border-top: 1px solid #e6ebf2 !important;
+  border-bottom: 0 !important;
+}
+.visitor-services__facts {
+  background: #26304d !important;
+  border-color: #26304d !important;
+  box-shadow: 0 10px 26px rgba(38, 48, 77, 0.14) !important;
+}
+.visitor-services__facts > * {
+  color: #ffffff !important;
+}
+.visitor-services__facts > *:not(:last-child):not(:nth-last-child(2))::after,
+.visitor-services__facts > *:nth-last-child(2)::after {
+  background: rgba(255, 255, 255, 0.28) !important;
+}
+.visitor-services__facts a:hover {
+  color: #f4deb2 !important;
+}
+.visitor-services__fact-schedule {
+  background: #f7eedd !important;
+  border: 1px solid #d9c293 !important;
+  color: #26304d !important;
+}
+.visitor-services__fact-schedule:hover {
+  background: #f1e3c7 !important;
+  color: #1c243c !important;
+}
+.visitor-services__card {
+  background: #ffffff !important;
+  border: 1.5px solid #26304d !important;
+  border-radius: 15px !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(197, 155, 73, 0.34),
+    0 12px 28px rgba(38, 48, 77, 0.08) !important;
+}
+.visitor-services__card:hover {
+  border-color: #c59b49 !important;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(197, 155, 73, 0.55),
+    0 18px 36px rgba(38, 48, 77, 0.14) !important;
+}
+.visitor-services__card-top {
+  background: #f7f9fc !important;
+  border-bottom: 1px solid #d5dce7 !important;
+}
+.visitor-services__card-top--qr {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+.visitor-services__qr-box {
+  background: #ffffff !important;
+  border: 1.5px solid rgba(197, 155, 73, 0.55) !important;
+  border-radius: 11px !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(38, 48, 77, 0.08),
+    0 8px 20px rgba(38, 48, 77, 0.11) !important;
+}
+.visitor-services__badge {
+  background: rgba(255, 255, 255, 0.96) !important;
+  color: #26304d !important;
+  border: 1px solid #26304d !important;
+}
+.visitor-services__card-foot {
+  border-top: 1px solid #d5dce7 !important;
+  padding-top: 11px;
+}
+.visitor-services__unit {
+  background: #ffffff !important;
+  border-color: #d6dde8;
+  border-top-color: #26304d;
+}
+.elementor-400 > .elementor-element-df22e05 {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+@media (max-width: 1024px) {
+  .elementor-400 > .elementor-element-c7e80b5 {
+    margin-top: 0 !important;
+  }
+}
+@media (min-width: 1025px) {
+  .elementor-400 > .elementor-element-7da4b82 {
+    margin-top: 0 !important;
+    padding-top: clamp(96px, 11vh, 148px) !important;
+  }
+}
+@media (max-width: 1024px) and (min-width: 768px) {
+  .elementor-400 > .elementor-element-7da4b82 {
+    margin-top: 0 !important;
+    padding-top: 88px !important;
+  }
+}
+.visitor-services__brush {
+  display: block;
+  margin-top: 7px;
+  line-height: 0;
+}
+.visitor-services__brush svg {
+  display: block;
+  width: 88px;
+  height: 11px;
+  fill: #c59b49;
+}
+.visitor-services__unit:last-child {
+  border-color: #c59b49 !important;
+  border-top-color: #c59b49 !important;
+}
+.visitor-services__wave {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  line-height: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.visitor-services__wave svg {
+  display: block;
+  width: 100%;
+  height: 44px;
+}
+@media (min-width: 1025px) {
+  #visitor-services.visitor-services {
+    min-height: calc(100svh - 62px) !important;
+    display: flex !important;
+    align-items: center;
+    padding: clamp(14px, 1.8vw, 26px) 24px clamp(42px, 4.2vw, 54px) !important;
+  }
+  /* Longer Impact + Forest Trail full-page framing on PC */
+  .sfui-impact-sec {
+    min-height: clamp(760px, 112svh, 1080px) !important;
+    padding: clamp(72px, 8vh, 118px) 24px !important;
+  }
+  .sfui-forest-cta {
+    min-height: clamp(680px, 96svh, 940px) !important;
+    padding: clamp(72px, 8vh, 110px) 24px !important;
+  }
+  #visitor-services h2 {
+    font-size: clamp(28px, 2.5vw, 40px) !important;
+  }
+  .visitor-services__brush {
+    margin-top: 4px;
+  }
+  #visitor-services .visitor-services__facts {
+    margin: 10px 0 14px;
+    padding: 6px 14px;
+  }
+  #visitor-services .visitor-services__card-top {
+    height: 118px;
+  }
+  #visitor-services .visitor-services__qr-box {
+    height: 98px;
+    width: 82px;
+    padding: 4px;
+  }
+  #visitor-services .visitor-services__card-body {
+    padding: 13px 16px 13px;
+  }
+  #visitor-services .visitor-services__card h3 {
+    font-size: 18.5px !important;
+    margin: 0 0 5px !important;
+  }
+  #visitor-services .visitor-services__card p {
+    font-size: 13px;
+    line-height: 1.45;
+    margin-bottom: 10px;
+  }
+  #visitor-services .visitor-services__card-link {
+    padding: 8px 14px;
+    font-size: 12px;
+  }
+  #visitor-services .visitor-services__units {
+    margin-top: 14px;
+    padding-top: 12px;
+  }
+  #visitor-services .visitor-services__units-head {
+    margin-bottom: 9px;
+  }
+  #visitor-services .visitor-services__unit {
+    padding: 10px 12px;
+  }
+  #visitor-services .visitor-services__unit .sfui-unit-tag {
+    margin-bottom: 5px;
+  }
+  .visitor-services__wave svg {
+    height: 36px;
+  }
+}
+@media (max-width: 1024px) {
+  /* Mobile drawer dropdown accordions & clean visible submenu links */
+  .elementor-element-fbfb579 .elementskit-menu-offcanvas-elements.active {
+    left: 0 !important;
+  }
+  .elementor-element-fbfb579 .elementskit-menu-overlay.active {
+    display: block !important;
+    opacity: 0.45 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+  .elementor-element-fbfb579 .elementskit-navbar-nav .elementskit-dropdown {
+    position: static !important;
+    display: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    background: #f2ece1 !important;
+    border-radius: 8px !important;
+    margin: 4px 0 8px !important;
+    padding: 4px 8px !important;
+  }
+  .elementor-element-fbfb579 .elementskit-navbar-nav .elementskit-dropdown.elementskit-dropdown-open {
+    display: block !important;
+  }
+  .elementor-element-fbfb579 .elementskit-submenu-panel > li > a {
+    padding: 9px 10px !important;
+    font-size: 13.5px !important;
+    font-weight: 600 !important;
+    color: #26304d !important;
+    border-bottom: 1px solid rgba(50, 62, 98, 0.08) !important;
+  }
+  .elementor-element-fbfb579 .elementskit-submenu-panel > li:last-child > a {
+    border-bottom: 0 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Image 1 mobile sizing: 1.5 viewport Impact first image + 1 viewport Forest Trail second image */
+  .sfui-impact-sec {
+    min-height: 150svh !important;
+    padding: 58px 16px !important;
+    display: flex !important;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .sfui-impact-grid {
+    gap: 12px !important;
+  }
+  .sfui-impact-grid > div {
+    padding: 15px 10px !important;
+  }
+  .sfui-forest-cta {
+    min-height: 100svh !important;
+    padding: 56px 18px !important;
+  }
+  .sfui-forest-cta h3 {
+    font-size: 24px !important;
+    line-height: 1.32 !important;
+    margin-bottom: 20px !important;
+  }
+
+  /* Video blue brush padding tweak on mobile */
+  .elementor-400 .elementor-element-c842269 > .elementor-widget-wrap::before {
+    inset: -4px 0;
+  }
+  .elementor-element-a1e9792 .elementor-widget-container {
+    padding: 8px !important;
+  }
+
+  /* Annadhanam Seva mobile strip: landscape aspect instead of narrow tall crops */
+  .sfui-anna-card {
+    flex: 0 0 218px !important;
+    width: 218px !important;
+    height: 170px !important;
+    padding: 7px !important;
+  }
+
+  /* Glimpse of Our Work mobile stage width: keep 3 cards visible like coverflow */
+  .sfui-tg-stage {
+    height: 248px !important;
+    max-width: 100vw !important;
+  }
+  .sfui-tg-card {
+    width: min(220px, 57vw) !important;
+    height: 196px !important;
+  }
+  .sfui-tg-cap {
+    left: 8px !important;
+    right: 8px !important;
+    bottom: 8px !important;
+    padding: 5px 10px !important;
+    border-radius: 8px !important;
+  }
+  .sfui-tg-cap span {
+    font-size: 11.5px !important;
+  }
+  .sfui-fc-arrow.prev {
+    left: 6px !important;
+    z-index: 20 !important;
+  }
+  .sfui-fc-arrow.next {
+    right: 6px !important;
+    z-index: 20 !important;
+  }
+
+  /* Prevent 'Explore Programme ->' line wrapping or clipping inside Initiatives cards/modal */
+  .sfui-init-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    white-space: nowrap !important;
+    gap: 6px !important;
+    font-size: 10.5px !important;
+  }
+  #sfui-initiatives-modal .sfui-circle-item {
+    grid-template-columns: 86px minmax(0, 1fr) !important;
+  }
+  #sfui-initiatives-modal .sfui-circle-img-ring {
+    width: 86px !important;
+  }
+  #sfui-initiatives-modal .sfui-init-body {
+    padding: 10px 10px !important;
+  }
+
+  /* Camp gallery 2-column grid on mobile */
+  #sfui-gal-grid.sfui-sb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #sfui-gal-grid .sfui-sb-card {
+    padding: 8px !important;
+  }
+  #sfui-gal-grid .sfui-sb-card img {
+    height: 126px !important;
+  }
+  #sfui-gal-grid .sfui-sb-card strong {
+    font-size: 13px !important;
+    line-height: 1.25 !important;
+  }
+  #sfui-gal-grid .sfui-sb-card span {
+    font-size: 11px !important;
+    display: block;
+    margin-top: 2px;
+  }
+}
+
+@media (max-width: 650px) {
+  #visitor-services.visitor-services {
+    padding-bottom: 34px !important;
+  }
+  .visitor-services__wave svg {
+    height: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .elementor-400 > [data-sfui-block="hero-banner"] .sfui-hero-stage,
+  .elementor-400 > [data-sfui-block="hero-banner"] .sfui-ticker {
+    transform: none !important;
+    filter: none !important;
   }
 }
