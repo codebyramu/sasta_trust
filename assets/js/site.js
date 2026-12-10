@@ -790,40 +790,114 @@
     return fname.replace(/^\d+[-_]?/, '').replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) || 'Azhudha River Seva';
   }
 
+  function natSortPaths(a, b) {
+    return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+  }
+
+  function normFolderPath(p) {
+    var s = String(p || '').trim();
+    if (!s) return '';
+    try { s = decodeURIComponent(s); } catch (e) {}
+    return s;
+  }
+
   function parseDirImages(html, basePrefix) {
+    if (!html || /@vite\/client|elementor-|data-sfui-block|wp-content|__sfuiHero/i.test(html)) return [];
     var out = [];
     var seen = {};
-    var re = /href\s*=\s*["']([^"']+\.(?:jpe?g|png|webp|gif|avif))["']/gi;
+    var re = /<a\b[^>]*\bhref\s*=\s*["']([^"']+\.(?:jpe?g|png|webp|gif|avif))["']/gi;
     var m;
     while ((m = re.exec(html)) !== null) {
-      var name = m[1].split('?')[0].split('#')[0].split('/').pop();
+      var raw = m[1].split('?')[0].split('#')[0];
+      if (raw.indexOf('/') !== -1 && raw.indexOf(basePrefix) !== 0 && raw.indexOf('./') !== 0) continue;
+      var name = raw.split('/').pop();
       if (!name) continue;
-      var full = basePrefix + name;
+      try { name = decodeURIComponent(name); } catch (e) {}
+      var full = basePrefix + name.trim();
       if (!seen[full]) { seen[full] = true; out.push(full); }
     }
-    return out;
+    return out.sort(natSortPaths);
   }
 
   function fetchFolderImages(folderName) {
     var prefix = '/public/' + folderName + '/';
     var manifestP = fetch(prefix + 'manifest.json', { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error('manifest'); return r.json(); })
-      .then(function (d) { return (d && Array.isArray(d.files)) ? d.files : []; })
+      .then(function (d) { return (d && Array.isArray(d.files)) ? d.files.map(normFolderPath).filter(Boolean) : []; })
       .catch(function () { return []; });
     var dirP = fetch(prefix, { cache: 'no-store' })
       .then(function (r) { if (!r.ok) return ''; var ct = r.headers.get('content-type') || ''; return ct.indexOf('text/html') !== -1 ? r.text() : ''; })
       .then(function (html) { return html ? parseDirImages(html, prefix) : []; })
       .catch(function () { return []; });
     return Promise.all([manifestP, dirP]).then(function (res) {
-      var files = res[0].slice();
-      var seen = {};
-      files.forEach(function (f) { seen[f] = true; });
-      res[1].forEach(function (f) { if (!seen[f]) { seen[f] = true; files.push(f); } });
-      return files;
+      var dirFiles = res[1];
+      var manifestFiles = res[0];
+      return (dirFiles && dirFiles.length) ? dirFiles : manifestFiles.slice().sort(natSortPaths);
     });
   }
 
+  function mountPillarSlideshow(fig, files, staggerIdx) {
+    if (!fig || !files || !files.length) return;
+    var link = fig.querySelector('a') || fig;
+    var baseImg = fig.querySelector('img');
+    if (!baseImg) return;
+
+    var curIdx = 0;
+    baseImg.src = files[0];
+    baseImg.loading = 'eager';
+    if (files.length < 2) return;
+
+    // Preload remaining images in folder so transitions never flicker or show blank
+    files.forEach(function (src) {
+      var pre = new Image();
+      pre.src = src;
+    });
+
+    if (fig.dataset.sfuiPillarTimer) {
+      clearInterval(Number(fig.dataset.sfuiPillarTimer));
+    }
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    link.classList.add('sfui-pillar-stage');
+    var overlay = link.querySelector('.sfui-pillar-next');
+    if (!overlay) {
+      overlay = document.createElement('img');
+      overlay.className = 'sfui-pillar-next';
+      overlay.alt = '';
+      overlay.setAttribute('aria-hidden', 'true');
+      link.appendChild(overlay);
+    }
+    overlay.src = files[1 % files.length];
+
+    function step() {
+      if (document.hidden) return;
+      var nextIdx = (curIdx + 1) % files.length;
+      overlay.src = files[nextIdx];
+      requestAnimationFrame(function () {
+        overlay.classList.add('is-showing');
+      });
+      setTimeout(function () {
+        baseImg.src = files[nextIdx];
+        curIdx = nextIdx;
+        overlay.classList.remove('is-showing');
+      }, 500);
+    }
+
+    setTimeout(function () {
+      var id = setInterval(step, 3000);
+      fig.dataset.sfuiPillarTimer = String(id);
+    }, staggerIdx * 400);
+  }
+
   function refreshDynamicFolders() {
+    document.querySelectorAll('[data-sfui-folder]').forEach(function (fig, i) {
+      var folder = fig.getAttribute('data-sfui-folder');
+      if (!folder) return;
+      fetchFolderImages(folder).then(function (files) {
+        if (files && files.length) mountPillarSlideshow(fig, files, i);
+      });
+    });
+
     var strip = document.querySelector('.sfui-anna-strip');
     var track = strip ? strip.querySelector('.sfui-anna-marquee') : null;
     if (track) {
@@ -984,53 +1058,6 @@
     });
   }
 
-  function initHeroCurtainReveal() {
-    var hero = document.querySelector('[data-sfui-block="hero-banner"]');
-    if (!hero || hero.dataset.sfuiRevealInit) return;
-    hero.dataset.sfuiRevealInit = '1';
-    var nextEl = hero.nextElementSibling;
-    if (!nextEl) return;
-    var root = document.documentElement;
-    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var raf = 0;
-
-    function updateMetrics() {
-      var h = hero.offsetHeight || 0;
-      var vh = window.innerHeight || 800;
-      var stickyTop = Math.min(0, vh - h);
-      root.style.setProperty('--sfui-hero-sticky-top', stickyTop + 'px');
-    }
-
-    function updateProgress() {
-      raf = 0;
-      if (reduced) {
-        root.style.setProperty('--sfui-hero-reveal', '0');
-        return;
-      }
-      var vh = window.innerHeight || 800;
-      var top = nextEl.getBoundingClientRect().top;
-      var dist = Math.max(200, Math.min(vh, hero.offsetHeight || vh));
-      var progress = Math.max(0, Math.min(1, 1 - (top / dist)));
-      root.style.setProperty('--sfui-hero-reveal', progress.toFixed(4));
-    }
-
-    function schedule() {
-      if (!raf) raf = requestAnimationFrame(updateProgress);
-    }
-
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', function () {
-      updateMetrics();
-      schedule();
-    }, { passive: true });
-    window.addEventListener('load', function () {
-      updateMetrics();
-      schedule();
-    });
-    updateMetrics();
-    updateProgress();
-  }
-
   function initMobileMenuDrawer() {
     var nav = document.querySelector('.elementor-element-fbfb579 nav.ekit-wid-con');
     if (!nav || nav.dataset.sfuiDrawerInit) return;
@@ -1103,7 +1130,6 @@
     applyAll(currentCfg);
     initMobileMenuDrawer();
     initStickyPeekHeader();
-    initHeroCurtainReveal();
     initHeroEventsPill();
     initInitiativesModal();
     refreshDynamicFolders();

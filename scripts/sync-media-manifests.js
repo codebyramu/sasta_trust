@@ -39,24 +39,8 @@ function syncFolder(dir) {
     .map((name) => '/public/' + rel + '/' + name);
 
   const out = path.join(dir, 'manifest.json');
-  let files = onDisk;
-
-  // Preserve existing manifest.json order as the source of truth.
-  // Keep entries that still exist (in their current manifest order),
-  // drop missing ones, and append newly added images (natural-sorted).
-  if (fs.existsSync(out)) {
-    try {
-      const existing = JSON.parse(fs.readFileSync(out, 'utf8'));
-      const prev = Array.isArray(existing.files) ? existing.files.filter((f) => typeof f === 'string') : [];
-      const diskSet = new Set(onDisk);
-      const kept = prev.filter((f) => diskSet.has(f));
-      const keptSet = new Set(kept);
-      const added = onDisk.filter((f) => !keptSet.has(f));
-      files = kept.concat(added);
-    } catch (e) {
-      files = onDisk;
-    }
-  }
+  // Always use natural folder order so adding/renaming files plays in exact folder order.
+  const files = onDisk;
 
   const manifest = { dir: rel, files };
   fs.writeFileSync(out, JSON.stringify(manifest, null, 2) + '\n');
@@ -66,5 +50,12 @@ function syncFolder(dir) {
 const dirs = new Set();
 walk(MEDIA, dirs);
 MANAGED_FOLDERS.forEach((folder) => dirs.add(path.join(MEDIA, folder)));
+
+const pillarsDir = path.join(MEDIA, 'seva_pillars');
+if (fs.existsSync(pillarsDir)) {
+  for (const ent of fs.readdirSync(pillarsDir, { withFileTypes: true })) {
+    if (ent.isDirectory()) dirs.add(path.join(pillarsDir, ent.name));
+  }
+}
 
 Array.from(dirs).sort().forEach(syncFolder);

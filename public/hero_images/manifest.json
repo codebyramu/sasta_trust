@@ -2,8 +2,11 @@
   "dir": "hero_images",
   "files": [
     "/public/hero_images/header-logo.png",
+    "/public/hero_images/hero-slide-1.jpg",
     "/public/hero_images/hero-slide-2.jpg",
     "/public/hero_images/hero-slide-3.jpg",
-    "/public/hero_images/hero-slide-4.jpg"
+    "/public/hero_images/hero-slide-4.jpg",
+    "/public/hero_images/sasta 2020 (82).jpeg",
+    "/public/hero_images/sasta 2020 (85).jpeg"
   ]
 }
