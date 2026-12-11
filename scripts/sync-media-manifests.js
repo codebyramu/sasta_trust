@@ -1,61 +1,121 @@
 #!/usr/bin/env node
 /**
- * Regenerates manifest.json files for media folders used by the site.
- * Run: node scripts/sync-media-manifests.js (also runs automatically via Vercel buildCommand).
+ * Builds the single root index assets/media-manifest.json by scanning public/ folders.
+ * Photo folders inside public/ stay 100% clean (images only, zero .json files).
  *
- * Add/remove images in public/hero_images, public/annadhanam_slider, or public/glimpse_gallery
- * and deploy or run this script so the website picks them up automatically.
+ * Run manually if deploying statically: node scripts/sync-media-manifests.js
+ * Also runs automatically via Vercel buildCommand and live Vite dev middleware.
  */
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const MEDIA = path.join(ROOT, 'public');
+const OUT_FILE = path.join(ROOT, 'assets', 'media-manifest.json');
 const IMAGE_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
-const MANAGED_FOLDERS = ['hero_images', 'annadhanam_slider', 'glimpse_gallery'];
+const MANAGED_PARENTS = ['hero_images', 'annadhanam_slider', 'glimpse_gallery', 'seva_pillars'];
 
 function natSort(a, b) {
   return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
 }
 
-function walk(dir, out) {
-  if (!fs.existsSync(dir)) return;
+function titleFromFolder(name) {
+  return String(name || '')
+    .replace(/^\d+[-_]?/, '')
+    .replace(/[-_](?:images?|imges|pics|photos)$/i, '')
+    .replace(/[-_]+/g, ' ')
+    .trim()
+    .replace(/\b\w/g, (c) => c.toUpperCase()) || 'Sasta Trust Seva';
+}
+
+function removeFolderJsonFiles(dir) {
+  if (!fs.existsSync(dir)) return 0;
+  let removed = 0;
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, ent.name);
-    if (ent.isDirectory()) walk(full, out);
-    else if (ent.isFile() && ent.name === 'manifest.json') out.add(path.dirname(full));
+    if (ent.isDirectory()) {
+      removed += removeFolderJsonFiles(full);
+    } else if (ent.isFile() && ent.name === 'manifest.json') {
+      fs.unlinkSync(full);
+      removed += 1;
+    }
   }
+  return removed;
 }
 
-function syncFolder(dir) {
-  const rel = path.relative(MEDIA, dir).split(path.sep).join('/');
-  if (!fs.existsSync(dir)) {
-    console.warn('skip (missing):', rel);
-    return;
-  }
-  const onDisk = fs.readdirSync(dir)
+function scanFolderEntry(relFolder) {
+  const diskDir = path.join(MEDIA, relFolder);
+  if (!fs.existsSync(diskDir) || !fs.statSync(diskDir).isDirectory()) return null;
+
+  const onDisk = fs
+    .readdirSync(diskDir)
     .filter((name) => IMAGE_RE.test(name))
     .sort(natSort)
-    .map((name) => '/public/' + rel + '/' + name);
+    .map((name) => '/public/' + relFolder + '/' + name);
 
-  const out = path.join(dir, 'manifest.json');
-  // Always use natural folder order so adding/renaming files plays in exact folder order.
-  const files = onDisk;
-
-  const manifest = { dir: rel, files };
-  fs.writeFileSync(out, JSON.stringify(manifest, null, 2) + '\n');
-  console.log('wrote', path.relative(ROOT, out), '(' + files.length + ' images)');
-}
-
-const dirs = new Set();
-walk(MEDIA, dirs);
-MANAGED_FOLDERS.forEach((folder) => dirs.add(path.join(MEDIA, folder)));
-
-const pillarsDir = path.join(MEDIA, 'seva_pillars');
-if (fs.existsSync(pillarsDir)) {
-  for (const ent of fs.readdirSync(pillarsDir, { withFileTypes: true })) {
-    if (ent.isDirectory()) dirs.add(path.join(pillarsDir, ent.name));
+  const subFrames = [];
+  if (relFolder === 'glimpse_gallery' || relFolder === 'annadhanam_slider') {
+    const subDirs = fs
+      .readdirSync(diskDir, { withFileTypes: true })
+      .filter((ent) => ent.isDirectory())
+      .map((ent) => ent.name)
+      .sort(natSort);
+    for (const subName of subDirs) {
+      const subDisk = fs
+        .readdirSync(path.join(diskDir, subName))
+        .filter((name) => IMAGE_RE.test(name))
+        .sort(natSort)
+        .map((name) => '/public/' + relFolder + '/' + subName + '/' + name);
+      if (subDisk.length) {
+        subFrames.push({
+          folder: subName,
+          title: titleFromFolder(subName),
+          files: subDisk,
+        });
+      }
+    }
   }
+
+  const files = subFrames.length ? subFrames.map((f) => f.files[0]) : onDisk;
+  return subFrames.length ? { dir: relFolder, files, frames: subFrames } : { dir: relFolder, files };
 }
 
-Array.from(dirs).sort().forEach(syncFolder);
+function buildAllManifests() {
+  const removed = removeFolderJsonFiles(MEDIA);
+  const folders = {};
+
+  for (const parent of MANAGED_PARENTS) {
+    const entry = scanFolderEntry(parent);
+    if (entry) folders[parent] = entry;
+
+    const parentDir = path.join(MEDIA, parent);
+    if (fs.existsSync(parentDir) && fs.statSync(parentDir).isDirectory()) {
+      const subNames = fs
+        .readdirSync(parentDir, { withFileTypes: true })
+        .filter((e) => e.isDirectory())
+        .map((e) => e.name)
+        .sort(natSort);
+      for (const sub of subNames) {
+        const relSub = parent + '/' + sub;
+        const subEntry = scanFolderEntry(relSub);
+        if (subEntry) folders[relSub] = subEntry;
+      }
+    }
+  }
+
+  const payload = { generatedAt: new Date().toISOString(), folders };
+  fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
+  fs.writeFileSync(OUT_FILE, JSON.stringify(payload, null, 2) + '\n');
+  console.log(
+    'wrote',
+    path.relative(ROOT, OUT_FILE),
+    `(${Object.keys(folders).length} folders` + (removed ? `, cleaned ${removed} subfolder manifest.json files)` : ')')
+  );
+  return payload;
+}
+
+if (require.main === module) {
+  buildAllManifests();
+}
+
+module.exports = { buildAllManifests, scanFolderEntry };

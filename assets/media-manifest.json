@@ -1,0 +1,454 @@
+{
+  "generatedAt": "2026-12-11T10:18:12.316Z",
+  "folders": {
+    "hero_images": {
+      "dir": "hero_images",
+      "files": [
+        "/public/hero_images/header-logo.png",
+        "/public/hero_images/hero-slide-1.jpg",
+        "/public/hero_images/hero-slide-2.jpg",
+        "/public/hero_images/hero-slide-3.jpg",
+        "/public/hero_images/hero-slide-4.jpg",
+        "/public/hero_images/sasta 2020 (82).jpeg",
+        "/public/hero_images/sasta 2020 (85).jpeg"
+      ]
+    },
+    "annadhanam_slider": {
+      "dir": "annadhanam_slider",
+      "files": [
+        "/public/annadhanam_slider/01-morning-kitchen_images/sasta 2020 (108).jpeg",
+        "/public/annadhanam_slider/02-anna-prasadam-hall_images/ANNADANAM (12).jpg",
+        "/public/annadhanam_slider/03-pilgrim-food-service_images/03-pilgrim-food-service.jpg",
+        "/public/annadhanam_slider/04-sacred-river-trail_images/sasta 2020 (15).jpeg",
+        "/public/annadhanam_slider/05-azhudha-river-view_images/05-azhudha-river-view.jpg",
+        "/public/annadhanam_slider/06-hot-prasadam-serving_images/06-hot-prasadam-serving.jpg",
+        "/public/annadhanam_slider/07-devotee-meal-lines_images/ANNADANAM (7).jpg",
+        "/public/annadhanam_slider/08-yatri-arrival-shelter_images/ANNADANAM (11).jpg"
+      ],
+      "frames": [
+        {
+          "folder": "01-morning-kitchen_images",
+          "title": "Morning Kitchen",
+          "files": [
+            "/public/annadhanam_slider/01-morning-kitchen_images/sasta 2020 (108).jpeg",
+            "/public/annadhanam_slider/01-morning-kitchen_images/sasta 2020 (185).jpeg",
+            "/public/annadhanam_slider/01-morning-kitchen_images/WhatsApp Image 2024-11-26 at 19.36.18_56e4e861.jpg"
+          ]
+        },
+        {
+          "folder": "02-anna-prasadam-hall_images",
+          "title": "Anna Prasadam Hall",
+          "files": [
+            "/public/annadhanam_slider/02-anna-prasadam-hall_images/ANNADANAM (12).jpg",
+            "/public/annadhanam_slider/02-anna-prasadam-hall_images/ANNADANAM (13).jpg",
+            "/public/annadhanam_slider/02-anna-prasadam-hall_images/ANNADANAM (15).jpg"
+          ]
+        },
+        {
+          "folder": "03-pilgrim-food-service_images",
+          "title": "Pilgrim Food Service",
+          "files": [
+            "/public/annadhanam_slider/03-pilgrim-food-service_images/03-pilgrim-food-service.jpg",
+            "/public/annadhanam_slider/03-pilgrim-food-service_images/ANNADANAM (1).jpg",
+            "/public/annadhanam_slider/03-pilgrim-food-service_images/ANNADANAM (4).jpg",
+            "/public/annadhanam_slider/03-pilgrim-food-service_images/sasta 2020 (194).jpeg"
+          ]
+        },
+        {
+          "folder": "04-sacred-river-trail_images",
+          "title": "Sacred River Trail",
+          "files": [
+            "/public/annadhanam_slider/04-sacred-river-trail_images/sasta 2020 (15).jpeg",
+            "/public/annadhanam_slider/04-sacred-river-trail_images/sasta 2020 (18).jpeg",
+            "/public/annadhanam_slider/04-sacred-river-trail_images/sasta 2020 (201).jpeg"
+          ]
+        },
+        {
+          "folder": "05-azhudha-river-view_images",
+          "title": "Azhudha River View",
+          "files": [
+            "/public/annadhanam_slider/05-azhudha-river-view_images/05-azhudha-river-view.jpg",
+            "/public/annadhanam_slider/05-azhudha-river-view_images/sasta 2020 (193).jpeg",
+            "/public/annadhanam_slider/05-azhudha-river-view_images/sasta 2020 (200).jpeg",
+            "/public/annadhanam_slider/05-azhudha-river-view_images/sasta 2020 (202).jpeg"
+          ]
+        },
+        {
+          "folder": "06-hot-prasadam-serving_images",
+          "title": "Hot Prasadam Serving",
+          "files": [
+            "/public/annadhanam_slider/06-hot-prasadam-serving_images/06-hot-prasadam-serving.jpg",
+            "/public/annadhanam_slider/06-hot-prasadam-serving_images/ANNADANAM (3).jpg",
+            "/public/annadhanam_slider/06-hot-prasadam-serving_images/ANNADANAM (5).jpg",
+            "/public/annadhanam_slider/06-hot-prasadam-serving_images/ANNADANAM (6).jpg"
+          ]
+        },
+        {
+          "folder": "07-devotee-meal-lines_images",
+          "title": "Devotee Meal Lines",
+          "files": [
+            "/public/annadhanam_slider/07-devotee-meal-lines_images/ANNADANAM (7).jpg",
+            "/public/annadhanam_slider/07-devotee-meal-lines_images/ANNADANAM (9).jpg",
+            "/public/annadhanam_slider/07-devotee-meal-lines_images/ANNADANAM (10).jpg"
+          ]
+        },
+        {
+          "folder": "08-yatri-arrival-shelter_images",
+          "title": "Yatri Arrival Shelter",
+          "files": [
+            "/public/annadhanam_slider/08-yatri-arrival-shelter_images/ANNADANAM (11).jpg",
+            "/public/annadhanam_slider/08-yatri-arrival-shelter_images/ANNADANAM (14).jpg",
+            "/public/annadhanam_slider/08-yatri-arrival-shelter_images/ANNADANAM (16).jpg",
+            "/public/annadhanam_slider/08-yatri-arrival-shelter_images/WhatsApp Image 2024-12-16 at 20.17.27_04967985.jpg"
+          ]
+        }
+      ]
+    },
+    "annadhanam_slider/01-morning-kitchen_images": {
+      "dir": "annadhanam_slider/01-morning-kitchen_images",
+      "files": [
+        "/public/annadhanam_slider/01-morning-kitchen_images/sasta 2020 (108).jpeg",
+        "/public/annadhanam_slider/01-morning-kitchen_images/sasta 2020 (185).jpeg",
+        "/public/annadhanam_slider/01-morning-kitchen_images/WhatsApp Image 2024-11-26 at 19.36.18_56e4e861.jpg"
+      ]
+    },
+    "annadhanam_slider/02-anna-prasadam-hall_images": {
+      "dir": "annadhanam_slider/02-anna-prasadam-hall_images",
+      "files": [
+        "/public/annadhanam_slider/02-anna-prasadam-hall_images/ANNADANAM (12).jpg",
+        "/public/annadhanam_slider/02-anna-prasadam-hall_images/ANNADANAM (13).jpg",
+        "/public/annadhanam_slider/02-anna-prasadam-hall_images/ANNADANAM (15).jpg"
+      ]
+    },
+    "annadhanam_slider/03-pilgrim-food-service_images": {
+      "dir": "annadhanam_slider/03-pilgrim-food-service_images",
+      "files": [
+        "/public/annadhanam_slider/03-pilgrim-food-service_images/03-pilgrim-food-service.jpg",
+        "/public/annadhanam_slider/03-pilgrim-food-service_images/ANNADANAM (1).jpg",
+        "/public/annadhanam_slider/03-pilgrim-food-service_images/ANNADANAM (4).jpg",
+        "/public/annadhanam_slider/03-pilgrim-food-service_images/sasta 2020 (194).jpeg"
+      ]
+    },
+    "annadhanam_slider/04-sacred-river-trail_images": {
+      "dir": "annadhanam_slider/04-sacred-river-trail_images",
+      "files": [
+        "/public/annadhanam_slider/04-sacred-river-trail_images/sasta 2020 (15).jpeg",
+        "/public/annadhanam_slider/04-sacred-river-trail_images/sasta 2020 (18).jpeg",
+        "/public/annadhanam_slider/04-sacred-river-trail_images/sasta 2020 (201).jpeg"
+      ]
+    },
+    "annadhanam_slider/05-azhudha-river-view_images": {
+      "dir": "annadhanam_slider/05-azhudha-river-view_images",
+      "files": [
+        "/public/annadhanam_slider/05-azhudha-river-view_images/05-azhudha-river-view.jpg",
+        "/public/annadhanam_slider/05-azhudha-river-view_images/sasta 2020 (193).jpeg",
+        "/public/annadhanam_slider/05-azhudha-river-view_images/sasta 2020 (200).jpeg",
+        "/public/annadhanam_slider/05-azhudha-river-view_images/sasta 2020 (202).jpeg"
+      ]
+    },
+    "annadhanam_slider/06-hot-prasadam-serving_images": {
+      "dir": "annadhanam_slider/06-hot-prasadam-serving_images",
+      "files": [
+        "/public/annadhanam_slider/06-hot-prasadam-serving_images/06-hot-prasadam-serving.jpg",
+        "/public/annadhanam_slider/06-hot-prasadam-serving_images/ANNADANAM (3).jpg",
+        "/public/annadhanam_slider/06-hot-prasadam-serving_images/ANNADANAM (5).jpg",
+        "/public/annadhanam_slider/06-hot-prasadam-serving_images/ANNADANAM (6).jpg"
+      ]
+    },
+    "annadhanam_slider/07-devotee-meal-lines_images": {
+      "dir": "annadhanam_slider/07-devotee-meal-lines_images",
+      "files": [
+        "/public/annadhanam_slider/07-devotee-meal-lines_images/ANNADANAM (7).jpg",
+        "/public/annadhanam_slider/07-devotee-meal-lines_images/ANNADANAM (9).jpg",
+        "/public/annadhanam_slider/07-devotee-meal-lines_images/ANNADANAM (10).jpg"
+      ]
+    },
+    "annadhanam_slider/08-yatri-arrival-shelter_images": {
+      "dir": "annadhanam_slider/08-yatri-arrival-shelter_images",
+      "files": [
+        "/public/annadhanam_slider/08-yatri-arrival-shelter_images/ANNADANAM (11).jpg",
+        "/public/annadhanam_slider/08-yatri-arrival-shelter_images/ANNADANAM (14).jpg",
+        "/public/annadhanam_slider/08-yatri-arrival-shelter_images/ANNADANAM (16).jpg",
+        "/public/annadhanam_slider/08-yatri-arrival-shelter_images/WhatsApp Image 2024-12-16 at 20.17.27_04967985.jpg"
+      ]
+    },
+    "glimpse_gallery": {
+      "dir": "glimpse_gallery",
+      "files": [
+        "/public/glimpse_gallery/01-azhudha-sanctuary_images/sasta 2020 (150).jpeg",
+        "/public/glimpse_gallery/02-annadhanam-hall_images/sasta 2020 (176).jpeg",
+        "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (84).jpeg",
+        "/public/glimpse_gallery/04-sabarimala-trail_imges/sasta 2020 (147).jpeg",
+        "/public/glimpse_gallery/05-heritage-temple-seva_images/sasta 2020 (4).jpeg",
+        "/public/glimpse_gallery/06-hot-prasadam-serving_images/sasta 2020 (68).jpeg",
+        "/public/glimpse_gallery/07-devotee-fellowship_images/sasta 2020 (1).jpeg",
+        "/public/glimpse_gallery/08-volunteer-cadre_images/sasta 2020 (171).jpeg",
+        "/public/glimpse_gallery/09-camp-preparation_images/sasta 2020 (27).jpeg",
+        "/public/glimpse_gallery/10-yatri-relief-camp_images/sasta 2020 (13).jpeg"
+      ],
+      "frames": [
+        {
+          "folder": "01-azhudha-sanctuary_images",
+          "title": "Azhudha Sanctuary",
+          "files": [
+            "/public/glimpse_gallery/01-azhudha-sanctuary_images/sasta 2020 (150).jpeg",
+            "/public/glimpse_gallery/01-azhudha-sanctuary_images/sasta 2020 (151).jpeg",
+            "/public/glimpse_gallery/01-azhudha-sanctuary_images/sasta 2020 (218).jpeg",
+            "/public/glimpse_gallery/01-azhudha-sanctuary_images/sasta 2020 (219).jpeg",
+            "/public/glimpse_gallery/01-azhudha-sanctuary_images/sasta 2020 (220).jpeg"
+          ]
+        },
+        {
+          "folder": "02-annadhanam-hall_images",
+          "title": "Annadhanam Hall",
+          "files": [
+            "/public/glimpse_gallery/02-annadhanam-hall_images/sasta 2020 (176).jpeg",
+            "/public/glimpse_gallery/02-annadhanam-hall_images/sasta 2020 (177).jpeg",
+            "/public/glimpse_gallery/02-annadhanam-hall_images/sasta 2020 (178).jpeg",
+            "/public/glimpse_gallery/02-annadhanam-hall_images/sasta 2020 (179).jpeg"
+          ]
+        },
+        {
+          "folder": "03-community-kitchen_images",
+          "title": "Community Kitchen",
+          "files": [
+            "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (84).jpeg",
+            "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (85).jpeg",
+            "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (87).jpeg",
+            "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (88).jpeg",
+            "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (89).jpeg",
+            "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (161).jpeg",
+            "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (163).jpeg",
+            "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (164).jpeg",
+            "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (165).jpeg",
+            "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (166).jpeg",
+            "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (170).jpeg"
+          ]
+        },
+        {
+          "folder": "04-sabarimala-trail_imges",
+          "title": "Sabarimala Trail",
+          "files": [
+            "/public/glimpse_gallery/04-sabarimala-trail_imges/sasta 2020 (147).jpeg",
+            "/public/glimpse_gallery/04-sabarimala-trail_imges/sasta 2020 (148).jpeg",
+            "/public/glimpse_gallery/04-sabarimala-trail_imges/sasta 2020 (171).jpeg",
+            "/public/glimpse_gallery/04-sabarimala-trail_imges/sasta 2020 (187).jpeg"
+          ]
+        },
+        {
+          "folder": "05-heritage-temple-seva_images",
+          "title": "Heritage Temple Seva",
+          "files": [
+            "/public/glimpse_gallery/05-heritage-temple-seva_images/sasta 2020 (4).jpeg",
+            "/public/glimpse_gallery/05-heritage-temple-seva_images/sasta 2020 (21).jpeg",
+            "/public/glimpse_gallery/05-heritage-temple-seva_images/sasta 2020 (36).jpeg",
+            "/public/glimpse_gallery/05-heritage-temple-seva_images/sasta 2020 (37).jpeg"
+          ]
+        },
+        {
+          "folder": "06-hot-prasadam-serving_images",
+          "title": "Hot Prasadam Serving",
+          "files": [
+            "/public/glimpse_gallery/06-hot-prasadam-serving_images/sasta 2020 (68).jpeg",
+            "/public/glimpse_gallery/06-hot-prasadam-serving_images/sasta 2020 (74).jpeg",
+            "/public/glimpse_gallery/06-hot-prasadam-serving_images/sasta 2020 (101).jpeg",
+            "/public/glimpse_gallery/06-hot-prasadam-serving_images/sasta 2020 (119).jpeg",
+            "/public/glimpse_gallery/06-hot-prasadam-serving_images/sasta 2020 (121).jpeg"
+          ]
+        },
+        {
+          "folder": "07-devotee-fellowship_images",
+          "title": "Devotee Fellowship",
+          "files": [
+            "/public/glimpse_gallery/07-devotee-fellowship_images/sasta 2020 (1).jpeg",
+            "/public/glimpse_gallery/07-devotee-fellowship_images/sasta 2020 (52).jpeg",
+            "/public/glimpse_gallery/07-devotee-fellowship_images/sasta 2020 (182).jpeg",
+            "/public/glimpse_gallery/07-devotee-fellowship_images/sasta 2020 (204).jpeg",
+            "/public/glimpse_gallery/07-devotee-fellowship_images/sasta 2020 (205).jpeg"
+          ]
+        },
+        {
+          "folder": "08-volunteer-cadre_images",
+          "title": "Volunteer Cadre",
+          "files": [
+            "/public/glimpse_gallery/08-volunteer-cadre_images/sasta 2020 (171).jpeg",
+            "/public/glimpse_gallery/08-volunteer-cadre_images/sasta 2020 (172).jpeg"
+          ]
+        },
+        {
+          "folder": "09-camp-preparation_images",
+          "title": "Camp Preparation",
+          "files": [
+            "/public/glimpse_gallery/09-camp-preparation_images/sasta 2020 (27).jpeg",
+            "/public/glimpse_gallery/09-camp-preparation_images/sasta 2020 (35).jpeg",
+            "/public/glimpse_gallery/09-camp-preparation_images/sasta 2020 (40).jpeg",
+            "/public/glimpse_gallery/09-camp-preparation_images/sasta 2020 (155).jpeg",
+            "/public/glimpse_gallery/09-camp-preparation_images/sasta 2020 (169).jpeg"
+          ]
+        },
+        {
+          "folder": "10-yatri-relief-camp_images",
+          "title": "Yatri Relief Camp",
+          "files": [
+            "/public/glimpse_gallery/10-yatri-relief-camp_images/sasta 2020 (13).jpeg",
+            "/public/glimpse_gallery/10-yatri-relief-camp_images/sasta 2020 (14).jpeg",
+            "/public/glimpse_gallery/10-yatri-relief-camp_images/sasta 2020 (33).jpeg",
+            "/public/glimpse_gallery/10-yatri-relief-camp_images/sasta 2020 (38).jpeg",
+            "/public/glimpse_gallery/10-yatri-relief-camp_images/sasta 2020 (39).jpeg"
+          ]
+        }
+      ]
+    },
+    "glimpse_gallery/01-azhudha-sanctuary_images": {
+      "dir": "glimpse_gallery/01-azhudha-sanctuary_images",
+      "files": [
+        "/public/glimpse_gallery/01-azhudha-sanctuary_images/sasta 2020 (150).jpeg",
+        "/public/glimpse_gallery/01-azhudha-sanctuary_images/sasta 2020 (151).jpeg",
+        "/public/glimpse_gallery/01-azhudha-sanctuary_images/sasta 2020 (218).jpeg",
+        "/public/glimpse_gallery/01-azhudha-sanctuary_images/sasta 2020 (219).jpeg",
+        "/public/glimpse_gallery/01-azhudha-sanctuary_images/sasta 2020 (220).jpeg"
+      ]
+    },
+    "glimpse_gallery/02-annadhanam-hall_images": {
+      "dir": "glimpse_gallery/02-annadhanam-hall_images",
+      "files": [
+        "/public/glimpse_gallery/02-annadhanam-hall_images/sasta 2020 (176).jpeg",
+        "/public/glimpse_gallery/02-annadhanam-hall_images/sasta 2020 (177).jpeg",
+        "/public/glimpse_gallery/02-annadhanam-hall_images/sasta 2020 (178).jpeg",
+        "/public/glimpse_gallery/02-annadhanam-hall_images/sasta 2020 (179).jpeg"
+      ]
+    },
+    "glimpse_gallery/03-community-kitchen_images": {
+      "dir": "glimpse_gallery/03-community-kitchen_images",
+      "files": [
+        "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (84).jpeg",
+        "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (85).jpeg",
+        "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (87).jpeg",
+        "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (88).jpeg",
+        "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (89).jpeg",
+        "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (161).jpeg",
+        "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (163).jpeg",
+        "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (164).jpeg",
+        "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (165).jpeg",
+        "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (166).jpeg",
+        "/public/glimpse_gallery/03-community-kitchen_images/sasta 2020 (170).jpeg"
+      ]
+    },
+    "glimpse_gallery/04-sabarimala-trail_imges": {
+      "dir": "glimpse_gallery/04-sabarimala-trail_imges",
+      "files": [
+        "/public/glimpse_gallery/04-sabarimala-trail_imges/sasta 2020 (147).jpeg",
+        "/public/glimpse_gallery/04-sabarimala-trail_imges/sasta 2020 (148).jpeg",
+        "/public/glimpse_gallery/04-sabarimala-trail_imges/sasta 2020 (171).jpeg",
+        "/public/glimpse_gallery/04-sabarimala-trail_imges/sasta 2020 (187).jpeg"
+      ]
+    },
+    "glimpse_gallery/05-heritage-temple-seva_images": {
+      "dir": "glimpse_gallery/05-heritage-temple-seva_images",
+      "files": [
+        "/public/glimpse_gallery/05-heritage-temple-seva_images/sasta 2020 (4).jpeg",
+        "/public/glimpse_gallery/05-heritage-temple-seva_images/sasta 2020 (21).jpeg",
+        "/public/glimpse_gallery/05-heritage-temple-seva_images/sasta 2020 (36).jpeg",
+        "/public/glimpse_gallery/05-heritage-temple-seva_images/sasta 2020 (37).jpeg"
+      ]
+    },
+    "glimpse_gallery/06-hot-prasadam-serving_images": {
+      "dir": "glimpse_gallery/06-hot-prasadam-serving_images",
+      "files": [
+        "/public/glimpse_gallery/06-hot-prasadam-serving_images/sasta 2020 (68).jpeg",
+        "/public/glimpse_gallery/06-hot-prasadam-serving_images/sasta 2020 (74).jpeg",
+        "/public/glimpse_gallery/06-hot-prasadam-serving_images/sasta 2020 (101).jpeg",
+        "/public/glimpse_gallery/06-hot-prasadam-serving_images/sasta 2020 (119).jpeg",
+        "/public/glimpse_gallery/06-hot-prasadam-serving_images/sasta 2020 (121).jpeg"
+      ]
+    },
+    "glimpse_gallery/07-devotee-fellowship_images": {
+      "dir": "glimpse_gallery/07-devotee-fellowship_images",
+      "files": [
+        "/public/glimpse_gallery/07-devotee-fellowship_images/sasta 2020 (1).jpeg",
+        "/public/glimpse_gallery/07-devotee-fellowship_images/sasta 2020 (52).jpeg",
+        "/public/glimpse_gallery/07-devotee-fellowship_images/sasta 2020 (182).jpeg",
+        "/public/glimpse_gallery/07-devotee-fellowship_images/sasta 2020 (204).jpeg",
+        "/public/glimpse_gallery/07-devotee-fellowship_images/sasta 2020 (205).jpeg"
+      ]
+    },
+    "glimpse_gallery/08-volunteer-cadre_images": {
+      "dir": "glimpse_gallery/08-volunteer-cadre_images",
+      "files": [
+        "/public/glimpse_gallery/08-volunteer-cadre_images/sasta 2020 (171).jpeg",
+        "/public/glimpse_gallery/08-volunteer-cadre_images/sasta 2020 (172).jpeg"
+      ]
+    },
+    "glimpse_gallery/09-camp-preparation_images": {
+      "dir": "glimpse_gallery/09-camp-preparation_images",
+      "files": [
+        "/public/glimpse_gallery/09-camp-preparation_images/sasta 2020 (27).jpeg",
+        "/public/glimpse_gallery/09-camp-preparation_images/sasta 2020 (35).jpeg",
+        "/public/glimpse_gallery/09-camp-preparation_images/sasta 2020 (40).jpeg",
+        "/public/glimpse_gallery/09-camp-preparation_images/sasta 2020 (155).jpeg",
+        "/public/glimpse_gallery/09-camp-preparation_images/sasta 2020 (169).jpeg"
+      ]
+    },
+    "glimpse_gallery/10-yatri-relief-camp_images": {
+      "dir": "glimpse_gallery/10-yatri-relief-camp_images",
+      "files": [
+        "/public/glimpse_gallery/10-yatri-relief-camp_images/sasta 2020 (13).jpeg",
+        "/public/glimpse_gallery/10-yatri-relief-camp_images/sasta 2020 (14).jpeg",
+        "/public/glimpse_gallery/10-yatri-relief-camp_images/sasta 2020 (33).jpeg",
+        "/public/glimpse_gallery/10-yatri-relief-camp_images/sasta 2020 (38).jpeg",
+        "/public/glimpse_gallery/10-yatri-relief-camp_images/sasta 2020 (39).jpeg"
+      ]
+    },
+    "seva_pillars": {
+      "dir": "seva_pillars",
+      "files": []
+    },
+    "seva_pillars/pillar-1-water-seva._images": {
+      "dir": "seva_pillars/pillar-1-water-seva._images",
+      "files": [
+        "/public/seva_pillars/pillar-1-water-seva._images/sasta 2020 (218).jpeg",
+        "/public/seva_pillars/pillar-1-water-seva._images/sasta 2020 (219).jpeg",
+        "/public/seva_pillars/pillar-1-water-seva._images/sasta 2020 (221).jpeg"
+      ]
+    },
+    "seva_pillars/pillar-2-azhudha-camp_images": {
+      "dir": "seva_pillars/pillar-2-azhudha-camp_images",
+      "files": [
+        "/public/seva_pillars/pillar-2-azhudha-camp_images/IMG-20241202-WA0117.jpg",
+        "/public/seva_pillars/pillar-2-azhudha-camp_images/sasta 2020 (143).jpeg",
+        "/public/seva_pillars/pillar-2-azhudha-camp_images/sasta 2020 (144).jpeg",
+        "/public/seva_pillars/pillar-2-azhudha-camp_images/sasta 2020 (145).jpeg",
+        "/public/seva_pillars/pillar-2-azhudha-camp_images/sasta 2020 (146).jpeg",
+        "/public/seva_pillars/pillar-2-azhudha-camp_images/sasta 2020 (147).jpeg",
+        "/public/seva_pillars/pillar-2-azhudha-camp_images/sasta 2020 (148).jpeg",
+        "/public/seva_pillars/pillar-2-azhudha-camp_images/sasta 2020 (167).jpeg",
+        "/public/seva_pillars/pillar-2-azhudha-camp_images/sasta 2020 (168).jpeg",
+        "/public/seva_pillars/pillar-2-azhudha-camp_images/sasta 2020 (173).jpeg",
+        "/public/seva_pillars/pillar-2-azhudha-camp_images/sasta 2020 (174).jpeg",
+        "/public/seva_pillars/pillar-2-azhudha-camp_images/sasta 2020 (175).jpeg"
+      ]
+    },
+    "seva_pillars/pillar-3-pilgrim-assistance_images": {
+      "dir": "seva_pillars/pillar-3-pilgrim-assistance_images",
+      "files": [
+        "/public/seva_pillars/pillar-3-pilgrim-assistance_images/sasta 2020 (180).jpeg",
+        "/public/seva_pillars/pillar-3-pilgrim-assistance_images/sasta 2020 (187).jpeg",
+        "/public/seva_pillars/pillar-3-pilgrim-assistance_images/sasta 2020 (206).jpeg",
+        "/public/seva_pillars/pillar-3-pilgrim-assistance_images/sasta 2020 (207).jpeg",
+        "/public/seva_pillars/pillar-3-pilgrim-assistance_images/sasta 2020 (209).jpeg"
+      ]
+    },
+    "seva_pillars/pillar-4-anna-prasadam_images": {
+      "dir": "seva_pillars/pillar-4-anna-prasadam_images",
+      "files": [
+        "/public/seva_pillars/pillar-4-anna-prasadam_images/sasta 2020 (96).jpeg",
+        "/public/seva_pillars/pillar-4-anna-prasadam_images/sasta 2020 (100).jpeg",
+        "/public/seva_pillars/pillar-4-anna-prasadam_images/sasta 2020 (101).jpeg",
+        "/public/seva_pillars/pillar-4-anna-prasadam_images/sasta 2020 (102).jpeg",
+        "/public/seva_pillars/pillar-4-anna-prasadam_images/sasta 2020 (114).jpeg",
+        "/public/seva_pillars/pillar-4-anna-prasadam_images/sasta 2020 (157).jpeg",
+        "/public/seva_pillars/pillar-4-anna-prasadam_images/sasta 2020 (158).jpeg"
+      ]
+    }
+  }
+}

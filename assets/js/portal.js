@@ -253,11 +253,12 @@
     }
 
     function loadArchiveFallback(note) {
-      fetch('/public/glimpse_gallery/manifest.json')
+      fetch('/assets/media-manifest.json')
         .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-        .catch(function () { return { files: null }; })
+        .catch(function () { return null; })
         .then(function (d) {
-          var files = (d && d.files) || [
+          var entry = d && d.folders && d.folders.glimpse_gallery;
+          var files = (entry && entry.files) || [
             '/public/pages/gallery-01.jpg',
             '/public/pages/gallery-02.jpg',
             '/public/pages/gallery-03.jpg',
