@@ -615,7 +615,7 @@ body,
   right: 0;
   bottom: 0;
   width: 56%;
-  background: url('/public/banners/annadhanam-backdrop.jpg') center/cover no-repeat;
+  background: url('/public/banners/annadhanam-backdrop.png') center/cover no-repeat;
   clip-path: ellipse(92% 110% at 96% 50%);
   z-index: 1;
 }

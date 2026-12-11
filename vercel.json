@@ -51,21 +51,6 @@
       "permanent": true
     },
     {
-      "source": "/about-us/samerth-governing-body/index.html",
-      "destination": "/about-us/board-of-trustees/",
-      "permanent": true
-    },
-    {
-      "source": "/about-us/samerth-governing-body/",
-      "destination": "/about-us/board-of-trustees/",
-      "permanent": true
-    },
-    {
-      "source": "/about-us/samerth-governing-body",
-      "destination": "/about-us/board-of-trustees/",
-      "permanent": true
-    },
-    {
       "source": "/about-us/testimonials/index.html",
       "destination": "/about-us/devotee-reflections/",
       "permanent": true
@@ -243,36 +228,6 @@
     {
       "source": "/results-based-management-training-strengthens-program-clarity-and-outcome-orientation",
       "destination": "/about-us/",
-      "permanent": true
-    },
-    {
-      "source": "/samerth-charitable-trust-celebrates-30-years/index.html",
-      "destination": "/about-us/",
-      "permanent": true
-    },
-    {
-      "source": "/samerth-charitable-trust-celebrates-30-years/",
-      "destination": "/about-us/",
-      "permanent": true
-    },
-    {
-      "source": "/samerth-charitable-trust-celebrates-30-years",
-      "destination": "/about-us/",
-      "permanent": true
-    },
-    {
-      "source": "/samerth-governing-body/index.html",
-      "destination": "/about-us/board-of-trustees/",
-      "permanent": true
-    },
-    {
-      "source": "/samerth-governing-body/",
-      "destination": "/about-us/board-of-trustees/",
-      "permanent": true
-    },
-    {
-      "source": "/samerth-governing-body",
-      "destination": "/about-us/board-of-trustees/",
       "permanent": true
     },
     {
