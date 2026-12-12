@@ -532,7 +532,10 @@ body,
   100% { transform: scale(0.98); }
 }
 .sfui-hero-slide:has(img[src*="header-logo"]) {
-  background: radial-gradient(circle at center, #2a0e5e 0%, #1f074f 62%, #17043d 100%);
+  background: radial-gradient(circle at center, #3c2a98 0%, #332287 65%, #27186d 100%);
+}
+.sfui-hero-slide:has(img[src*="header-logo"]) .sfui-hero-scrim {
+  background: linear-gradient(180deg, rgba(20, 14, 66, 0.16) 0%, rgba(16, 11, 56, 0.36) 100%);
 }
 .sfui-hero-slide img[src*="header-logo"] {
   object-fit: contain;
