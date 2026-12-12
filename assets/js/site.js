@@ -157,8 +157,8 @@
       meta: ['Peak Season Kitchen', 'Free Pilgrim Meals Since 2012', 'Anakkallu, Koruthodu'],
     },
     'camp2.jpg': {
-      tag: 'Morning Kanji & Seva',
-      desc: 'Nourishing early-morning rice kanji, sambar, and warm traditional hospitality prepared by volunteer cooks before dawn for forest trekkers.',
+      tag: 'Morning Food & Seva',
+      desc: 'Nourishing early-morning hot food, sambar, and warm traditional hospitality prepared by volunteer cooks before dawn for forest trekkers.',
       meta: ['Starts 05:00 AM Daily', 'Mandala & Makaravilakku', 'Satvik Preparation'],
     },
     'camp3.jpg': {

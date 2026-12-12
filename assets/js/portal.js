@@ -142,8 +142,8 @@
     var mediaByOccasion = {};
 
     var FALLBACK_EVENTS = [
-      { id: 'f1', name: 'Mandala Pooja Mahotsavam Seva Camp', date: '2026-11-15', category: 'Azhudha River Camp', description: 'Daily Anna Prasadam, clean drinking water, resting shelter & first-aid at Anakkallu, Koruthodu (Nov 15 – Dec 26).' },
-      { id: 'f2', name: 'Makaravilakku Festival Seva', date: '2026-12-30', category: 'Peak Seva', description: 'Daily hot meals and drinking water stations serving Sabarimala walking yatris (Dec 30 – Jan 15).' },
+      { id: 'f1', name: 'Mandala Pooja Mahotsavam Seva Camp', date: '2026-11-15', category: 'Hyderabad', description: 'Mandala Pooja Mahotsavam Seva Camp at Hyderabad (Nov 15 – Dec 31).' },
+      { id: 'f2', name: 'Makaravilakku Festival Annadhanam', date: '2027-01-01', category: 'Azhudha River, Anakkallu', description: 'Makaravilakku Festival Annadhanam & drinking water stations serving Sabarimala yatris at Azhudha River, Anakkallu (Jan 1 – Jan 15).' },
       { id: 'f3', name: 'Monthly Camp Upkeep & Seva Coordination', date: '2026-12-06', category: 'Hyderabad & Kerala', description: 'Grain & provision preparation in Hyderabad, volunteer briefing, and heritage shrine deepam upkeep (1st Sunday monthly).' },
     ];
 
@@ -317,7 +317,7 @@
         (msg ? '<p class="sfui-sb-status" style="margin-bottom:16px;">' + esc(msg) + '</p>' : '') +
         '<div style="display:flex;gap:12px;flex-wrap:wrap;">' +
         '  <button type="button" class="sfui-sb-btn" id="sfui-rec-signin">Sign in with Google</button>' +
-        '  <a class="sfui-sb-btn sfui-sb-btn-dark" href="/admin/">Staff / Trustee Sign-In</a>' +
+        '  <a class="sfui-sb-btn sfui-sb-btn-dark" href="/admin/">Staff / Trustees Sign-In</a>' +
         '</div>';
       bodyBox.innerHTML = '';
       var btn = authBox.querySelector('#sfui-rec-signin');
