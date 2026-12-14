@@ -5781,7 +5781,7 @@ html, body { overflow-x: clip; }
   margin-bottom: 0 !important;
 }
 
-/* Core Seva Pillars folder water-morph slideshow stage */
+/* Core Seva Pillars folder slow viscous liquid pour stage */
 .sfui-pillar-stage {
   position: relative;
   display: block;
@@ -5805,16 +5805,6 @@ html, body { overflow-x: clip; }
 }
 .sfui-pillar-next.is-showing {
   opacity: 1;
-}
-.sfui-pillar-ripple {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 3;
-  opacity: 0;
-  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0) 42%, rgba(255, 255, 255, 0.34) 50%, rgba(197, 155, 73, 0.14) 55%, rgba(255, 255, 255, 0) 64%);
-  transform: scale(0.15);
-  will-change: transform, opacity;
 }
 
 /* Page 2 (Visitor services) asymmetric Bento showcase on white */

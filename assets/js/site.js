@@ -1015,7 +1015,7 @@
     });
   }
 
-  function ensureWaterMorphFilter(idx) {
+  function ensureLiquidPourFilter(idx) {
     var svgNS = 'http://www.w3.org/2000/svg';
     var defsHost = document.getElementById('sfui-water-morph-defs');
     if (!defsHost) {
@@ -1029,7 +1029,7 @@
       document.body.appendChild(defsHost);
     }
     var defs = defsHost.querySelector('defs');
-    var fid = 'sfui-water-morph-' + idx;
+    var fid = 'sfui-liquid-pour-' + idx;
     var existing = document.getElementById(fid);
     if (existing) {
       return {
@@ -1040,22 +1040,23 @@
     }
     var flt = document.createElementNS(svgNS, 'filter');
     flt.setAttribute('id', fid);
-    flt.setAttribute('x', '-12%');
-    flt.setAttribute('y', '-12%');
-    flt.setAttribute('width', '124%');
-    flt.setAttribute('height', '124%');
+    flt.setAttribute('x', '-10%');
+    flt.setAttribute('y', '-10%');
+    flt.setAttribute('width', '120%');
+    flt.setAttribute('height', '120%');
     flt.setAttribute('color-interpolation-filters', 'sRGB');
 
+    // Low-frequency organic turbulence creates smooth, thick viscous lobes (no choppy ripples)
     var turb = document.createElementNS(svgNS, 'feTurbulence');
     turb.setAttribute('type', 'fractalNoise');
-    turb.setAttribute('baseFrequency', '0.015 0.024');
-    turb.setAttribute('numOctaves', '2');
-    turb.setAttribute('seed', String((idx + 1) * 7));
-    turb.setAttribute('result', 'noise');
+    turb.setAttribute('baseFrequency', '0.007 0.011');
+    turb.setAttribute('numOctaves', '1');
+    turb.setAttribute('seed', String((idx + 1) * 11));
+    turb.setAttribute('result', 'viscousNoise');
 
     var disp = document.createElementNS(svgNS, 'feDisplacementMap');
     disp.setAttribute('in', 'SourceGraphic');
-    disp.setAttribute('in2', 'noise');
+    disp.setAttribute('in2', 'viscousNoise');
     disp.setAttribute('scale', '0');
     disp.setAttribute('xChannelSelector', 'R');
     disp.setAttribute('yChannelSelector', 'G');
@@ -1092,6 +1093,9 @@
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     link.classList.add('sfui-pillar-stage');
+    var oldRipple = link.querySelector('.sfui-pillar-ripple');
+    if (oldRipple) oldRipple.remove();
+
     var overlay = link.querySelector('.sfui-pillar-next');
     if (!overlay) {
       overlay = document.createElement('img');
@@ -1100,18 +1104,11 @@
       overlay.setAttribute('aria-hidden', 'true');
       link.appendChild(overlay);
     }
-    var ripple = link.querySelector('.sfui-pillar-ripple');
-    if (!ripple) {
-      ripple = document.createElement('span');
-      ripple.className = 'sfui-pillar-ripple';
-      ripple.setAttribute('aria-hidden', 'true');
-      link.appendChild(ripple);
-    }
     overlay.src = files[1 % files.length];
 
-    var water = ensureWaterMorphFilter(staggerIdx || 0);
+    var pour = ensureLiquidPourFilter(staggerIdx || 0);
     var morphing = false;
-    var morphDuration = 1150;
+    var morphDuration = 2150;
 
     function resetStage() {
       baseImg.style.filter = '';
@@ -1121,46 +1118,53 @@
       overlay.style.transform = '';
       overlay.style.clipPath = '';
       overlay.classList.remove('is-showing');
-      ripple.style.opacity = '0';
-      ripple.style.transform = 'scale(0.15)';
-      water.disp.setAttribute('scale', '0');
+      pour.disp.setAttribute('scale', '0');
     }
 
-    function runWaterMorph(nextIdx) {
+    function runLiquidPour(nextIdx) {
       morphing = true;
       var startTime = 0;
 
       function frame(ts) {
         if (!startTime) startTime = ts;
         var t = Math.min(1, (ts - startTime) / morphDuration);
-        // Smooth ease-in-out and fluid ripple bell curves
-        var easeOut = 1 - Math.pow(1 - t, 3);
+
+        // Thick slow viscous easing: slow heavy creep at start, smooth downward glide to settle
+        var ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
         var bell = Math.sin(Math.PI * t);
 
-        // Animate fluid water turbulence and displacement scale (0 -> 44 -> 0)
-        var fx = (0.015 + 0.012 * Math.sin(t * Math.PI * 2)).toFixed(4);
-        var fy = (0.024 + 0.013 * Math.cos(t * Math.PI * 1.5)).toFixed(4);
-        var scaleVal = (44 * bell).toFixed(2);
-        water.turb.setAttribute('baseFrequency', fx + ' ' + fy);
-        water.disp.setAttribute('scale', scaleVal);
+        // Low-frequency slow displacement gives thick pouring edge curvature
+        var fx = (0.0065 + 0.0025 * Math.sin(t * Math.PI)).toFixed(4);
+        var fy = (0.0095 + 0.003 * Math.cos(t * Math.PI)).toFixed(4);
+        var scaleVal = (26 * bell).toFixed(2);
+        pour.turb.setAttribute('baseFrequency', fx + ' ' + fy);
+        pour.disp.setAttribute('scale', scaleVal);
 
-        // Outgoing photo swells cleanly with liquid refraction
-        var baseBlur = (1.5 * bell).toFixed(2);
-        baseImg.style.filter = 'url(#' + water.id + ') blur(' + baseBlur + 'px)';
-        baseImg.style.transform = 'scale(' + (1 + 0.06 * easeOut).toFixed(4) + ')';
+        // Top-left -> bottom viscous pouring front:
+        // Left side leads downward under gravity while spreading smoothly across top toward bottom-right
+        var sweep = -18 + 158 * ease;
+        var points = ['0% 0%', '100% 0%'];
+        var steps = 10;
+        for (var s = steps; s >= 0; s--) {
+          var xr = s / steps; // 1.0 (right) -> 0.0 (left)
+          var xp = (xr * 100).toFixed(1);
+          // Slope tilts from bottom-left ahead to top-right trailing + thick smooth pour belly
+          var diag = sweep + (1 - xr) * 32 - xr * 24;
+          var dripLobe = 7 * Math.sin((1 - xr) * Math.PI * 1.4 + t * 2.2) * bell;
+          var yp = Math.max(-10, Math.min(122, diag + dripLobe)).toFixed(1);
+          points.push(xp + '% ' + yp + '%');
+        }
 
-        // Incoming photo expands as a fluid water-ripple morph + settles calmly
-        var clipPct = (6 + 132 * Math.pow(t, 0.88)).toFixed(1);
-        var inOpacity = Math.min(1, Math.pow(t, 0.68) * 1.38).toFixed(3);
-        var inScale = (1.075 - 0.075 * easeOut).toFixed(4);
-        overlay.style.opacity = inOpacity;
-        overlay.style.filter = 'url(#' + water.id + ')';
-        overlay.style.clipPath = 'circle(' + clipPct + '% at 50% 52%)';
-        overlay.style.transform = 'scale(' + inScale + ')';
+        // Underlying previous photo stays crisp/calm, subtly yielding downward
+        var baseBlur = (0.7 * bell).toFixed(2);
+        baseImg.style.filter = 'blur(' + baseBlur + 'px) brightness(' + (1 - 0.07 * ease).toFixed(3) + ')';
+        baseImg.style.transform = 'scale(' + (1 + 0.025 * ease).toFixed(4) + ')';
 
-        // Specular water crest shimmer ring expanding ahead of morph wave
-        ripple.style.opacity = (0.78 * Math.sin(Math.PI * Math.min(1, t * 1.08))).toFixed(3);
-        ripple.style.transform = 'scale(' + (0.18 + 2.35 * Math.pow(t, 0.88)).toFixed(3) + ')';
+        // Incoming thick liquid pours smoothly down from top-left (-10px -> 0)
+        overlay.style.opacity = Math.min(1, t * 4.5).toFixed(3);
+        overlay.style.filter = 'url(#' + pour.id + ')';
+        overlay.style.clipPath = 'polygon(' + points.join(', ') + ')';
+        overlay.style.transform = 'translateY(' + (-10 * (1 - ease)).toFixed(2) + 'px) scale(' + (1.035 - 0.035 * ease).toFixed(4) + ')';
 
         if (t < 1) {
           fig.dataset.sfuiPillarRaf = String(requestAnimationFrame(frame));
@@ -1181,16 +1185,16 @@
       var nextSrc = files[nextIdx];
       overlay.src = nextSrc;
       if (typeof overlay.decode === 'function') {
-        overlay.decode().then(function () { runWaterMorph(nextIdx); }).catch(function () { runWaterMorph(nextIdx); });
+        overlay.decode().then(function () { runLiquidPour(nextIdx); }).catch(function () { runLiquidPour(nextIdx); });
       } else {
-        runWaterMorph(nextIdx);
+        runLiquidPour(nextIdx);
       }
     }
 
     setTimeout(function () {
-      var id = setInterval(step, 3400);
+      var id = setInterval(step, 4600);
       fig.dataset.sfuiPillarTimer = String(id);
-    }, staggerIdx * 450);
+    }, staggerIdx * 550);
   }
 
   function refreshDynamicFolders() {
