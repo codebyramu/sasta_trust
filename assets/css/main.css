@@ -1,6 +1,8 @@
 /* Default Sasta Trust Final Layout & UI Stylesheet
    Mint/Teal/Amber Default + 1920px/1366px Full-Screen Responsive Scaling + Alive Cursor & Motion Effects */
 :root {
+  --font-display: 'Libre Baskerville', var(--font-display);
+  --font-body: 'Source Sans 3', 'Niramit', -apple-system, BlinkMacSystemFont, sans-serif;
   --sfui-mint: #ffffff;
   --sfui-cream: #faf6ee;
   --sfui-cream-soft: #fcf9f2;
@@ -241,9 +243,9 @@ body,
   background: transparent !important;
 }
 .elementor-element-5495055 .elementor-image-box-title {
-  font-family: Georgia, 'Libre Baskerville', serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(20px, 1.4vw, 24px) !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   color: #180203 !important;
   margin: 0 0 10px !important;
   line-height: 1.25 !important;
@@ -408,7 +410,7 @@ body,
   position: relative;
   width: 100%;
   box-sizing: border-box;
-  font-family: 'Montserrat', 'Inter', Arial, sans-serif;
+  font-family: var(--font-body);
 }
 .sfui-band *, .sfui-band *::before, .sfui-band *::after {
   box-sizing: border-box;
@@ -465,7 +467,7 @@ body,
 }
 .sfui-form-card h3 {
   margin: 0;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   color: #212b48;
   font-size: 21px;
 }
@@ -483,7 +485,7 @@ body,
   display: flex;
   flex-direction: column;
   gap: 5px;
-  font: 700 12.5px/1.3 Montserrat, Arial, sans-serif;
+  font: 700 12.5px/1.3 var(--font-body);
   color: #212b48;
 }
 .sfui-form-2col {
@@ -499,7 +501,7 @@ body,
   padding: 9px 11px;
   border: 1.5px solid #cbd5e1;
   border-radius: 8px;
-  font: 500 13.5px/1.4 Montserrat, Arial, sans-serif;
+  font: 500 13.5px/1.4 var(--font-body);
   color: #1e293b;
   background: #f8fafc;
 }
@@ -565,7 +567,7 @@ body,
   color: #ffffff;
 }
 .sfui-hero-content h1 {
-  font-family: Georgia, 'Libre Baskerville', serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(40px, 4.5vw, 66px) !important;
   font-weight: 700 !important;
   line-height: 1.18 !important;
@@ -729,8 +731,8 @@ body,
   background: linear-gradient(135deg, #ffd466 0%, #f0b429 100%);
   color: #161e34 !important;
   border: 2px solid #ffffff;
-  font-family: Montserrat, Arial, sans-serif;
-  font-weight: 800;
+  font-family: var(--font-body);
+  font-weight: 700;
   font-size: 15px;
   letter-spacing: 0.02em;
   text-decoration: none !important;
@@ -762,7 +764,7 @@ body,
   color: #232c47;
   border: 1px solid var(--sfui-cream-border);
   font-size: clamp(11px, 0.85vw, 13.5px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   padding: 6px 14px;
@@ -770,9 +772,9 @@ body,
   margin-bottom: 12px;
 }
 .sfui-anna-heading {
-  font-family: Georgia, serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(36px, 3.8vw, 56px) !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   color: #ea6100 !important;
   letter-spacing: 0.02em;
   margin: 0 0 12px !important;
@@ -983,7 +985,7 @@ body,
 .sfui-orbit-sec h2,
 .sfui-circles-sec h2,
 .sfui-units-sec h2 {
-  font-family: Georgia, 'Libre Baskerville', serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(36px, 2.9vw, 52px) !important;
   font-weight: 700 !important;
   color: #1c1917 !important;
@@ -1073,7 +1075,7 @@ body,
   background: var(--sfui-dark-btn);
   color: #ffffff !important;
   font-size: clamp(14.5px, 1.1vw, 17px);
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.05em;
   padding: clamp(14px, 1.1vw, 18px) clamp(32px, 2.5vw, 42px);
   border-radius: 8px;
@@ -1104,7 +1106,7 @@ body,
   opacity: 0;
   transform: translateY(6px) scale(0.96);
   transition: opacity 0.16s ease, transform 0.16s ease;
-  font-family: 'Montserrat', 'Inter', Arial, sans-serif;
+  font-family: var(--font-body);
   text-align: left;
 }
 .sfui-cursor-tooltip.is-visible {
@@ -1114,7 +1116,7 @@ body,
 .sfui-tip-title {
   display: block;
   font-size: 13.5px;
-  font-weight: 800;
+  font-weight: 700;
   color: #323e62;
   margin-bottom: 5px;
 }
@@ -1203,7 +1205,7 @@ body,
 .sfui-circle-tag {
   display: inline-block;
   font-size: 10.5px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   color: #323e62 !important;
   background: #efe6d3 !important;
@@ -1213,9 +1215,9 @@ body,
   margin-bottom: 10px;
 }
 .sfui-circle-item strong {
-  font-family: Georgia, 'Libre Baskerville', serif;
+  font-family: var(--font-display);
   font-size: clamp(17.5px, 1.28vw, 21px) !important;
-  font-weight: 800;
+  font-weight: 700;
   color: #180203 !important;
   margin-bottom: 7px;
   line-height: 1.25;
@@ -1237,7 +1239,7 @@ body,
   padding-top: 11px;
   border-top: 1px solid #e4dcc8;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   color: #323e62 !important;
   letter-spacing: 0.02em;
   display: flex;
@@ -1277,7 +1279,7 @@ body,
   margin: 0 auto;
 }
 .sfui-impact-inner h2 {
-  font-family: Georgia, serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(36px, 2.8vw, 48px) !important;
   color: #ffffff !important;
   margin: 0 0 8px !important;
@@ -1302,7 +1304,7 @@ body,
   background: rgba(255, 255, 255, 0.08);
 }
 .sfui-stat-num {
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(40px, 3.2vw, 54px);
   font-weight: 700;
   color: #ffffff;
@@ -1310,7 +1312,7 @@ body,
 }
 .sfui-stat-lbl {
   font-size: clamp(13.5px, 1.05vw, 16px);
-  font-weight: 800;
+  font-weight: 700;
   color: #facc15;
   letter-spacing: 0.05em;
   margin-bottom: 3px;
@@ -1336,7 +1338,7 @@ body,
 .sfui-forest-cta h3 {
   position: relative;
   z-index: 2;
-  font-family: Georgia, serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(28px, 2.3vw, 40px) !important;
   color: #ffffff !important;
   max-width: 880px;
@@ -1382,7 +1384,7 @@ body,
   gap: 12px;
 }
 .sfui-col-title h3 {
-  font-family: Georgia, serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(30px, 2.3vw, 42px) !important;
   color: #18181b !important;
   margin: 0 !important;
@@ -1394,7 +1396,7 @@ body,
   background: var(--sfui-teal);
   color: #ffffff !important;
   font-size: clamp(13px, 0.95vw, 15px);
-  font-weight: 800;
+  font-weight: 700;
   padding: clamp(9px, 0.72vw, 11px) clamp(18px, 1.35vw, 24px);
   border-radius: 8px;
   text-decoration: none !important;
@@ -1465,7 +1467,7 @@ body,
   color: #ffffff !important;
   border-radius: 12px;
   font-size: clamp(13px, 1vw, 16px) !important;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.28;
   display: flex;
   flex-direction: column;
@@ -1515,7 +1517,7 @@ body,
 .sfui-unit-tag {
   display: inline-block;
   font-size: 10.5px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #098274;
@@ -1618,7 +1620,7 @@ body,
   padding: 52px 24px 44px;
 }
 .sfui-trustees-banner h2 {
-  font-family: Georgia, 'Libre Baskerville', serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(36px, 2.8vw, 46px) !important;
   color: #ffffff !important;
   margin: 0 0 8px !important;
@@ -1650,14 +1652,14 @@ body,
 .sfui-founder-banner-box small {
   display: block;
   font-size: 13px;
-  font-weight: 800;
+  font-weight: 700;
   color: #323e62;
   letter-spacing: 0.06em;
   margin-bottom: 6px;
 }
 .sfui-founder-banner-box strong {
   display: block;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(24px, 1.9vw, 32px);
   color: #1f2430;
   margin-bottom: 6px;
@@ -1667,7 +1669,7 @@ body,
   color: #57534e;
 }
 .sfui-trustees-subhead {
-  font-family: Montserrat, Arial, sans-serif !important;
+  font-family: var(--font-body) !important;
   font-size: clamp(22px, 1.85vw, 28px) !important;
   font-weight: 500 !important;
   letter-spacing: 0.08em;
@@ -1698,14 +1700,14 @@ body,
 .sfui-trustee-box small {
   display: block;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   color: #323e62;
   letter-spacing: 0.05em;
   margin-bottom: 6px;
 }
 .sfui-trustee-box strong {
   display: block;
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: clamp(19px, 1.4vw, 23px);
   color: #1c1917;
   margin-bottom: 6px;
@@ -2084,7 +2086,7 @@ body,
   border: 1px solid rgba(12, 161, 144, 0.3);
   color: #180203;
   font-size: 13.5px;
-  font-weight: 800;
+  font-weight: 700;
   text-align: center;
   opacity: 0;
   transform: translateY(8px);
@@ -2270,7 +2272,7 @@ html.sfui-gm-lock body {
   display: inline-block;
   align-self: flex-start;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: #323e62;
@@ -2281,9 +2283,9 @@ html.sfui-gm-lock body {
   margin-bottom: 12px;
 }
 .sfui-gm-title {
-  font-family: Georgia, 'Libre Baskerville', serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(22px, 2vw, 30px) !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   color: #180203 !important;
   margin: 0 0 12px !important;
   line-height: 1.24 !important;
@@ -2569,7 +2571,7 @@ html.sfui-gm-lock body {
   max-width: 1180px;
   margin: 0 auto;
   padding: 44px 20px 64px;
-  font-family: 'Montserrat', 'Inter', Arial, sans-serif;
+  font-family: var(--font-body);
 }
 .sfui-sb-toolbar {
   display: flex;
@@ -2875,14 +2877,14 @@ html.sfui-gm-lock body {
 }
 .visitor-services__eyebrow {
   color: #323e62;
-  font: 700 11px/1.4 Montserrat, Arial, sans-serif;
+  font: 700 11px/1.4 var(--font-body);
   letter-spacing: .14em;
   text-transform: uppercase;
   margin: 0 0 8px;
 }
 .visitor-services h2,
 .visitor-services h3 {
-  font-family: Georgia, serif !important;
+  font-family: var(--font-display) !important;
   color: #261c16 !important;
   letter-spacing: -.025em;
 }
@@ -2894,7 +2896,7 @@ html.sfui-gm-lock body {
 .visitor-services__all,
 .visitor-services__panel-head a {
   color: #232c47;
-  font: 700 13px/1.4 Montserrat, Arial, sans-serif;
+  font: 700 13px/1.4 var(--font-body);
   text-decoration: none !important;
   white-space: nowrap;
 }
@@ -2915,7 +2917,7 @@ html.sfui-gm-lock body {
   color: #574638;
   background: #fff;
   padding: 5px 12px;
-  font: 600 11px/1.35 Montserrat, Arial, sans-serif;
+  font: 600 11px/1.35 var(--font-body);
   text-decoration: none !important;
 }
 .visitor-services__facts a:hover { border-color: #323e62; color: #232c47; }
@@ -2950,7 +2952,7 @@ html.sfui-gm-lock body {
   border-radius: 7px;
   color: #323e62;
   background: #f2ebe1;
-  font: 700 19px/1 Georgia, serif;
+  font: 700 19px/1 var(--font-display);
   margin-bottom: 13px;
 }
 .visitor-services__card h3 {
@@ -2960,7 +2962,7 @@ html.sfui-gm-lock body {
 }
 .visitor-services__card p {
   color: #665d54;
-  font: 400 13px/1.6 Montserrat, Arial, sans-serif;
+  font: 400 13px/1.6 var(--font-body);
   margin: 0 0 18px;
 }
 .visitor-services__card-link {
@@ -2971,7 +2973,7 @@ html.sfui-gm-lock body {
   padding: 12px 0;
   margin-top: auto;
   color: #232c47;
-  font: 700 12px/1.4 Montserrat, Arial, sans-serif;
+  font: 700 12px/1.4 var(--font-body);
 }
 .visitor-services__lower {
   display: grid;
@@ -3024,25 +3026,25 @@ html.sfui-gm-lock body {
   background: #f2ebe1;
   color: #232c47;
   text-align: center;
-  font: 800 10px/1.35 Montserrat, Arial, sans-serif;
+  font: 700 10px/1.35 var(--font-body);
 }
 .visitor-services__event small,
 .visitor-services__event strong,
 .visitor-services__event em { display: block; }
 .visitor-services__event small {
   color: #323e62;
-  font: 700 10px/1.35 Montserrat, Arial, sans-serif;
+  font: 700 10px/1.35 var(--font-body);
   text-transform: uppercase;
   letter-spacing: .04em;
 }
 .visitor-services__event strong {
   color: #2b211b;
-  font: 700 13px/1.35 Montserrat, Arial, sans-serif;
+  font: 700 13px/1.35 var(--font-body);
   margin: 2px 0;
 }
 .visitor-services__event em {
   color: #6b6259;
-  font: 400 11px/1.45 Montserrat, Arial, sans-serif;
+  font: 400 11px/1.45 var(--font-body);
 }
 /* Replace the remaining teal Reach styling and maroon pillar backdrop. */
 .elementor-element-3856d59 .elementor-widget-container > div > div {
@@ -3361,7 +3363,7 @@ html, body { overflow-x: clip; }
   max-width: 900px;
   margin: 0 auto 10px !important;
   color: #fff !important;
-  font-family: Georgia, 'Libre Baskerville', serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(36px, 3.4vw, 54px) !important;
   line-height: 1.12 !important;
   letter-spacing: -.025em;
@@ -3568,13 +3570,13 @@ html, body { overflow-x: clip; }
   display: block;
   margin-bottom: 9px;
   color: #323e62;
-  font: 700 11px/1.4 Montserrat, Arial, sans-serif;
+  font: 700 11px/1.4 var(--font-body);
   letter-spacing: .14em;
   text-transform: uppercase;
 }
 .sasta-context h2 {
   color: #2b211b !important;
-  font-family: Georgia, 'Libre Baskerville', serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(30px, 2.8vw, 40px) !important;
   line-height: 1.16 !important;
   margin: 0 0 12px !important;
@@ -3598,7 +3600,7 @@ html, body { overflow-x: clip; }
 }
 .sasta-context__card h3 {
   color: #30241b !important;
-  font: 700 clamp(20px, 1.5vw, 23px)/1.2 Georgia, 'Libre Baskerville', serif !important;
+  font: 700 clamp(20px, 1.5vw, 23px)/1.2 var(--font-display) !important;
   margin: 0 0 10px !important;
 }
 .sasta-context__card p {
@@ -3610,7 +3612,7 @@ html, body { overflow-x: clip; }
   width: fit-content;
   margin-top: auto;
   color: #323e62 !important;
-  font: 700 13px/1.4 Montserrat, Arial, sans-serif;
+  font: 700 13px/1.4 var(--font-body);
   text-decoration: none !important;
   border-bottom: 1px solid #c9a77f;
   padding-bottom: 3px;
@@ -3623,7 +3625,7 @@ html, body { overflow-x: clip; }
   background: #f8f4ed;
   padding: 21px 24px 23px;
 }
-.sasta-context__place strong { display: block; color: #30241b; font: 700 21px/1.3 Georgia, serif; margin-bottom: 5px; }
+.sasta-context__place strong { display: block; color: #30241b; font: 700 21px/1.3 var(--font-display); margin-bottom: 5px; }
 .sasta-context__place p { color: #584b3e; font: 400 15px/1.55 Niramit, Arial, sans-serif; margin: 0; }
 .sasta-context__place a { color: #323e62 !important; text-decoration: underline; text-underline-offset: 3px; }
 .sasta-context__note {
@@ -3954,7 +3956,7 @@ html, body { overflow-x: clip; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: Georgia, 'Libre Baskerville', serif !important;
+  font-family: var(--font-display) !important;
   font-size: 16.5px !important;
   font-weight: 700 !important;
   text-transform: none !important;
@@ -3985,7 +3987,7 @@ html, body { overflow-x: clip; }
 }
 .sfui-hero-events__head a {
   color: #323e62 !important;
-  font: 700 11.5px/1.3 Montserrat, Arial, sans-serif;
+  font: 700 11.5px/1.3 var(--font-body);
   text-decoration: none !important;
   white-space: nowrap;
 }
@@ -4053,7 +4055,7 @@ html, body { overflow-x: clip; }
   background: #323e62;
   color: #fffdf9;
   text-align: center;
-  font: 800 9.5px/1.28 Montserrat, Arial, sans-serif;
+  font: 700 9.5px/1.28 var(--font-body);
   letter-spacing: 0.02em;
 }
 .sfui-hero-ev__body {
@@ -4066,13 +4068,13 @@ html, body { overflow-x: clip; }
 }
 .sfui-hero-ev__body small {
   color: #323e62;
-  font: 800 9.5px/1.25 Montserrat, Arial, sans-serif;
+  font: 700 9.5px/1.25 var(--font-body);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 .sfui-hero-ev__body strong {
   color: #261c16;
-  font: 700 12.5px/1.3 Montserrat, Arial, sans-serif;
+  font: 700 12.5px/1.3 var(--font-body);
   margin: 1px 0 2px;
   white-space: nowrap;
   overflow: hidden;
@@ -4080,7 +4082,7 @@ html, body { overflow-x: clip; }
 }
 .sfui-hero-ev__body em {
   color: #5c5044;
-  font: 400 11px/1.35 Montserrat, Arial, sans-serif;
+  font: 400 11px/1.35 var(--font-body);
   font-style: normal;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -4188,13 +4190,13 @@ html, body { overflow-x: clip; }
 }
 .visitor-services__eyebrow {
   color: #323e62;
-  font: 700 11.5px/1.4 Montserrat, Arial, sans-serif;
+  font: 700 11.5px/1.4 var(--font-body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   margin: 0 0 6px;
 }
 .visitor-services h2 {
-  font-family: Georgia, 'Libre Baskerville', serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(32px, 2.8vw, 44px) !important;
   color: #261c16 !important;
   line-height: 1.1 !important;
@@ -4215,7 +4217,7 @@ html, body { overflow-x: clip; }
   border: 1px solid #323e62;
   border-radius: 7px;
   padding: 10px 16px;
-  font: 700 12.5px/1.3 Montserrat, Arial, sans-serif;
+  font: 700 12.5px/1.3 var(--font-body);
   text-decoration: none !important;
   white-space: nowrap;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
@@ -4257,7 +4259,7 @@ html, body { overflow-x: clip; }
   border-radius: 0;
   color: #4c3927;
   padding: 4px 14px;
-  font: 600 12.5px/1.35 Montserrat, Arial, sans-serif;
+  font: 600 12.5px/1.35 var(--font-body);
   text-decoration: none !important;
   position: relative;
 }
@@ -4371,7 +4373,7 @@ html, body { overflow-x: clip; }
   border: 1px solid rgba(197, 155, 73, 0.5);
   border-radius: 999px;
   padding: 4px 11px;
-  font: 800 10px/1.2 Montserrat, Arial, sans-serif;
+  font: 700 10px/1.2 var(--font-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   box-shadow: 0 2px 8px rgba(24, 15, 10, 0.12);
@@ -4383,7 +4385,7 @@ html, body { overflow-x: clip; }
   padding: 18px 20px 18px;
 }
 .visitor-services__card h3 {
-  font-family: Georgia, 'Libre Baskerville', serif !important;
+  font-family: var(--font-display) !important;
   font-size: 20.5px;
   color: #261c16;
   margin: 0 0 8px;
@@ -4391,7 +4393,7 @@ html, body { overflow-x: clip; }
 }
 .visitor-services__card p {
   color: #5a4e42;
-  font: 400 13.5px/1.55 Montserrat, Arial, sans-serif;
+  font: 400 13.5px/1.55 var(--font-body);
   margin: 0 0 16px;
   max-width: none;
 }
@@ -4414,7 +4416,7 @@ html, body { overflow-x: clip; }
   border-radius: 7px;
   padding: 8px 14px;
   margin-top: 0;
-  font: 700 12.5px/1.3 Montserrat, Arial, sans-serif;
+  font: 700 12.5px/1.3 var(--font-body);
   text-decoration: none !important;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }
@@ -4431,7 +4433,7 @@ html, body { overflow-x: clip; }
   border: 1px solid #d9c7ad;
   border-radius: 7px;
   padding: 8px 12px;
-  font: 700 12px/1.3 Montserrat, Arial, sans-serif;
+  font: 700 12px/1.3 var(--font-body);
   text-decoration: none !important;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
@@ -4454,14 +4456,14 @@ html, body { overflow-x: clip; }
   margin-bottom: 14px;
 }
 .visitor-services__units-head h3 {
-  font-family: Georgia, 'Libre Baskerville', serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(19px, 1.5vw, 23px) !important;
   color: #261c16 !important;
   margin: 0 !important;
 }
 .visitor-services__units-head p {
   color: #5f5042;
-  font: 500 13px/1.45 Montserrat, Arial, sans-serif;
+  font: 500 13px/1.45 var(--font-body);
   margin: 0;
 }
 .visitor-services__units-grid {
@@ -4593,7 +4595,7 @@ html, body { overflow-x: clip; }
 }
 .sfui-pillars-eyebrow {
   color: #323e62;
-  font: 700 11.5px/1.4 Montserrat, Arial, sans-serif;
+  font: 700 11.5px/1.4 var(--font-body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -4606,7 +4608,7 @@ html, body { overflow-x: clip; }
   border: 1px solid #323e62 !important;
   border-radius: 6px;
   padding: 10px 18px;
-  font: 700 13px/1.2 Montserrat, Arial, sans-serif;
+  font: 700 13px/1.2 var(--font-body);
   text-decoration: none !important;
   cursor: pointer;
   white-space: nowrap;
@@ -4776,20 +4778,20 @@ html, body { overflow-x: clip; }
 .sfui-initiatives-showcase__eyebrow {
   display: inline-block;
   color: #323e62;
-  font: 700 11.5px/1.4 Montserrat, Arial, sans-serif;
+  font: 700 11.5px/1.4 var(--font-body);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   margin-bottom: 8px;
 }
 .sfui-initiatives-showcase__head h1 {
-  font-family: Georgia, 'Libre Baskerville', serif !important;
+  font-family: var(--font-display) !important;
   font-size: clamp(34px, 3.2vw, 50px) !important;
   line-height: 1.15 !important;
   color: #2b211b !important;
   margin: 0 0 12px !important;
 }
 .sfui-initiatives-showcase__head p {
-  font: 400 clamp(15px, 1.15vw, 18px)/1.6 Montserrat, Arial, sans-serif;
+  font: 400 clamp(15px, 1.15vw, 18px)/1.6 var(--font-body);
   color: #584b3e;
   margin: 0 0 16px;
 }
@@ -5986,7 +5988,7 @@ html, body { overflow-x: clip; }
   background: #f8f4ed;
   color: #26304d !important;
   border: 1px solid #d5c6ae !important;
-  font: 700 12px/1.2 Montserrat, Arial, sans-serif;
+  font: 700 12px/1.2 var(--font-body);
   text-decoration: none !important;
 }
 .visitor-services__card-sub:hover {
@@ -6025,7 +6027,7 @@ html, body { overflow-x: clip; }
   margin-bottom: 10px;
   padding: 4px 11px;
   border-radius: 999px;
-  font: 700 10px/1.2 Montserrat, Arial, sans-serif;
+  font: 700 10px/1.2 var(--font-body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: rgba(197, 155, 73, 0.18) !important;
@@ -6051,7 +6053,7 @@ html, body { overflow-x: clip; }
 }
 .visitor-services__card--spotlight .visitor-services__qr-caption {
   margin: 8px 0 0 !important;
-  font: 600 11.5px/1.3 Montserrat, Arial, sans-serif !important;
+  font: 600 11.5px/1.3 var(--font-body) !important;
   letter-spacing: 0.04em !important;
   color: rgba(255, 250, 240, 0.92) !important;
 }
@@ -6077,7 +6079,7 @@ html, body { overflow-x: clip; }
   border-radius: 10px;
   background: rgba(13, 19, 36, 0.35);
   border: 1px solid rgba(197, 155, 73, 0.28);
-  font: 600 11.5px/1.45 Montserrat, Arial, sans-serif;
+  font: 600 11.5px/1.45 var(--font-body);
   color: #f3dfb5;
 }
 .visitor-services__trust-seal a {
@@ -6096,7 +6098,7 @@ html, body { overflow-x: clip; }
   justify-content: center;
   background: linear-gradient(135deg, #d2aa58 0%, #c19239 100%) !important;
   color: #19223a !important;
-  font-weight: 800 !important;
+  font-weight: 700 !important;
   border: 0 !important;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
 }
@@ -6171,7 +6173,7 @@ html, body { overflow-x: clip; }
   background: #faf0da !important;
   border: 1px solid #c59b49 !important;
   color: #212a46 !important;
-  font: 700 11px/1.2 Montserrat, Arial, sans-serif;
+  font: 700 11px/1.2 var(--font-body);
   text-decoration: none !important;
   white-space: nowrap;
 }
@@ -6240,19 +6242,19 @@ html, body { overflow-x: clip; }
   background: #ece3d2;
   color: #26304d;
   border: 1px solid rgba(197, 155, 73, 0.45);
-  font: 700 9.5px/1.3 Montserrat, Arial, sans-serif;
+  font: 700 9.5px/1.3 var(--font-body);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 :where(#visitor-services) .visitor-services__unit strong {
   display: block;
-  font: 700 13.5px/1.25 Georgia, serif;
+  font: 700 13.5px/1.25 var(--font-display);
   color: #212a46;
   margin-bottom: 3px;
 }
 :where(#visitor-services) .visitor-services__unit span:not(.sfui-unit-tag) {
   display: block;
-  font: 500 11.5px/1.38 Montserrat, Arial, sans-serif;
+  font: 500 11.5px/1.38 var(--font-body);
   color: #5f5245;
 }
 :where(#visitor-services) .visitor-services__unit:last-child {
@@ -6724,33 +6726,29 @@ html, body { overflow-x: clip; }
 .elementor-element-5495055 .elementor-column > .elementor-widget-wrap {
   padding: 15px !important;
   border-radius: 18px !important;
-  border: 1.5px solid rgba(197, 155, 73, 0.55) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.24) !important;
   background-image: none !important;
-  box-shadow: 0 18px 40px rgba(17, 23, 39, 0.24) !important;
+  box-shadow: 0 18px 40px rgba(17, 23, 39, 0.28) !important;
 }
 .elementor-element-5495055 .elementor-column:hover > .elementor-widget-wrap {
   border-color: #d8b15e !important;
-  box-shadow: 0 24px 50px rgba(17, 23, 39, 0.34) !important;
+  box-shadow: 0 24px 50px rgba(17, 23, 39, 0.36) !important;
 }
-/* 1 & 3: Website Royal Slate Blue & Deep Midnight Navy (light typography, gold CTA) */
 .elementor-element-5495055 .elementor-column:nth-child(1) > .elementor-widget-wrap {
-  background-color: #323e62 !important;
+  background-color: #0f5c54 !important;
+}
+.elementor-element-5495055 .elementor-column:nth-child(2) > .elementor-widget-wrap {
+  background-color: #944425 !important;
 }
 .elementor-element-5495055 .elementor-column:nth-child(3) > .elementor-widget-wrap {
-  background-color: #1a2238 !important;
-}
-/* 2 & 4: Website Ivory Cream & Warm Gold-Sand (deep navy typography, navy CTA) */
-.elementor-element-5495055 .elementor-column:nth-child(2) > .elementor-widget-wrap {
-  background-color: #f4ead4 !important;
-  border-color: #c59b49 !important;
+  background-color: #364673 !important;
 }
 .elementor-element-5495055 .elementor-column:nth-child(4) > .elementor-widget-wrap {
-  background-color: #e8d3a7 !important;
-  border-color: #b88b35 !important;
+  background-color: #8d6119 !important;
 }
 .elementor-element-5495055 .elementor-image-box-img {
   border-radius: 12px !important;
-  border: 1px solid rgba(197, 155, 73, 0.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
 }
 .elementor-element-5495055 .elementor-image-box-img img {
   height: clamp(220px, 16.5vw, 275px) !important;
@@ -6765,7 +6763,7 @@ html, body { overflow-x: clip; }
   margin-bottom: 12px !important;
 }
 .elementor-element-5495055 .elementor-image-box-description {
-  color: rgba(255, 250, 242, 0.92) !important;
+  color: rgba(255, 250, 242, 0.94) !important;
   font-size: clamp(15px, 1.05vw, 17px) !important;
   line-height: 1.58 !important;
   margin-bottom: 22px !important;
@@ -6782,26 +6780,6 @@ html, body { overflow-x: clip; }
   background: linear-gradient(135deg, #efd085 0%, #d2aa58 100%) !important;
   color: #12192c !important;
 }
-/* Contrast pairing on Cream & Gold-Sand cards (2 & 4) */
-.elementor-element-5495055 .elementor-column:nth-child(2) .elementor-image-box-title,
-.elementor-element-5495055 .elementor-column:nth-child(4) .elementor-image-box-title {
-  color: #1b233a !important;
-}
-.elementor-element-5495055 .elementor-column:nth-child(2) .elementor-image-box-description,
-.elementor-element-5495055 .elementor-column:nth-child(4) .elementor-image-box-description {
-  color: #2f2821 !important;
-}
-.elementor-element-5495055 .elementor-column:nth-child(2) .sfui-card-btn,
-.elementor-element-5495055 .elementor-column:nth-child(4) .sfui-card-btn {
-  background: #232c47 !important;
-  background-image: none !important;
-  color: #ffffff !important;
-}
-.elementor-element-5495055 .elementor-column:nth-child(2) .sfui-card-btn:hover,
-.elementor-element-5495055 .elementor-column:nth-child(4) .sfui-card-btn:hover {
-  background: #1a2238 !important;
-  color: #ffffff !important;
-}
 
 /* Mobile-ONLY Core Seva Pillars Vertical Card Redesign on Website Blue (#26304d) Backdrop */
 @media (max-width: 767px) {
@@ -6814,7 +6792,7 @@ html, body { overflow-x: clip; }
   }
   .elementor-element-c7e80b5::before {
     display: block !important;
-    height: 245px !important;
+    height: 285px !important;
     background: #f8f4ed !important;
     border-bottom: 1.5px solid #d4c2ad !important;
     border-radius: 0 0 36% 36% / 0 0 34px 34px !important;
@@ -6893,9 +6871,7 @@ html, body { overflow-x: clip; }
     max-width: 34ch !important;
     text-align: center !important;
   }
-  .elementor-element-5495055 .sfui-card-btn,
-  .elementor-element-5495055 .elementor-column:nth-child(2) .sfui-card-btn,
-  .elementor-element-5495055 .elementor-column:nth-child(4) .sfui-card-btn {
+  .elementor-element-5495055 .sfui-card-btn {
     background: transparent !important;
     background-image: none !important;
     border: 0 !important;
@@ -6918,8 +6894,554 @@ html, body { overflow-x: clip; }
     text-decoration: underline;
     text-underline-offset: 3px;
   }
-  .elementor-element-5495055 .elementor-column:nth-child(2) .sfui-card-btn::after,
-  .elementor-element-5495055 .elementor-column:nth-child(4) .sfui-card-btn::after {
-    color: #1b233a !important;
+}
+
+
+/* ==========================================================================
+   Impeccable Typographic & Layout System Refinement (Colors Preserved)
+   ========================================================================== */
+
+/* Selection, Focus Rings & Typographic Browser Surfaces */
+::selection {
+  background: rgba(197, 155, 73, 0.28);
+  color: #180203;
+}
+:focus-visible {
+  outline: 2.5px solid #c59b49 !important;
+  outline-offset: 2px !important;
+}
+a {
+  text-underline-offset: 3px;
+  text-decoration-thickness: from-font;
+}
+
+/* Unified Font Family Baseline (Replacing Niramit / Montserrat Mix) */
+body,
+.elementor-400,
+.elementor-kit-6,
+.elementor-widget-text-editor,
+.elementor-widget-button .elementor-button,
+.elementor-nav-menu a,
+.sasta-sub-wrap,
+.sfui-band,
+.visitor-services {
+  font-family: var(--font-body) !important;
+}
+body {
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display Hierarchy & Optical Balance */
+h1, h2, h3,
+.elementor-heading-title,
+.sfui-hero-content h1,
+.visitor-services h2,
+.visitor-services__card h3,
+.visitor-services__units-head h3,
+.elementor-element-60adb4b .elementor-heading-title,
+.elementor-element-5495055 .elementor-image-box-title,
+.sfui-anna-heading,
+.sfui-orbit-sec h2,
+.sfui-impact-inner h2,
+.sfui-forest-cta h3,
+.elementor-element-a0a8889 .elementor-heading-title,
+.sfui-trustees-banner h2,
+.sasta-band-head h1,
+.sasta-context h2,
+.sasta-context__card h3,
+.sfui-initiatives-showcase__head h1,
+.sfui-stat-num {
+  font-family: var(--font-display) !important;
+  text-wrap: balance;
+}
+
+p,
+li,
+.elementor-image-box-description,
+.sasta-context__lead,
+.sasta-context__card p,
+.sfui-anna-desc,
+.sfui-impact-inner > p {
+  text-wrap: pretty;
+}
+
+/* Comfortable Prose Measures (45ch-68ch) & Refined Heading Tracking */
+.sfui-hero-content h1 {
+  letter-spacing: -0.02em !important;
+  line-height: 1.12 !important;
+  max-width: 22ch;
+  margin-inline: auto;
+}
+.visitor-services h2,
+.sfui-anna-heading,
+.sfui-impact-inner h2,
+.sfui-orbit-sec h2,
+.elementor-element-a0a8889 .elementor-heading-title,
+.sfui-trustees-banner h2 {
+  letter-spacing: -0.015em !important;
+  line-height: 1.16 !important;
+}
+.sasta-band-head h1,
+.sfui-initiatives-showcase__head h1 {
+  letter-spacing: -0.018em !important;
+  line-height: 1.14 !important;
+  max-width: 26ch;
+}
+.elementor-element-60adb4b .elementor-heading-title {
+  max-width: 44ch !important;
+  margin-inline: auto !important;
+  line-height: 1.28 !important;
+  letter-spacing: -0.012em !important;
+}
+.elementor-element-8eaa7fc p {
+  max-width: 62ch;
+  font-size: clamp(16px, 1.12vw, 18.5px) !important;
+  line-height: 1.72 !important;
+}
+.elementor-element-959bb56 .elementor-heading-title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(18px, 1.35vw, 22px) !important;
+  line-height: 1.55 !important;
+  letter-spacing: -0.005em !important;
+  max-width: 56ch;
+}
+.sasta-context__lead,
+.sfui-anna-desc,
+.sfui-impact-inner > p {
+  max-width: 62ch !important;
+  font-size: clamp(16px, 1.1vw, 18px) !important;
+  line-height: 1.66 !important;
+}
+
+/* Tabular Numerals for Metrics, Dates, Phone & Registry IDs */
+.sfui-stat-num,
+.sfui-hero-ev__date,
+.visitor-services__trust-seal,
+.visitor-services__fact-schedule,
+.sfui-founder-banner-box,
+.sfui-founder-tel,
+.sfui-trustee-box {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Light-on-Dark Perceptual Compensation (Slightly Higher Leading + Tracking) */
+.visitor-services__card--spotlight p,
+.visitor-services__trust-seal span,
+.elementor-element-5495055 .elementor-image-box-description,
+.sfui-impact-inner > p,
+.sfui-stat-sub,
+.sfui-trustees-banner p,
+.elementor-element-635a342 p,
+.elementor-element-635a342 a {
+  letter-spacing: 0.008em;
+  line-height: 1.62;
+}
+
+/* Minimum Legible UI & Body Font Floors (>= 11px UI chips, >= 13px meta/body) */
+.visitor-services__badge {
+  font-size: 11.5px !important;
+  padding: 5px 12px !important;
+}
+.visitor-services__trust-seal {
+  font-size: 13px !important;
+  line-height: 1.55 !important;
+  padding: 12px 14px !important;
+}
+.visitor-services__fact-schedule {
+  font-size: 12px !important;
+  padding: 7px 14px !important;
+}
+:where(#visitor-services) .visitor-services__unit {
+  border: 0 !important;
+  background: #f5eee0 !important;
+  box-shadow: none !important;
+  padding: 15px 14px !important;
+}
+:where(#visitor-services) .visitor-services__unit:last-child {
+  background: #f1dfb6 !important;
+}
+:where(#visitor-services) .visitor-services__unit .sfui-unit-tag {
+  font-size: 11px !important;
+  padding: 3px 9px !important;
+  margin-bottom: 8px !important;
+}
+:where(#visitor-services) .visitor-services__unit strong {
+  font-size: 15px !important;
+  line-height: 1.28 !important;
+  margin-bottom: 4px !important;
+}
+:where(#visitor-services) .visitor-services__unit span:not(.sfui-unit-tag) {
+  font-size: 13.5px !important;
+  line-height: 1.42 !important;
+}
+.sfui-hero-ev__date {
+  font-size: 11.5px !important;
+}
+.sfui-hero-ev__body small {
+  font-size: 11.5px !important;
+}
+.sfui-hero-ev__body em {
+  font-size: 13px !important;
+  line-height: 1.42 !important;
+}
+.sfui-stat-sub {
+  font-size: 13.5px !important;
+}
+.sfui-founder-banner-box small,
+.sfui-trustee-box small {
+  font-size: 12px !important;
+  letter-spacing: 0.1em !important;
+}
+.sfui-founder-banner-box span,
+.sfui-trustee-box span {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+.elementor-element-df3a1f2 h3.elementor-heading-title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(19px, 1.35vw, 23px) !important;
+  margin-top: 14px !important;
+  font-weight: 700 !important;
+}
+
+/* Inner Subpages Hierarchy & Spacing Rhythm (>= 1.25x Steps & No Double Nested Padding) */
+.sasta-sub-wrap {
+  font-size: 16px;
+  line-height: 1.68;
+}
+.sasta-sub-wrap h2,
+.sasta-context h2 {
+  font-size: clamp(25px, 2.3vw, 32px) !important;
+  line-height: 1.2 !important;
+  margin-top: 4px !important;
+  margin-bottom: 12px !important;
+}
+.sasta-sub-wrap h3,
+.sasta-context__card h3 {
+  font-size: clamp(20px, 1.5vw, 23px) !important;
+  line-height: 1.26 !important;
+  margin-bottom: 8px !important;
+}
+.sasta-sub-wrap .sfui-sb-wrap {
+  padding: 0 !important;
+}
+.sasta-context__card {
+  padding: 22px 24px !important;
+}
+.sasta-context__card p {
+  font-size: 15.5px !important;
+  line-height: 1.62 !important;
+}
+.sasta-context__card a {
+  font-size: 14.5px !important;
+  padding: 8px 0 4px !important;
+  display: inline-block;
+}
+
+/* Footer Breathing Room (Prevent Cramped Edge Wrapping) & Readable Footer Links */
+.elementor-element-635a342 > .elementor-container {
+  padding: clamp(32px, 3.8vw, 48px) clamp(18px, 3vw, 40px) 22px !important;
+}
+.elementor-element-635a342 .elementor-heading-title {
+  font-family: var(--font-display) !important;
+  font-size: 18px !important;
+  letter-spacing: 0.02em !important;
+  margin-bottom: 14px !important;
+}
+.elementor-element-635a342 .elementor-icon-list-text {
+  font-size: 14.5px !important;
+  line-height: 1.5 !important;
+}
+
+/* Keep Header Stable On Scroll Without Height Snapping */
+.sfui-has-nav-peek .elementor-element-298b891 {
+  max-height: 0;
+  overflow: hidden;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+  opacity: 0;
+  border: 0 !important;
+  display: block !important;
+  transition: max-height 0.25s ease, opacity 0.2s ease;
+}
+
+/* Generous Touch Targets on Interactive Controls */
+.sfui-hero-dots button {
+  position: relative;
+}
+.sfui-hero-dots button::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+}
+.sfui-hero-events__toggle,
+.sfui-hero-events__head a {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px !important;
+}
+
+/* Mobile Layout, Section Pacing & Heading Scale Refinements */
+@media (max-width: 767px) {
+  .elementor-element-c7e80b5 .elementor-element-60adb4b .elementor-heading-title {
+    font-size: clamp(23px, 5.8vw, 27px) !important;
+    line-height: 1.24 !important;
+    margin-bottom: 10px !important;
+  }
+  .elementor-element-5495055 .sfui-card-btn {
+    min-height: 44px !important;
+    padding: 10px 18px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  /* Replace brittle float with clean left-aligned chip above heading in Annadhanam */
+  .sfui-anna-loc-btn {
+    float: none !important;
+    position: static !important;
+    display: inline-flex !important;
+    margin: 0 0 14px 16px !important;
+  }
+  /* Remove excessive multi-viewport empty vertical padding on mobile Impact & Forest CTA */
+  .sfui-impact-sec {
+    min-height: auto !important;
+    padding: 54px 18px !important;
+  }
+  .sfui-forest-cta {
+    min-height: auto !important;
+    padding: 64px 20px !important;
+  }
+  .elementor-element-635a342 .elementor-element-2add0bb .elementor-icon-list-item a {
+    font-size: 14px !important;
+    padding: 8px 0 !important;
+    min-height: 40px;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+}
+
+/* ==========================================================================
+   Editorial Tribute Layout Redesign: Guru Swamy Section (.sfui-orbit-sec)
+   Removes diagonal polygon slash, dark scrim burial & mismatched card borders
+   ========================================================================== */
+.sfui-orbit-sec {
+  background: #f8f4ed !important;
+  min-height: 0 !important;
+  padding: clamp(54px, 6.5vh, 86px) 24px !important;
+  border-top: 1px solid #e5d8c3 !important;
+  border-bottom: 3px solid #26304d !important;
+}
+.sfui-orbit-sec::before {
+  display: none !important;
+}
+.sfui-orbit-sec > .sfui-wrap {
+  width: min(1480px, 94vw) !important;
+}
+.sfui-orbit-sec .sfui-red-rule {
+  background: #c59b49 !important;
+  width: 56px !important;
+  height: 3px !important;
+  margin-bottom: 14px !important;
+}
+.sfui-orbit-sec .sfui-section-title-bar {
+  margin-bottom: clamp(28px, 3.6vh, 44px) !important;
+}
+.sfui-orbit-sec h2 {
+  color: #212b48 !important;
+  font-size: clamp(30px, 2.9vw, 44px) !important;
+  margin-bottom: 10px !important;
+}
+.sfui-orbit-sec .sfui-subtitle {
+  color: #4b4036 !important;
+  font-size: clamp(15.5px, 1.15vw, 18px) !important;
+  max-width: 60ch;
+}
+.sfui-orbit-grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(290px, 340px) minmax(0, 1.05fr) !important;
+  max-width: min(1440px, 94vw) !important;
+  gap: clamp(18px, 2vw, 30px) !important;
+  align-items: stretch !important;
+  margin: 0 auto !important;
+}
+.sfui-orbit-col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(16px, 2vh, 24px) !important;
+}
+.sfui-orbit-item,
+.sfui-orbit-col:last-child .sfui-orbit-item {
+  flex: 1 0 auto !important;
+  display: grid !important;
+  grid-template-columns: 126px minmax(0, 1fr) !important;
+  align-items: center !important;
+  gap: 18px !important;
+  min-height: 0 !important;
+  padding: 15px 18px 15px 15px !important;
+  border-radius: 14px !important;
+  background: #ffffff !important;
+  border: 1.5px solid rgba(38, 48, 77, 0.14) !important;
+  box-shadow: 0 10px 26px rgba(26, 34, 56, 0.07) !important;
+  text-align: left !important;
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease !important;
+}
+.sfui-orbit-item:hover,
+.sfui-orbit-col:last-child .sfui-orbit-item:hover {
+  transform: translateY(-3px) !important;
+  border-color: #c59b49 !important;
+  box-shadow: 0 16px 34px rgba(26, 34, 56, 0.12) !important;
+}
+.sfui-orbit-item::after {
+  display: none !important;
+}
+.sfui-orbit-item img {
+  position: static !important;
+  inset: auto !important;
+  width: 126px !important;
+  height: 146px !important;
+  border-radius: 10px !important;
+  object-fit: cover !important;
+  border: 1px solid rgba(38, 48, 77, 0.12) !important;
+  box-shadow: none !important;
+}
+.sfui-orbit-item:hover img {
+  transform: scale(1.03) !important;
+}
+.sfui-orbit-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.sfui-orbit-copy h3 {
+  font-family: var(--font-display) !important;
+  font-size: clamp(17px, 1.25vw, 19.5px) !important;
+  font-weight: 700 !important;
+  color: #212b48 !important;
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+.sfui-orbit-item p,
+.sfui-orbit-copy p {
+  position: static !important;
+  color: #362f28 !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  line-height: 1.56 !important;
+  text-shadow: none !important;
+  margin: 0 !important;
+}
+.sfui-orbit-center {
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  background: #26304d !important;
+  border: 1.5px solid #c59b49 !important;
+  border-radius: 16px !important;
+  padding: 14px 14px 20px !important;
+  box-shadow: 0 20px 44px rgba(26, 34, 56, 0.18) !important;
+  height: 100% !important;
+}
+.sfui-orbit-center::before,
+.sfui-orbit-center::after {
+  display: none !important;
+}
+.sfui-orbit-center img {
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  flex: 1 1 auto;
+  aspect-ratio: 4 / 5 !important;
+  object-fit: cover !important;
+  object-position: top center !important;
+  border-radius: 10px !important;
+  border: 1px solid rgba(197, 155, 73, 0.45) !important;
+}
+.sfui-orbit-portrait-cap {
+  text-align: center;
+  padding: 16px 8px 2px;
+  color: #ffffff;
+}
+.sfui-orbit-portrait-cap strong {
+  display: block;
+  font-family: var(--font-display) !important;
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+.sfui-orbit-portrait-cap span {
+  display: block;
+  font-size: 13.5px;
+  color: #f3d085;
+  letter-spacing: 0.015em;
+}
+@media (max-width: 1120px) {
+  .sfui-orbit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+  .sfui-orbit-center {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    max-width: 340px;
+    width: 100%;
+    margin: 0 auto 4px;
+    height: auto !important;
+  }
+}
+@media (max-width: 767px) {
+  .sfui-orbit-sec {
+    padding: 40px 16px 46px !important;
+  }
+  .sfui-orbit-sec h2 {
+    font-size: clamp(24px, 6vw, 28px) !important;
+  }
+  .sfui-orbit-sec .sfui-subtitle {
+    font-size: 14.5px !important;
+  }
+  .sfui-orbit-grid {
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+  }
+  .sfui-orbit-center {
+    grid-column: 1 !important;
+    max-width: 300px !important;
+    margin-bottom: 6px !important;
+  }
+  .sfui-orbit-center img {
+    width: 100% !important;
+    height: auto !important;
+    border-width: 1px !important;
+  }
+  .sfui-orbit-col {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  .sfui-orbit-item,
+  .sfui-orbit-col:last-child .sfui-orbit-item {
+    flex: none !important;
+    grid-template-columns: 92px minmax(0, 1fr) !important;
+    gap: 14px !important;
+    padding: 12px !important;
+    border: 1.5px solid rgba(38, 48, 77, 0.14) !important;
+    min-height: 0 !important;
+    height: auto !important;
+  }
+  .sfui-orbit-item img {
+    width: 92px !important;
+    height: 112px !important;
+  }
+  .sfui-orbit-copy h3 {
+    font-size: 16.5px !important;
+  }
+  .sfui-orbit-item p,
+  .sfui-orbit-copy p {
+    font-size: 14px !important;
+    line-height: 1.48 !important;
   }
 }
