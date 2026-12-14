@@ -1015,6 +1015,57 @@
     });
   }
 
+  function ensureWaterMorphFilter(idx) {
+    var svgNS = 'http://www.w3.org/2000/svg';
+    var defsHost = document.getElementById('sfui-water-morph-defs');
+    if (!defsHost) {
+      defsHost = document.createElementNS(svgNS, 'svg');
+      defsHost.setAttribute('id', 'sfui-water-morph-defs');
+      defsHost.setAttribute('aria-hidden', 'true');
+      defsHost.setAttribute('width', '0');
+      defsHost.setAttribute('height', '0');
+      defsHost.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none;';
+      defsHost.appendChild(document.createElementNS(svgNS, 'defs'));
+      document.body.appendChild(defsHost);
+    }
+    var defs = defsHost.querySelector('defs');
+    var fid = 'sfui-water-morph-' + idx;
+    var existing = document.getElementById(fid);
+    if (existing) {
+      return {
+        id: fid,
+        turb: existing.querySelector('feTurbulence'),
+        disp: existing.querySelector('feDisplacementMap')
+      };
+    }
+    var flt = document.createElementNS(svgNS, 'filter');
+    flt.setAttribute('id', fid);
+    flt.setAttribute('x', '-12%');
+    flt.setAttribute('y', '-12%');
+    flt.setAttribute('width', '124%');
+    flt.setAttribute('height', '124%');
+    flt.setAttribute('color-interpolation-filters', 'sRGB');
+
+    var turb = document.createElementNS(svgNS, 'feTurbulence');
+    turb.setAttribute('type', 'fractalNoise');
+    turb.setAttribute('baseFrequency', '0.015 0.024');
+    turb.setAttribute('numOctaves', '2');
+    turb.setAttribute('seed', String((idx + 1) * 7));
+    turb.setAttribute('result', 'noise');
+
+    var disp = document.createElementNS(svgNS, 'feDisplacementMap');
+    disp.setAttribute('in', 'SourceGraphic');
+    disp.setAttribute('in2', 'noise');
+    disp.setAttribute('scale', '0');
+    disp.setAttribute('xChannelSelector', 'R');
+    disp.setAttribute('yChannelSelector', 'G');
+
+    flt.appendChild(turb);
+    flt.appendChild(disp);
+    defs.appendChild(flt);
+    return { id: fid, turb: turb, disp: disp };
+  }
+
   function mountPillarSlideshow(fig, files, staggerIdx) {
     if (!fig || !files || !files.length) return;
     var link = fig.querySelector('.sfui-pillar-stage') || fig.querySelector('a') || fig;
@@ -1035,6 +1086,9 @@
     if (fig.dataset.sfuiPillarTimer) {
       clearInterval(Number(fig.dataset.sfuiPillarTimer));
     }
+    if (fig.dataset.sfuiPillarRaf) {
+      cancelAnimationFrame(Number(fig.dataset.sfuiPillarRaf));
+    }
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     link.classList.add('sfui-pillar-stage');
@@ -1046,26 +1100,97 @@
       overlay.setAttribute('aria-hidden', 'true');
       link.appendChild(overlay);
     }
+    var ripple = link.querySelector('.sfui-pillar-ripple');
+    if (!ripple) {
+      ripple = document.createElement('span');
+      ripple.className = 'sfui-pillar-ripple';
+      ripple.setAttribute('aria-hidden', 'true');
+      link.appendChild(ripple);
+    }
     overlay.src = files[1 % files.length];
 
+    var water = ensureWaterMorphFilter(staggerIdx || 0);
+    var morphing = false;
+    var morphDuration = 1150;
+
+    function resetStage() {
+      baseImg.style.filter = '';
+      baseImg.style.transform = '';
+      overlay.style.opacity = '';
+      overlay.style.filter = '';
+      overlay.style.transform = '';
+      overlay.style.clipPath = '';
+      overlay.classList.remove('is-showing');
+      ripple.style.opacity = '0';
+      ripple.style.transform = 'scale(0.15)';
+      water.disp.setAttribute('scale', '0');
+    }
+
+    function runWaterMorph(nextIdx) {
+      morphing = true;
+      var startTime = 0;
+
+      function frame(ts) {
+        if (!startTime) startTime = ts;
+        var t = Math.min(1, (ts - startTime) / morphDuration);
+        // Smooth ease-in-out and fluid ripple bell curves
+        var easeOut = 1 - Math.pow(1 - t, 3);
+        var bell = Math.sin(Math.PI * t);
+
+        // Animate fluid water turbulence and displacement scale (0 -> 44 -> 0)
+        var fx = (0.015 + 0.012 * Math.sin(t * Math.PI * 2)).toFixed(4);
+        var fy = (0.024 + 0.013 * Math.cos(t * Math.PI * 1.5)).toFixed(4);
+        var scaleVal = (44 * bell).toFixed(2);
+        water.turb.setAttribute('baseFrequency', fx + ' ' + fy);
+        water.disp.setAttribute('scale', scaleVal);
+
+        // Outgoing photo swells cleanly with liquid refraction
+        var baseBlur = (1.5 * bell).toFixed(2);
+        baseImg.style.filter = 'url(#' + water.id + ') blur(' + baseBlur + 'px)';
+        baseImg.style.transform = 'scale(' + (1 + 0.06 * easeOut).toFixed(4) + ')';
+
+        // Incoming photo expands as a fluid water-ripple morph + settles calmly
+        var clipPct = (6 + 132 * Math.pow(t, 0.88)).toFixed(1);
+        var inOpacity = Math.min(1, Math.pow(t, 0.68) * 1.38).toFixed(3);
+        var inScale = (1.075 - 0.075 * easeOut).toFixed(4);
+        overlay.style.opacity = inOpacity;
+        overlay.style.filter = 'url(#' + water.id + ')';
+        overlay.style.clipPath = 'circle(' + clipPct + '% at 50% 52%)';
+        overlay.style.transform = 'scale(' + inScale + ')';
+
+        // Specular water crest shimmer ring expanding ahead of morph wave
+        ripple.style.opacity = (0.78 * Math.sin(Math.PI * Math.min(1, t * 1.08))).toFixed(3);
+        ripple.style.transform = 'scale(' + (0.18 + 2.35 * Math.pow(t, 0.88)).toFixed(3) + ')';
+
+        if (t < 1) {
+          fig.dataset.sfuiPillarRaf = String(requestAnimationFrame(frame));
+        } else {
+          baseImg.src = files[nextIdx];
+          curIdx = nextIdx;
+          resetStage();
+          morphing = false;
+        }
+      }
+
+      fig.dataset.sfuiPillarRaf = String(requestAnimationFrame(frame));
+    }
+
     function step() {
-      if (document.hidden) return;
+      if (document.hidden || morphing) return;
       var nextIdx = (curIdx + 1) % files.length;
-      overlay.src = files[nextIdx];
-      requestAnimationFrame(function () {
-        overlay.classList.add('is-showing');
-      });
-      setTimeout(function () {
-        baseImg.src = files[nextIdx];
-        curIdx = nextIdx;
-        overlay.classList.remove('is-showing');
-      }, 500);
+      var nextSrc = files[nextIdx];
+      overlay.src = nextSrc;
+      if (typeof overlay.decode === 'function') {
+        overlay.decode().then(function () { runWaterMorph(nextIdx); }).catch(function () { runWaterMorph(nextIdx); });
+      } else {
+        runWaterMorph(nextIdx);
+      }
     }
 
     setTimeout(function () {
-      var id = setInterval(step, 3000);
+      var id = setInterval(step, 3400);
       fig.dataset.sfuiPillarTimer = String(id);
-    }, staggerIdx * 400);
+    }, staggerIdx * 450);
   }
 
   function refreshDynamicFolders() {
