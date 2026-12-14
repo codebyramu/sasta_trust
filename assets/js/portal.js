@@ -259,11 +259,11 @@
         .then(function (d) {
           var entry = d && d.folders && d.folders.glimpse_gallery;
           var files = (entry && entry.files) || [
-            '/public/pages/gallery-01.jpg',
-            '/public/pages/gallery-02.jpg',
-            '/public/pages/gallery-03.jpg',
-            '/public/pages/gallery-04.jpg',
-            '/public/pages/gallery-05.jpg',
+            '/public/glimpse_gallery/01-azhudha-sanctuary_images/sasta%202020%20(150).jpeg',
+            '/public/glimpse_gallery/02-annadhanam-hall_images/sasta%202020%20(176).jpeg',
+            '/public/glimpse_gallery/03-community-kitchen_images/sasta%202020%20(84).jpeg',
+            '/public/glimpse_gallery/04-sabarimala-trail_imges/sasta%202020%20(147).jpeg',
+            '/public/glimpse_gallery/06-hot-prasadam-serving_images/sasta%202020%20(68).jpeg',
             '/public/pages/gallery-06.jpg',
           ];
           renderItems(files.map(function (u) {

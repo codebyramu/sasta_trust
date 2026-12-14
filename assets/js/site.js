@@ -1017,7 +1017,7 @@
 
   function mountPillarSlideshow(fig, files, staggerIdx) {
     if (!fig || !files || !files.length) return;
-    var link = fig.querySelector('a') || fig;
+    var link = fig.querySelector('.sfui-pillar-stage') || fig.querySelector('a') || fig;
     var baseImg = fig.querySelector('img');
     if (!baseImg) return;
 

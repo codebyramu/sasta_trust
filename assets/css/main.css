@@ -4607,6 +4607,7 @@ html, body { overflow-x: clip; }
   border-radius: 6px;
   padding: 10px 18px;
   font: 700 13px/1.2 Montserrat, Arial, sans-serif;
+  text-decoration: none !important;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 0.2s ease, transform 0.2s ease;
@@ -5032,8 +5033,9 @@ html, body { overflow-x: clip; }
     padding-top: 8px !important;
   }
   .elementor-element-635a342 .elementor-element-041a10a .elementor-inline-items {
-    gap: 4px 10px !important;
+    gap: 6px 14px !important;
     justify-content: center !important;
+    flex-wrap: wrap !important;
   }
   .elementor-element-635a342 .elementor-element-565d9f3 p {
     font-size: 11.5px !important;
@@ -5831,6 +5833,7 @@ html, body { overflow-x: clip; }
 }
 :where(#visitor-services) .visitor-services__pair {
   width: 100%;
+  flex: 1 1 auto;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
@@ -6105,20 +6108,20 @@ html, body { overflow-x: clip; }
 :where(#visitor-services) .visitor-services__units {
   position: relative;
   width: 100%;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   height: auto;
   min-height: 0;
   overflow: hidden;
   background: #ffffff;
   border: 5px solid #212b48;
   border-radius: 16px;
-  padding: 22px 24px 24px;
+  padding: 20px 22px 20px;
   box-shadow: 0 12px 28px rgba(33, 43, 72, 0.08);
   margin: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
+  justify-content: flex-start;
+  gap: 14px;
   transition: transform 0.22s ease, border-color 0.35s ease, box-shadow 0.35s ease;
 }
 :where(#visitor-services) .visitor-services__units > * {
@@ -6177,7 +6180,7 @@ html, body { overflow-x: clip; }
   color: #161e34 !important;
 }
 :where(#visitor-services) .visitor-services__units-grid {
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
@@ -6190,7 +6193,7 @@ html, body { overflow-x: clip; }
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  min-height: 128px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -6198,7 +6201,7 @@ html, body { overflow-x: clip; }
   background: #f8f4ed;
   border: 3px solid #212b48;
   border-radius: 12px;
-  padding: 13px 12px 13px;
+  padding: 13px 12px;
   margin: 0;
   box-shadow: 0 4px 12px rgba(33, 43, 72, 0.06);
   transition: transform 0.22s ease, border-color 0.32s ease, box-shadow 0.32s ease;
@@ -6627,5 +6630,262 @@ html, body { overflow-x: clip; }
   }
   .visitor-services__wave svg {
     height: 36px;
+  }
+}
+
+/* Social Logo Brand Colors (Footer + Contact Channels) */
+.elementor-element-635a342 .elementor-element-041a10a .elementor-inline-items {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 8px 18px !important;
+}
+.elementor-element-635a342 .elementor-element-041a10a a .elementor-icon-list-icon i,
+.sfui-channel-list i {
+  display: inline-block;
+  font-size: 1.1em;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+.elementor-element-635a342 .elementor-element-041a10a a:hover .elementor-icon-list-icon i {
+  transform: scale(1.12);
+  filter: brightness(1.1);
+}
+.elementor-element-635a342 .elementor-element-041a10a a .fa-facebook,
+.sfui-brand-facebook {
+  color: #1877f2 !important;
+}
+.elementor-element-635a342 .elementor-element-041a10a a .fa-whatsapp,
+.sfui-brand-whatsapp {
+  color: #25d366 !important;
+}
+.elementor-element-635a342 .elementor-element-041a10a a .fa-instagram,
+.sfui-brand-instagram {
+  color: #e4405f !important;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.elementor-element-635a342 .elementor-element-041a10a a .fa-comments {
+  color: #ffdd00 !important;
+}
+.sfui-brand-arattai {
+  color: #eab308 !important;
+}
+.elementor-element-635a342 .elementor-element-041a10a a .fa-youtube,
+.sfui-brand-youtube {
+  color: #ff0000 !important;
+}
+
+/* Founder Trustee Phone Line */
+.sfui-founder-tel {
+  display: block;
+  margin-top: 8px;
+  font-weight: 700;
+  color: #323e62 !important;
+}
+.sfui-founder-tel a {
+  color: inherit !important;
+  text-decoration: none !important;
+}
+.sfui-founder-tel a:hover {
+  text-decoration: underline !important;
+}
+
+/* Form Default Action Links (Email, WhatsApp, SMS) */
+.sfui-form-msg {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+}
+.sfui-form-msg .sfui-form-status {
+  color: #166534;
+  font-weight: 700;
+  margin-right: 4px;
+}
+.sfui-form-msg .sfui-form-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Shared Theme Card Colors & Larger Sizing for Core Seva Pillars (PC + Mobile) */
+.elementor-element-c7e80b5 > .elementor-container {
+  width: min(1560px, 95vw) !important;
+  max-width: min(1560px, 95vw) !important;
+}
+.elementor-element-5495055 > .elementor-container {
+  gap: clamp(20px, 1.9vw, 30px) !important;
+  margin-top: 28px !important;
+}
+.elementor-element-5495055 .elementor-column > .elementor-widget-wrap {
+  padding: 15px !important;
+  border-radius: 18px !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.24) !important;
+  background-image: none !important;
+  box-shadow: 0 18px 40px rgba(17, 23, 39, 0.28) !important;
+}
+.elementor-element-5495055 .elementor-column:hover > .elementor-widget-wrap {
+  border-color: #d8b15e !important;
+  box-shadow: 0 24px 50px rgba(17, 23, 39, 0.36) !important;
+}
+.elementor-element-5495055 .elementor-column:nth-child(1) > .elementor-widget-wrap {
+  background-color: #0f5c54 !important;
+}
+.elementor-element-5495055 .elementor-column:nth-child(2) > .elementor-widget-wrap {
+  background-color: #944425 !important;
+}
+.elementor-element-5495055 .elementor-column:nth-child(3) > .elementor-widget-wrap {
+  background-color: #364673 !important;
+}
+.elementor-element-5495055 .elementor-column:nth-child(4) > .elementor-widget-wrap {
+  background-color: #8d6119 !important;
+}
+.elementor-element-5495055 .elementor-image-box-img {
+  border-radius: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+.elementor-element-5495055 .elementor-image-box-img img {
+  height: clamp(220px, 16.5vw, 275px) !important;
+  border-radius: 0 !important;
+}
+.elementor-element-5495055 .elementor-image-box-content {
+  padding: clamp(22px, 1.9vw, 30px) 16px 24px !important;
+}
+.elementor-element-5495055 .elementor-image-box-title {
+  color: #ffffff !important;
+  font-size: clamp(21px, 1.5vw, 25px) !important;
+  margin-bottom: 12px !important;
+}
+.elementor-element-5495055 .elementor-image-box-description {
+  color: rgba(255, 250, 242, 0.92) !important;
+  font-size: clamp(15px, 1.05vw, 17px) !important;
+  line-height: 1.58 !important;
+  margin-bottom: 22px !important;
+}
+.elementor-element-5495055 .sfui-card-btn {
+  background: linear-gradient(135deg, #e5be69 0%, #c59b49 100%) !important;
+  color: #19223a !important;
+  font-size: clamp(14px, 1vw, 16px) !important;
+  padding: 13px 22px !important;
+  border-radius: 10px !important;
+  box-shadow: 0 8px 20px rgba(17, 23, 39, 0.24) !important;
+}
+.elementor-element-5495055 .sfui-card-btn:hover {
+  background: linear-gradient(135deg, #efd085 0%, #d2aa58 100%) !important;
+  color: #12192c !important;
+}
+
+/* Mobile-ONLY Core Seva Pillars Vertical Card Redesign */
+@media (max-width: 767px) {
+  .elementor-element-c7e80b5 {
+    padding: 32px 0 18px !important;
+    min-height: 0 !important;
+    display: block !important;
+    background-color: #faf6ee !important;
+  }
+  .elementor-element-c7e80b5::before {
+    display: none !important;
+  }
+  .elementor-element-c7e80b5 > .elementor-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+  .elementor-element-c7e80b5 .sfui-pillars-topbar,
+  .elementor-element-c7e80b5 .elementor-element-60adb4b {
+    padding-inline: 16px !important;
+  }
+  .elementor-element-5495055 > .elementor-container {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+    margin-top: 14px !important;
+    padding: 0 6px !important;
+  }
+  .elementor-element-5495055 .elementor-column {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .elementor-element-5495055 .elementor-column > .elementor-widget-wrap {
+    padding: 20px 16px 28px !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background-image: none !important;
+  }
+  .elementor-element-5495055 .elementor-column:hover > .elementor-widget-wrap {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .elementor-element-5495055 .elementor-image-box-wrapper {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 0 !important;
+  }
+  .elementor-element-5495055 .elementor-image-box-img {
+    flex: none !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10.5 !important;
+    border-radius: 0 !important;
+    border: 0 !important;
+    margin: 0 0 18px 0 !important;
+  }
+  .elementor-element-5495055 .elementor-image-box-img img {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    aspect-ratio: 16 / 10.5 !important;
+    object-fit: cover !important;
+    border-radius: 0 !important;
+  }
+  .elementor-element-5495055 .elementor-image-box-content {
+    align-items: center !important;
+    text-align: center !important;
+    padding: 0 8px 4px !important;
+    width: 100% !important;
+  }
+  .elementor-element-5495055 .elementor-image-box-title {
+    color: #ffffff !important;
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+    margin: 0 0 10px !important;
+    min-height: 0 !important;
+    display: block !important;
+    text-align: center !important;
+  }
+  .elementor-element-5495055 .elementor-image-box-description {
+    color: rgba(255, 255, 255, 0.94) !important;
+    font-size: 15px !important;
+    line-height: 1.56 !important;
+    margin: 0 0 10px !important;
+    max-width: 34ch !important;
+    text-align: center !important;
+  }
+  .elementor-element-5495055 .sfui-card-btn {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 4px 8px !important;
+    margin: 0 auto !important;
+    border-radius: 0 !important;
+    font-size: 0 !important;
+    line-height: 1 !important;
+    display: inline-block !important;
+  }
+  .elementor-element-5495055 .sfui-card-btn::after {
+    content: "Know more...";
+    font-size: 15.5px !important;
+    font-weight: 700 !important;
+    color: #f6d27a !important;
+    letter-spacing: 0.01em;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 }
